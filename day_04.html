@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 4 天｜第一件理财工具：基金、余额宝与银行理财</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_04">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 4 天｜第一件理财工具：基金、余额宝与银行理财</h1>
+<div class="meta-strip">
+  <span>📝 约 6,136 字</span>
+  <span>⏱ 预计 18 分钟</span>
+  <span>📑 共 4 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<p>昨天你学会了看大盘：GDP 增速告诉你经济在跑多快，利率告诉你钱的价格，通胀告诉你钱的购买力在缩水。可看懂了这些数字，口袋里的钱还是趴在活期账户里——一年利息0.2%，一万元一年才20元，连一顿快餐都不够。问题来了：普通人第一次动手，该把钱放进哪个工具？</p>
+<ul>
+<li><strong>模块一</strong>：基金到底是什么。你把钱交给谁、钱又存在谁那里、凭什么每天报出一个价格。搞清基金管理人、托管银行、基金份额和单位净值这四个角色的分工，你才知道自己买的是一张什么样的凭证。</li>
+<li><strong>模块二</strong>：余额宝里的钱去哪了。它凭什么比活期利息高，七日年化和万份收益这两个数字各是什么意思，哪天该看哪个。顺带说明白货币基金把钱借给了谁。</li>
+<li><strong>模块三</strong>：银行理财还保本吗。净值化之后，为什么银行理财也会亏，破净是什么意思，R1到R5的风险等级到底在标什么。分清它和基金的差别，你才不会把两者当同一种东西买。</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜基金是什么：基金公司、托管银行、份额、净值</h2>
+<p>2026年12月10日，杭州，小周拿到年终奖。手机银行弹出一条推送：“XX基金近一年收益13.08%。”</p>
+<p>他算了算。10万元放一年定期，利率按1.5%算，利息1500元。13.08%是13080元。两者差11580元。</p>
+<p>但他又想起2022年。同事买基金亏了30%，天天盯着手机叹气，最后割肉离场。</p>
+<p>小周有三个问题。第一，我把钱交给谁？第二，他会不会拿着我的钱跑了？第三，手机上那个每天变动的数字，到底怎么算出来的？</p>
+<p>这三个问题，对应四样东西：基金管理人、托管银行、基金份额、单位净值。搞懂这四样，你就知道一只基金是怎么运转的。这是简化模型，但骨架是真的。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>公募基金</strong>：把很多普通人的钱凑成一大笔，交给专业团队去投资。名字里的“公”字，意思是公开向社会募集，谁都能买。最少买多少？1元、10元就能上车。买的人多，钱杂，所以规则最严。这是简化模型。</li>
+</ol>
+<ol>
+<li><strong>基金管理人</strong>：就是那只基金背后的基金公司。它决定买什么、买多少、什么时候卖。它靠管理费吃饭，不管赚亏都收。关键一句：钱不落在它手里。</li>
+</ol>
+<ol>
+<li><strong>托管银行</strong>：基金的钱，单独放在一家银行开的专户里。专户，就是单独开的一个账户。管理人只能下指令“买这个”，不能自己把钱划走。托管银行负责划款、记账、核对净值，还盯着管理人有没有乱来。基金管理人和托管银行是两家，互相不隶属。</li>
+</ol>
+<ol>
+<li><strong>基金份额</strong>：把一整只基金切成很多等份。你买多少份，就占多少。像一只大蛋糕切成一亿块，你拿走其中一万块。基金涨跌，看的是每份值多少钱，不是看你手上有几份。</li>
+</ol>
+<ol>
+<li><strong>单位净值</strong>：每一份基金值多少钱。算法是：基金的总资产，扣掉应付的费用，再除以总份额。每天收盘后算一次，第二天公布。这是简化模型。</li>
+</ol>
+<h3>算一笔账：10万元买一只新基金，一年后变成多少</h3>
+<p>设一只新公募基金，2026年1月发行。规模取10亿元，因为新基金募集常见几亿到几十亿元。</p>
+<p>第一步，募集。每份1.00元，一共卖出10亿份。10亿份 × 1.00元 = 10亿元。你投10万元。</p>
+<p>第二步，钱进托管银行。10亿元进专户。基金管理人拿到的是指令权，不是提款权。</p>
+<p>第三步，买资产。基金经理拿9.8亿元买股票和债券，留0.2亿元现金，应付日常赎回。赎回，就是持有人把份额卖回给基金公司换钱。这里解释两个词：股票，是一家公司的所有权切成很多小块，买一块就是小股东；债券，是政府或企业借钱时打的欠条，约定到期还本付息。这是简化模型。</p>
+<p>第四步，一年后盘点。股票和债券按市价算值11.0亿元。市值，就是按市价算值多少钱。一年里收到股息和债券利息0.35亿元。股息，是上市公司把利润分给股东的钱。现金还是0.2亿元。三项相加：11.0 + 0.35 + 0.2 = 11.55亿元。</p>
+<p>第五步，扣费用。管理费，是基金公司收的服务费，按每年1.5%收。托管费，是托管银行收的保管费，按每年0.25%收。为了算得清楚，按年初10亿元规模算：管理费 10亿 × 1.5% = 0.15亿元；托管费 10亿 × 0.25% = 0.025亿元。两项合计0.175亿元。</p>
+<p>基金资产减去这笔费用：11.55 - 0.175</p>
+<hr>
+<h2 id="sec-2">模块二｜货币基金：余额宝的钱去哪了、七日年化、万份收益</h2>
+<p>2026年12月10日，工资到账。晚上九点，王磊点开余额宝，页面上并排摆着两个数字：七日年化1.35%，万份收益0.37元。</p>
+<p>他在里面放了10万元。拿手机一算，0.37元，一天三毛七，一年才一百三十五元？这点钱还不如不折腾。</p>
+<p>再往下一翻，页面又写着“昨日收益3.70元”。两个数字差了十倍，他更糊涂了。</p>
+<p>同事说余额宝比活期划算，甚至比一年定期还高。他不信：银行一年期才0.95%，余额宝凭什么能给1.35%？</p>
+<p>还有一层担心：这钱放进去，到底被谁拿走了？拿去干了什么？哪天会不会取不出来？</p>
+<p>三个问题——收益怎么算、钱去哪了、安不安全。今天拿10万元，一步一步算清楚。</p>
+<h3>先用大白话认清这几个新词</h3>
+<p><strong>1. 货币基金</strong></p>
+<p>一种公募基金。你把钱交给基金管理人，他拿去借给银行，或者买银行、大企业开出的短期欠条。借期很短，几天到几个月，所以价格波动小，通常随时能取。余额宝背后，就是天弘基金的一只货币基金。</p>
+<p><strong>2. 七日年化收益率</strong></p>
+<p>把过去7天的平均收益，按一年365天放大，换算成一个百分比。它回答的是“如果未来一年都照过去这7天的水平走，一年能有多少”。它是后视镜里的估算，不是承诺。这是简化模型。</p>
+<p><strong>3. 万份收益</strong></p>
+<p>1万份基金份额在一天里赚了多少钱，单位是元。1万份通常就是1万元。万份收益0.37元，意思是1万元昨天赚了三毛七。</p>
+<p><strong>4. 同业存单</strong></p>
+<p>银行开给另一家银行的短期欠条。A银行缺钱，就发一张存单，B银行买下来，到期A银行连本带息还。期限一般1个月到1年。因为只在银行之间转手，所以叫“同业”。货币基金是这种欠条的大买家。</p>
+<h3>算一笔账：10万元放三个地方，一年差多少</h3>
+<p>2026年12月，你手里有10万元，摆在面前三个选择：活期存款、余额宝、一年定期存款。</p>
+<p>先看当天的牌价：</p>
+<ul>
+<li>活期存款年利率：0.05%</li>
+<li>余额宝：七日年化1.35%，当日万份收益0.37元</li>
+<li>一年定期存款年利率：0.95%</li>
+<li>2026年11月CPI同比：1.0%</li>
+</ul>
+<p><strong>第一步，算活期。</strong></p>
+<p>10万元 × 0.05% = 50元/年。</p>
+<p>摊到每天：50 ÷ 365 ≈ 0.137元。一毛三分七。</p>
+<p><strong>第二步，算余额宝。</strong></p>
+<p>万份收益0.37元，1万元一天0.37元。</p>
+<p>10万元就是10万份：0.37 × 10 = 3.7元/天。</p>
+<p>一年365天：3.7 × 365 = 1350.5元。</p>
+<p>折成年化收益率：1350.5 ÷ 100000 = 1.3505%。和页面上的1.35%对上了。</p>
+<p><strong>第三步，把七日年化反推回万份收益。</strong></p>
+<p>1.35% ÷ 365 = 0.0037%，这是每天的收益率。</p>
+<p>0.0037% × 10000元 = 0.37元。</p>
+<p>两个数字是同一件事的两种写法：一个说百分比，一个说每天几块钱。</p>
+<p><strong>第四步，验证七日年化是怎么来的。</strong></p>
+<p>假设过去7天的万份收益是：0.38、0.37、0.37、0.36、0.37、0.38、0.36。</p>
+<p>加起来：2.59元。</p>
+<p>除以7：2.59 ÷ 7 = 0.37元，这是7天平均的日收益。</p>
+<p>乘365天：0.37 × 365 = 135.05元。</p>
+<p>再除以1万元：135.05 ÷ 10000 = 1.3505%。</p>
+<p>所以“七日年化”不是过去一整年的成绩，只是最近7天的平均水平放大到一年。</p>
+<p><strong>第五步，算一年定期。</strong></p>
+<p>10万元 × 0.95% = 950元/年。</p>
+<p>每天：950 ÷ 365 ≈ 2.60元。</p>
+<p><strong>第六步，排个队。</strong></p>
+<p>一年到手：余额宝1350.5元 &gt; 一年定期950元 &gt; 活期50元。</p>
+<p>流动性正好倒过来：活期随取，余额宝通常当天或次日到账，定期提前取，利息按活期0.05%算——存了11个月提前取，950元变45元。</p>
+<p><strong>第七步，扣掉通货膨胀，算实际收益。</strong></p>
+<p>简化算法：实际收益 ≈ 名义收益 − 通货膨胀率。</p>
+<ul>
+<li>活期：0.05% − 1.0% = −0.95%。10万元的购买力一年少950元。</li>
+<li>一年定期：0.95% − 1.0% = −0.05%。少50元。</li>
+<li>余额宝：1.35% − 1.0% = +0.35%。购买力多350元。</li>
+</ul>
+<p>这个例子里，只有余额宝跑赢了CPI。</p>
+<p><strong>第八步，钱到底去哪了。</strong></p>
+<p>假设这只货币基金一共管着1000亿元，它大致这么摆：</p>
+<ul>
+<li>约400亿元，存回银行的短期存款，利率跟银行单独谈，比活期挂牌价高。</li>
+<li>约350亿元，买同业存单。</li>
+<li>约250亿元，买短期国债（政府向老百姓借钱打的欠条，第5天细讲）和大企业开的短期欠条。</li>
+</ul>
+<p>基金从银行和企业那头收到的，大约2%上下。你拿1.35%，中间的差额付掉基金管理人、托管银行的服务费，剩下的留在基金里。你能拿到比活期高的利率，靠的是“批发”：基金一次放几十亿，银行愿意出价；你个人存1万元，只能按挂牌价。</p>
+<p><strong>第九步，收益什么时候会掉。</strong></p>
+<p>同业存单和短期存款的利率，跟着央行定的利率走。央行降息，货币基金收益跟着往下走，通常滞后几周到几个月。反过来，市场上钱紧，银行抢着借钱，货币基金收益就往上蹿。2013年那次，就是这么蹿上去的。</p>
+<h3>真实世界的历史例子：2013年6月，和2008年9月</h3>
+<p><strong>案例一：2013年6月，中国的“钱荒”。</strong></p>
+<p>银行之间借钱，有个每天公布的报价利率，叫SHIBOR（银行互相借钱的报价）。平时隔夜利率在2%到3%之间。</p>
+<p>2013年6月，这个数字失控了。6月20日，隔夜SHIBOR报13.44%，盘中最高的成交到过30%。</p>
+<p>几件事撞在一起：央行没有像往常那样大量放钱；银行要交存款准备金；大银行捂着钱不肯借；一批银行前期靠短期借钱撑着长期放款，到了6月底要交账，缺口集中暴露。</p>
+<p>谁手里有现金，谁就能开高价。货币基金手里全是短期存款和同业存单，正好站在风口上。几天之内，这些欠条的利率翻了几倍，货币基金的七日年化被硬生生拉高。</p>
+<p>2013年6月13日，余额宝上线，背后是天弘基金的一只货币基金。上线时七日年化在4%上下，到2014年1月冲到6.7%左右。规模从2013年底的1853亿元，涨到2014年6月底的5741亿元。天弘基金靠这一只产品，成了当时国内管理规模最大的公募基金管理人。</p>
+<p>用今天的话说：余额宝没有创造高收益。那一年银行之间缺钱，短期利率本来就高，它只是把批发价让给了普通人。钱荒过去，利率回落，它的七日年化也掉到3%以下。</p>
+<p><strong>案例二：2008年9月，美国一只货币基金跌破1美元。</strong></p>
+<p>2008年9月15日，雷曼兄弟破产。第二天，美国一只老牌货币基金 Reserve Primary Fund 公布：每份净值0.97美元。</p>
+<p>它手里攥着雷曼兄弟开出的4.5亿美元商业票据（大企业开的短期欠条）。雷曼一倒，这张欠条成了收不回来的钱。基金总规模约620亿美元，4.5亿美元的窟窿，把每份1美元的净值打下3美分。</p>
+<p>消息传开，别的货币基金持有人开始赎回（把份额卖回给基金公司换现金）。</p>
+<hr>
+<h2 id="sec-3">模块三｜银行理财 vs 基金：净值化、破净、风险等级R1-R5</h2>
+<p>发工资那天，手机银行弹出三条推荐。第一条：“稳健理财，近七日年化 2.8%”。第二条：“某某纯债基金，近一年涨 4.1%”。第三条：“R2 级理财，1 元起购”。王姐盯着屏幕看了半分钟，最后选了第一条，理由只有四个字：名字带“稳”。</p>
+<p>三个月后她打开账户，10 万元变成了 99 620 元。没亏多少，但她想不通：说好的“稳健”呢？收益呢？怎么本金都少了一截？</p>
+<p>同一个月，她同事老李买的基金涨了 6%，却在群里发牢骚，说“还不如存定期”。王姐更迷糊了：赚了钱还抱怨，亏了钱反而没人管？</p>
+<p>这两个困惑，其实是同一个问题：银行理财和基金，到底差在哪？“稳健”两个字，到底承诺了什么？今天我们把这层窗户纸捅破。</p>
+<h3>先用大白话认清这几个新词</h3>
+<p><strong>1. 银行理财子公司</strong></p>
+<p>过去你买的银行理财，是银行自己一个部门在管。2018 年之后，监管要求银行把这块业务单独拆出来，成立一家独立公司，名字通常叫“某某银行理财有限责任公司”。为什么要拆？因为要切断银行拿自己的信用替理财产品兜底的路。拆出来以后，理财子公司是独立法人，它发的产品亏了，银行不背。这是简化说法，实际还要看产品合同和销售安排。</p>
+<p><strong>2. 净值化</strong></p>
+<p>以前买理财，合同上写“预期收益率 4.5%”，到期给你 4.5%，中间发生了什么都不告诉你。这叫“报价式”。现在改成“净值化”：每份产品有一个价格，叫净值，像基金一样每天（或每周）公布。净值 1.0327 就是一份值 1.0327 元。你赚多少，等于卖出时的净值减买入时的净值。涨了是你的，跌了也是你的。这是简化模型，实际还有申购费、赎回费、业绩比较基准等细节。</p>
+<p><strong>3. 破净</strong></p>
+<p>净值跌破 1.0000，就叫破净。“破”是跌破，“净”是净值。你 1 元买入，现在净值 0.9962，就是破净。破净不等于血本无归，它只是一个时点上的账面状态。产品到期或你卖出时净值回到 1 以上，就不算实际亏损。反过来说，没卖之前涨了，也只是账面浮盈。</p>
+<p><strong>4. 风险等级 R1-R5</strong></p>
+<p>金融机构卖产品前，会给产品定一个风险档位，从 R1 到 R5，数字越大风险越高。R1 是“本金损失可能性极低”，主要放存款、国债这类；R2 是“较低风险”，债券为主，会有小幅波动；R3 是“中等风险”，债券加一部分股票；R4 是“较高风险”；R5 是“高风险”，可能挂钩衍生品、杠杆。同时，你本人也要做一份风险承受能力测评，测出来 C1 到 C5，原则上只能买等于或低于自己档位的产品。R2 不等于保本，这一点要记牢。</p>
+<h3>算一笔账：10 万元买理财，净值从 1 涨到 1.0327 再跌到 0.9962</h3>
+<p>我们拿王姐的 10 万元，走一遍完整流程。</p>
+<p><strong>第一步：算你买到多少份。</strong></p>
+<p>假设买入当天净值是 1.0000 元一份。10 万元能买：</p>
+<p>100 000 ÷ 1.0000 = 100 000 份</p>
+<p>记住，你买的不是“10 万元”，是“10 万份”。以后所有涨跌，都算在这 10 万份上。</p>
+<p><strong>第二步：算净值上涨后的账面金额。</strong></p>
+<p>三个月后净值涨到 1.0327。账面金额：</p>
+<p>100 000 × 1.0327 = 103 270 元</p>
+<p>账面赚了 3 270 元。折算成年化收益率，大约是一年 4 个月不到的持有期，粗算下来年化在 4% 出头。这就是宣传页上“近七日年化 2.8%”“近一年 4.1%”的来源：它们都是过去的数字，不是承诺。</p>
+<p><strong>第三步：算净值下跌后的账面金额。</strong></p>
+<p>如果净值跌到 0.9962：</p>
+<p>100 000 × 0.9962 = 99 620 元</p>
+<p>账面亏 380 元。这就是王姐看到的数字。</p>
+<p>注意，380 元对应的跌幅是：</p>
+<p>(0.9962 − 1.0000) ÷ 1.0000 = −0.38%</p>
+<p>0.38% 听起来很小，但它是 10 万元本金的 0.38%。本金越大，绝对值越大。100 万元就是亏 3 800 元。</p>
+<p><strong>第四步：算真正的到手收益，要扣费用。</strong></p>
+<p>假设申购费 0.3%，赎回费 0（持有超过 30 天免收），管理费每年 0.3%、按日计提（已经算在净值里，不额外收）。</p>
+<p>申购费：100 000 × 0.3% = 300 元</p>
+<p>实际入场金额：100 000 − 300 = 99 700 元</p>
+<p>买到份数：99 700 ÷ 1.0000 = 99 700 份</p>
+<p>净值 0.9962 时赎回：</p>
+<p>99 700 × 0.9962 = 99 321 元</p>
+<p>加上已扣的 300 元申购费，实际总成本 100 000 元，最后到手 99 321 元，净亏 679 元。</p>
+<p><strong>第五步：把它和定期存款比一比。</strong></p>
+<p>同一个月，王姐如果存 1 年期定期，利率按 1.5% 算（2026 年现实中大行 1 年期定存挂牌利率就在这个量级附近）：</p>
+<p>100 000 × 1.5% = 1 500 元利息</p>
+<p>一边是 −679 元，一边是 +1 500 元，差 2 179 元。</p>
+<p>这 2 179 元，就是你为了“可能多赚一点”付的代价。它不是被骗，是净值和波动本身的性质。这是简化模型，实际利率和费率各家不同。</p>
+<p><strong>第六步：算风险等级怎么对应波动。</strong></p>
+<p>R2 级产品，历史最大回撤通常在 0.5% 到 1.5% 之间；R3 级因为掺了股票，回撤可能到 5% 甚至更多；R4、R5 更高。</p>
+<p>用 10 万元算：</p>
+<ul>
+<li>R2 回撤 1%：亏 1 000 元</li>
+<li>R3 回撤 5%：亏 5 000 元</li>
+<li>R5 回撤 30%：亏 30 000 元</li>
+</ul>
+<p>同一个“10 万”，在不同等级下面，最坏情况的亏损量级差 30 倍。选产品前先看这个数，比看“年化 4.1%”有用得多。</p>
+<h3>真实世界的历史例子：2022 年 3 月和 2022 年 11 月</h3>
+<p><strong>例子一：2022 年 3 月，中国银行理财第一次大规模破净。</strong></p>
+<p>2022 年 1 月 1 日，资管新规过渡期正式结束，银行理财全面净值化。两个月后，2022 年 3 月，大量 R2 级固收类理财跌破净值。据当时银行业理财登记托管中心和中国证券报等公开报道，2022 年 3 月破净的理财产品数量超过 2 000 只，占当时存续产品的一定比例。原因不复杂：这些产品大量持有债券，2022 年 2 月末到 3 月中旬，10 年期国债收益率从约 2.7% 上行到约 2.85%，债券价格下跌，净值跟着跌。</p>
+<p>用我们学的词说：债券价格和利率反向走，利率往上，手里债券的市价往下，净值化以后这个下跌当天就体现在账面上。以前报价式理财会把这个波动藏起来，现在藏不住了。</p>
+<p><strong>例子二：2022 年 11 月，债市调整引发第二轮破净。</strong></p>
+<p>2022 年 11 月中旬，防疫政策优化和地产支持政策密集出台，市场预期转变，债市快速调整。10 年期国债收益率在两周内从约 2.65% 上行到约 2.9%，短端上行更快。结果是：大量 R2 理财和纯债基金净值快速下跌，部分产品一周跌掉几个月的收益。</p>
+<p>更麻烦的是负反馈：投资者看到破净就赎回，理财子公司被迫卖出债券应对赎回，卖出又压低债券价格，净值再跌，再引发赎回。这个链条在 2022 年 11 月到 12 月初真实上演过。</p>
+<p>两个例子放在一起看，结论很清楚：净值化以后，“稳健”指的是底层资产以债券为主、波动相对小，不是指不会跌。R2 级产品可以在一周内亏掉半年的票息，这就是 0.5% 到 1.5% 回撤在现实中的样子。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“银行卖的理财，银行会兜底。”</strong></li>
+</ul>
+<p>错。2018 年资管新规之后，刚性兑付被明确打破，银行理财子公司是独立法人，产品亏损由投资者承担。2022 年 3 月和 11 月两次破净，没有任何一家银行拿自有资金补足投资者本金。销售经理说“我们行的产品很稳”，说的是历史波动小，不是承诺保本。合同里写“业绩比较基准 3.0%”，那是参考值，不是欠条。</p>
+<ul>
+<li><strong>误解二：“R2 级就是保本，R1 级才不保本。”</strong></li>
+</ul>
+<p>错。R1 到 R5 是风险高低的排序，不是保本与否的分界线。R1 级产品主要投存款和高等级债券，本金损失可能性极低，但“极低”不等于零。R2 级明确允许出现本金亏损，2022 年大量 R2 产品破净就是证据。真正保本的是存款，因为有存款保险，50 万元以内本息受偿。理财没有这层保护。</p>
+<ul>
+<li><strong>误解三：“净值跌了就是亏了，涨了就是赚了。”</strong></li>
+</ul>
+<p>不完全对。净值是账面价格，只有在你卖出或产品到期清算时，账面才变成实际。净值 0.9962 时你不卖，后面涨回 1.01，你就是赚的；净值 1.03 时你不卖，后面跌回 0.99，你赚的也会吐回去。所以买净值型产品，要同时看两个数：一是回撤有多大，二是你大概什么时候要用这笔钱。三年不用的钱和三个月后要交首付的钱，能承受的净值波动完全不同。这也是风险承受能力测评存在的意义。</p>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>银行理财子公司</td><td>银行把理财业务单独拆出来成立的独立公司，产品亏了银行不兜底，2018 年后陆续设立。</td></tr>
+<tr><td>净值化</td><td>理财产品像基金一样每份标一个价格，涨跌都算投资者的，不再承诺固定收益率。</td></tr>
+<tr><td>破净</td><td>产品净值跌破 1.0000，比如 1 元买入变成 0.9962 元，账面上本金出现亏损。</td></tr>
+<tr><td>风险等级R1-R5</td><td>产品风险从低到高的五档标记，数字越大波动和亏损可能越大，R2 也不保本。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<p><strong>练习 1：查余额宝/零钱通，算 1 万元一天赚多少。</strong></p>
+<p>打开支付宝，点“余额宝”；或打开微信，点“我—服务—理财通—零钱通”。记录两个数字：七日年化收益率、万份收益。用万份收益直接算：1 万元放一天，收益约等于万份收益。再点开产品说明，找到基金管理人和托管银行。看一眼：钱不是平台自己拿去用，平台只是入口。</p>
+<p><strong>练习 2：在手机银行找一款净值化银行理财。</strong></p>
+<p>打开手机银行，进理财区，筛风险等级 R2 及以下。找一款银行理财子公司发行的净值化产品。记录三项：风险等级、单位净值、是否破净。单位净值低于 1，就是破净。再点产品说明，找托管银行。若页面有历史最大回撤，也记下来。R1 到 R5，数字越大，波动通常越大。</p>
+<p><strong>练习 3：用 CPI 同比对照货币基金收益。</strong></p>
+<p>打开国家统计局网页，或财经 App，搜“CPI 同比”。记下最新一个月的数据。用货币基金七日年化收益率减去 CPI 同比，得到大致实际收益。写一句话：这笔钱跑赢通胀没有。这是简化算法，但足够你看清大方向。</p>
+<h3>间隔复习题（第 4 天）</h3>
+<p><strong>1.（1 天前）</strong> 某月制造业 PMI 为 49.8，上月为 50.1。制造业在扩张还是收缩？动能变强还是变弱？</p>
+<p><em>(参考答案：低于荣枯线 50，处于收缩；环比下降，动能变弱。)</em></p>
+<p><strong>2.（3 天前）</strong> 10 万元买一年期单利产品，年化利率 3%。同年 CPI 同比 2%。名义收益、实际收益大致各多少？</p>
+<p><em>(参考答案：名义收益 3000 元；实际收益约 1000 元，实际收益率约 1%。)</em></p>
+<p><strong>3.（3 天前）</strong> 某基金单位净值从 1.5 跌到 1.2。最大回撤是多少？</p>
+<p><em>(参考答案：从 1.5 跌到 1.2，跌幅 0.3÷1.5＝20%。)</em></p>
+<p><strong>4.（今日巩固）</strong> 余额宝七日年化收益率 1.8%，万份收益 0.49 元。放 1 万元，一天收益约多少？七日年化等于未来承诺吗？</p>
+<p><em>(参考答案：一天约 0.49 元；不等于承诺，它只是过去 7 天的年化表现。)</em></p>
+<h3>明日预告</h3>
+<p>明天拆三张“欠条”。第一张：债券（政府或企业向你借钱打的欠条，明天细讲）。国债（中央政府借钱的欠条）、地方债（地方政府借钱的欠条）、企业债（公司借钱的欠条），票面利率（欠条上写明的利息率）和到期日（还本那天）怎么看？</p>
+<p>第二张：市场利率一往上走，债券价格为什么往下掉？欠条没变，价格却在跳跷跷板。谁在背后推？</p>
+<p>第三张：欠条也会赖账。信用评级（第三方给还钱能力打分）怎么用？纯债基金（只买债券的基金）和二级债基（主要买债券、少量买股票的基金），差在哪一刀？明天见。</p>
+</article>
+<nav class="pager">
+  <a href="day_03.html">← 上一课（第 3 天）</a>
+  <a href="glossary.html">去复习金融词典 →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜基金是什么：基金公司、托管银行、份额、净值</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜货币基金：余额宝的钱去哪了、七日年化、万份收益</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜银行理财 vs 基金：净值化、破净、风险等级R1-R5</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

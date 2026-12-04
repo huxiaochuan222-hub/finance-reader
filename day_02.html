@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 2 天｜你存进银行的钱去哪了：银行、央行与利率之锚</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_02">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 2 天｜你存进银行的钱去哪了：银行、央行与利率之锚</h1>
+<div class="meta-strip">
+  <span>📝 约 8,982 字</span>
+  <span>⏱ 预计 26 分钟</span>
+  <span>📑 共 5 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<blockquote>
+<p><strong>今日导读</strong>：今天是周日，除了第 2 天的三节正课，文末附有一份<strong>本周市场动态与重点新规周报</strong>，用这两天刚学过的词读懂最近一周的市场大波动。</p>
+</blockquote>
+<p>昨天我们弄懂了钱的三条基本规律：放着不动会被<strong>通货膨胀</strong>吃掉<strong>购买力</strong>，放对了地方能靠<strong>复利</strong>越滚越大，想拿高<strong>年化收益率</strong>就得承担<strong>波动</strong>和<strong>回撤</strong>。今天顺着最日常的动作往下问：<strong>当你把 10 万块存进手机银行，这笔钱到底去哪了？</strong></p>
+<ul>
+<li><strong>模块一</strong>：银行怎么赚钱——你存的钱借给了谁，银行会不会倒闭？</li>
+<li><strong>模块二</strong>：央行和货币——管所有银行的“大管家”是谁，新闻里说的“降准、降息、释放一万亿”怎么变出来的？</li>
+<li><strong>模块三</strong>：利率是万物之锚——银行门口写的一个小小百分数，怎么同时拽着存款、房贷、企业利润和股票价格？</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜银行怎么赚钱：存贷利差、准备金、银行会不会倒</h2>
+<p>你打开手机银行把 10 万块存进去。如果是活期，年<strong>利率</strong>大概只有 <strong>0.1%</strong>，一年<strong>利息</strong>才 100 块；就算存一年定期，2025 年以来国有四大行挂牌利率也降到了 <strong>0.95%</strong> 左右，一年利息 950 块。可朋友去同一家银行办房贷，银行每年收他 <strong>3.5%</strong> 左右的利息，10 万块一年收 3500 块。</p>
+<p>你可能会疑惑：银行不种地也不造手机，光把钱收进来再借出去，真能赚这么多吗？更重要的是：<strong>如果银行把我的钱全都借出去了，明天我急用钱去取，它拿什么还给我？</strong></p>
+<h3>先用大白话认清五个新词</h3>
+<ol>
+<li><strong>活期存款</strong>：随时都能取出来花的存款。今天存明天买菜就能划走，银行不知道你何时用钱，所以给的<strong>利率</strong>极低。</li>
+<li><strong>定期存款</strong>：跟银行约好存一段固定期限（如 3 个月、1 年、3 年）的存款。银行能踏实安排这笔钱，给的<strong>利率</strong>比活期高；如果没到期提前取，一般只按活期利率算利息。不过最近这两年也出现了一个特别的现象：在不少大银行里，存 3 年期的定期利率和存 5 年期的相差无几，甚至差不多一样高，说明银行更倾向于把存款期限控制在 3 年以内，不愿意为太长期限锁定太高的利息成本。</li>
+<li><strong>存贷利差</strong>：银行收贷款的利率，减去付给储户存款的利率，中间剩下的差价。这是银行最核心的收入来源。</li>
+<li><strong>存款准备金</strong>：国家规定，银行每收到一笔存款不能全部借出，必须硬性留下一小部分交给<strong>央行</strong>（管所有银行的国家最高金融机关，模块二细讲）保管。这笔不能乱动的押金，就是<strong>存款准备金</strong>。</li>
+<li><strong>流动性</strong>：大白话就是<strong>“手头有没有现钱，或手里的东西能不能很快、又不亏本金地换成现金”</strong>。钱包里的现金和活期存款流动性最好；一套房子要挂半年才卖掉，流动性就很差。对银行来说，流动性就是储户来取钱时能不能立刻拿出真金白银。</li>
+</ol>
+<h3>算一笔账：一家小银行拿到 100 万存款后怎么运转？</h3>
+<p>我们自己开一家“安心银行”。今天储户一共存进 <strong>100 万元</strong>。</p>
+<p><strong>第一步：先按规矩切出“存款准备金”</strong></p>
+<p>假设国家规定，每收 100 元存款必须留 <strong>6.2%</strong> 当<strong>存款准备金</strong>（这正是中国目前各类银行加权平均后的真实大约水平）。</p>
+<ul>
+<li>100 万元 × 6.2% = <strong>6.2 万元</strong>。这笔钱打进央行专用账户，安心银行一分也不能借给别人。</li>
+</ul>
+<p><strong>第二步：再自己留点现金应付日常取款</strong></p>
+<p>剩下的钱是 100 万 − 6.2 万 = <strong>93.8 万元</strong>。银行不敢全借出去，万一明天有人来取 2 万买车怎么办？所以银行还会额外留一笔现金在账上，假设留 <strong>3.8 万元</strong>。真正能拿去放贷款的，是 <strong>90 万元</strong>。</p>
+<p><strong>第三步：算一算“存贷利差”和真实利润</strong></p>
+<p>按现实里的常见利率算一年账：</p>
+<ul>
+<li><strong>付给储户的成本</strong>：假设 100 万里有 30 万<strong>活期存款</strong>（年利率 0.1%，利息 300 元），70 万一年期<strong>定期存款</strong>（年利率 0.95%，利息 6,650 元）。一年总存款成本 <strong>6,950 元</strong>，平均成本约 <strong>0.695%</strong>。</li>
+<li><strong>收借款人的利息</strong>：90 万元贷款按 <strong>3.5%</strong> 借给买房人和小企业，一年收到利息 90 万 × 3.5% = <strong>31,500 元</strong>。</li>
+<li><strong>准备金的微薄利息</strong>：存在央行的 6.2 万元，央行也会给一点利息（目前中国按 1.62% 算），约 <strong>1,004 元</strong>。</li>
+</ul>
+<p>合起来：一年利息总收入 32,504 元，减去利息支出 6,950 元，账面净利息收入 <strong>25,554 元</strong>。</p>
+<p>先别以为这就是纯利润，这 2.55 万元还要扣掉三块硬支出：</p>
+<ol>
+<li><strong>房租、系统和员工工资</strong>：全国网点房租、手机银行系统维护、员工工资，以及交给国家<strong>存款保险</strong>基金的保费。</li>
+<li><strong>坏账损失（最要命的一项）</strong>：借出去的 90 万里，只要有一个借 2 万元的小老板生意垮了还不上钱，这一年辛苦赚的利息就全赔光了。</li>
+<li><strong>现实里的利率差更窄</strong>：现实中很多储户存的是 3 年期高息定期，银行之间互相借钱的成本也更高，而企业贷款利率常打折。这两年国内大型银行真正的净利差（总利息收入减支出除以放出去赚钱的本金）已经降到 <strong>1.4%～1.6%</strong> 左右，每 100 万元存款一年真正落袋的净利润往往只有几千块。</li>
+</ol>
+<p><strong>第四步：如果突然有 20 万人同时来取钱，会发生什么？</strong></p>
+<p>安心银行手头随时能拿出的现钱只有留下的 3.8 万元，90 万已经借出去变成了 3 年后、30 年后才陆续收回来的贷款。平时张阿姨取 1 万、李叔叔存 1.5 万，进出正好抵消。可一旦传出谣言“安心银行快倒了”，储户恐慌之下一天内冲过来要取走 <strong>20 万元</strong>（这种恐慌之下同时把钱取光的现象叫<strong>挤兑</strong>），银行拿不出 20 万现金，就算借出去的 90 万将来一分不少收得回来，今天<strong>流动性</strong>一断，银行照样关门。</p>
+<h3>真实世界的历史例子：银行真的会倒吗？</h3>
+<p><strong>例子一：2023 年 3 月，美国硅谷银行 48 小时闪崩倒闭</strong></p>
+<p>硅谷银行曾是美国第 16 大银行，截至 2022 年底总资产（银行手里的现金、贷款和投资等全部家当，第 7 天细讲）约 <strong>2,090 亿美元</strong>，存款 <strong>1,730 多亿美元</strong>。它踩中两个致命问题：</p>
+<ol>
+<li>把随时可能被取走的<strong>活期存款</strong>，拿去买了大量 10 年期以上的美国政府欠条（第 5 天细讲的国债，当时利息只有 1%～2%）；</li>
+<li>美国联邦<strong>存款保险</strong>的赔付上限是每个账户 25 万美元，而该行客户几乎全是大额科技企业，约 <strong>89%～93%</strong> 的存款超过赔付上限。</li>
+</ol>
+<p>2022 年起美国大幅加息，老的低息欠条在市场上变得很不值钱（原因模块三讲）。与此同时科技创业公司融不到钱，纷纷取款发工资：</p>
+<ul>
+<li><strong>3 月 8 日</strong>：硅谷银行被迫卖掉一批账面亏钱的欠条凑现金，实亏 <strong>18 亿美元</strong>，当晚宣布发新股份补窟窿。</li>
+<li><strong>3 月 9 日</strong>：创业圈消息炸开，储户在手机网银上狂点转账，<strong>一天之内挤兑走 420 亿美元</strong>（占全行存款近四分之一）。</li>
+<li><strong>3 月 10 日</strong>：监管机构宣布其<strong>流动性</strong>枯竭、正式关门接管。从公告到倒闭不到 <strong>48 小时</strong>。</li>
+</ul>
+<p><strong>例子二：2019 年 5 月，中国包商银行被依法接管</strong></p>
+<p>再看国内。包商银行曾是一家总资产约 <strong>5,500 亿元</strong>、存款约 <strong>4,000 亿元</strong>的银行。它因为大股东长期违规占用巨额资金形成大窟窿，自己赔穿了家底；其他银行听说后不敢再短期借钱给它，<strong>流动性</strong>链条彻底断裂。<strong>2019 年 5 月 24 日</strong>，中国<strong>央行</strong>和银保监会宣布依法接管包商银行。最终处置非常清晰：</p>
+<ul>
+<li>个人储户的存款本息 <strong>100% 全额兑付</strong>（50 万元以内的受<strong>存款保险</strong>法定保护，当时为了稳住信心，个人超出部分也全额保障了）；</li>
+<li>5,000 万元以下的企业债权全额保障，5,000 万元以上的大额机构债权则打破了过去的<strong>刚性兑付</strong>，按比例承担了部分损失。</li>
+</ul>
+<p>这两起案例告诉普通人：<strong>银行确实会倒；但只要单家银行存款本息控制在 50 万元以内，有法定存款保险兜底，本息极度安全。</strong></p>
+<p>顺便算一笔非常实用的自保账：假如你攒下了 <strong>80 万元</strong>打算全部存定期，千万不要全部塞进同一家银行。最稳妥的做法是拆成两家正规银行，比如 A 银行放 <strong>45 万元</strong>、B 银行放 <strong>35 万元</strong>（留出利息空间，保证到期时“本金 + 利息”在任何一家都不超过 50 万元上限）。如果为了图某家小银行多给 0.3% 的利息把 80 万全存进去，一年虽然多赚 2,400 元利息，但超出的 30 万本金万一遇到极端风险就失去了全额兜底保护，划不来。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“存进银行的 10 万块是锁在金库里帮我保管的。”</strong></li>
+</ul>
+<p>不是。银行给你利息是因为拿走了这笔钱的使用权，留下约 6% 的准备金和一点备付现金后，把近 90% 借给别人，靠<strong>存贷利差</strong>生存。</p>
+<ul>
+<li><strong>误解二：“只要借出去的钱将来都能收回来，银行就绝对不会倒。”</strong></li>
+</ul>
+<p>错。一家银行可能不是“赔光了家底”，而是死于“今天拿不出现金”的<strong>流动性</strong>危机。硅谷银行手里全是美国政府担保的欠条，依然在 48 小时内倒闭。</p>
+<ul>
+<li><strong>误解三：“银行利差全是在赚黑心钱。”</strong></li>
+</ul>
+<p>你存的是随时能取的活期，买房人却要借 30 年；如果借款人跑路赖账（金融上叫<strong>信用风险</strong>），亏损由银行自己扛。利差包含银行承担这种赖账风险和提供中介服务的成本。</p>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>活期存款</td><td>随时能取出来花的存款，自由度最高，利率最低</td></tr>
+<tr><td>定期存款</td><td>约定存固定期限的存款，提前取按活期算，利率高于活期</td></tr>
+<tr><td>存贷利差</td><td>银行收贷款的利率减去付存款的利率，中间赚的差价</td></tr>
+<tr><td>存款准备金</td><td>规定银行每收一笔存款，必须交给央行留存、不能外借的押金</td></tr>
+<tr><td>流动性</td><td>手头有没有现钱，或手里的东西能不能很快、不亏本金地换成现金</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜央行和货币：央行是谁、钱是怎么“印”出来的、降准降息</h2>
+<p>你在财经新闻里常看到一句话：<strong>“央行今日宣布降准 0.5 个百分点，向市场提供长期流动性约 1 万亿元。”</strong></p>
+<p>很多人下意识会脑补印钞厂机器开动、卡车拉出 1 万亿元百元大钞送到银行柜台。现实完全不是这样：今天全社会流通的钱，绝大部分不是印出来的纸钞，而是银行账本上跳出来的数字。</p>
+<h3>先用大白话认清五个新词</h3>
+<ol>
+<li><strong>央行</strong>：中央银行的简称，一个国家只有一家，是<strong>“银行的银行”</strong>和管钱管利率的大管家。在中国是<strong>中国人民银行</strong>，在美国叫<strong>美联储</strong>。普通人和一般公司不能去央行办卡或办房贷，它的客户是平时老百姓能去存钱借钱的普通银行（习惯叫<strong>商业银行</strong>，比如工农中建招行）以及国家财政（政府管收税和花钱的部门）。</li>
+<li><strong>基础货币</strong>：由央行直接创造出来的“源头钱”，包括社会上流通的纸币硬币，加上商业银行存在央行账户里的<strong>存款准备金</strong>。全社会所有的钱，都以它为种子繁殖出来。</li>
+<li><strong>货币乘数</strong>：1 元<strong>基础货币</strong>经过银行系统一轮一轮“存进去、再借出去”，最后在全社会账面上放大出的存款总倍数。</li>
+<li><strong>降准</strong>：央行把要求银行交的<strong>存款准备金</strong>比例往下调（例如从 10% 降到 9.5%），让银行少押钱在央行，多出自由可借的钱。</li>
+<li><strong>降息</strong>：央行把整个金融体系的基准利率往下调（压低商业银行向央行借钱的利率，并引导银行跟着下调给企业和居民的贷款利率）。</li>
+</ol>
+<h3>算一笔账：1,000 元“源头钱”，怎么变出 10,000 元？</h3>
+<p>假设一个封闭小岛上只有一家银行，岛上央行规定：<strong>存款准备金比例是 10%</strong>（为了心算清晰先用 10%）。现在央行往岛上投入 <strong>1,000 元基础货币</strong>（比如向小张买回一张政府欠条，把 1,000 元打进他的银行账户）。</p>
+<ul>
+<li><strong>第 1 轮</strong>：小张账上多了 <strong>1,000 元</strong>存款。银行留 10%（100 元）交央行当准备金，把 <strong>900 元</strong>借给面馆老王买和面机。</li>
+<li><strong>第 2 轮</strong>：卖机器的厂家收到 900 元存回银行。现在岛上银行总存款是多少？1,000 + 900 = <strong>1,900 元</strong>！银行留 10%（90 元），把 <strong>810 元</strong>借给装修队小李。</li>
+<li><strong>第 3 轮</strong>：材料商收到 810 元存回银行，总存款变成 1,000 + 900 + 810 = <strong>2,710 元</strong>。银行留 10%（81 元），再借出 <strong>729 元</strong>……</li>
+</ul>
+<p>只要大家收到钱存回银行、银行继续往外借，滚下去就是这样：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>轮次</th><th>新存进银行的钱</th><th>留下的准备金（10%）</th><th>借出去的钱（90%）</th><th>累计社会总存款</th></tr></thead><tbody>
+<tr><td>第 1 轮</td><td>1,000 元</td><td>100 元</td><td>900 元</td><td>1,000 元</td></tr>
+<tr><td>第 2 轮</td><td>900 元</td><td>90 元</td><td>810 元</td><td>1,900 元</td></tr>
+<tr><td>第 3 轮</td><td>810 元</td><td>81 元</td><td>729 元</td><td>2,710 元</td></tr>
+<tr><td>……</td><td>……</td><td>……</td><td>……</td><td>……</td></tr>
+<tr><td>滚到底</td><td>全部相加</td><td>1,000 元</td><td>9,000 元</td><td><strong>10,000 元</strong></td></tr>
+</tbody></table></div>
+<p>滚到最后，所有留下的准备金加起来正好是最初那 1,000 元，而全岛居民和商家账户里的存款总额变成了 <strong>10,000 元</strong>！算法极其简单：</p>
+<p><strong>理论最大货币乘数 = 1 ÷ 存款准备金比例</strong> = 1 ÷ 10% = <strong>10 倍</strong>。</p>
+<p>谁也没多印一张纸钞，多出的 9,000 元全靠“一个人的支出变成另一个人的收入、再通过银行借给第三个人”创造出来。现实里大家钱包还会留少量现金，银行也会多留点备用钱，所以实际乘数比理论上限略小（比如中国当前加权平均存款准备金率约 6.2%，理论上能乘出 16 倍多，现实里的实际<strong>货币乘数</strong>大约在 <strong>8 倍</strong>上下）。</p>
+<p><strong>再看央行平时是怎么把“基础货币”放出去的，以及“降准”“降息”各自拧哪个阀门：</strong></p>
+<p>很多人好奇：央行不直接给老百姓发钱，那那最初的 1,000 元<strong>基础货币</strong>是怎么流进银行系统的？常见方式只有两种：一是央行直接向商业银行<strong>借出短期或中期资金</strong>（商业银行拿手里的国债等安全欠条作抵押，按央行定的利息借钱）；二是央行直接从商业银行手里<strong>买下它持有的国债</strong>，把买国债的钱打进商业银行在央行的准备金账户。你看，钱就这样凭空多进了系统里，却没有印一张新纸钞。</p>
+<p>弄清源头，再看<strong>降准</strong>和<strong>降息</strong>两个阀门：</p>
+<ol>
+<li><strong>降准拧“倍数阀门”</strong>：如果准备金比例从 <strong>10% 降到 8%</strong>，理论<strong>货币乘数</strong>从 1 ÷ 10% = <strong>10 倍</strong>跳到 1 ÷ 8% = <strong>12.5 倍</strong>。央行一分新钱没多发，原本 1,000 元基础货币能撑起的社会总存款上限直接从 10,000 元涨到 <strong>12,500 元</strong>，相当于银行原来冻在央行账上的押金解冻了，能拿去放贷。</li>
+<li><strong>降息拧“意愿阀门”</strong>：光银行有钱可借还不够。如果贷款利息太高，老板和买房人不愿借钱，第 1 轮后链条就会断掉。这时央行<strong>降息</strong>，降低银行向央行借钱的利息成本，引导贷款利率往下走，大家觉得借钱划算、愿意去建厂买房，<strong>货币乘数</strong>才能真正转起来。</li>
+<li><strong>一个容易被忽略的组合拳</strong>：有时你会看到新闻里央行<strong>“降准”和“降息”同时用</strong>——先用<strong>降准</strong>给银行松绑出大量可借的钱（让水池里有水），再用<strong>降息</strong>把借钱价格打下来（让大家愿意开水龙头用钱），两步配合才能把水真正引到商店、工厂和普通家庭手里。</li>
+</ol>
+<h3>真实世界的历史例子：拧对阀门与阀门失灵</h3>
+<p><strong>例子一：中国 2024 年至 2025 年的两次全面降准</strong></p>
+<p>中国人民银行先后在 <strong>2024 年 9 月 27 日</strong>和 <strong>2025 年 5 月 15 日</strong>两次下调金融机构存款准备金率各 <strong>0.5 个百分点</strong>。每次都向金融市场释放约 <strong>1 万亿元</strong>长期低成本资金，使中国金融机构加权平均<strong>存款准备金</strong>率降至 <strong>约 6.2%</strong>。这不是印钞机狂印纸币，而是给商业银行原本压在央行的押金松绑了 1 万亿出来支持放贷。</p>
+<p><strong>例子二：美国 1970 年代的通胀教训与日本 1990 年代的“推绳子”困境</strong></p>
+<ul>
+<li><strong>放太多钱的后果（美国 1970 年代末）</strong>：当时美国发出过多<strong>基础货币</strong>叠加石油涨价，钱远多过商品，导致<strong>通货膨胀</strong>失控，1980 年美国 <strong>CPI</strong> 同比涨幅一度冲破 <strong>14%</strong>。美联储最后痛下决心把基准利率拉到接近 20%，硬是用超高利率砸下了物价。</li>
+<li><strong>没人借钱的困境（日本 1990 年代起）</strong>：日本房价和股市大跌后，企业和家庭拼命还债、不敢借钱。即便日本央行把利率降到接近 <strong>0%</strong>、塞进海量<strong>基础货币</strong>，由于没人肯贷，第 2 轮、第 3 轮根本滚不起来，<strong>货币乘数</strong>大幅萎缩，日本陷入二十多年的<strong>通货紧缩</strong>泥潭。经济学家管这叫<strong>“用绳子推车”</strong>——拉车时绳子管用（加息能压过热），推车时绳子使不上劲（没人愿借钱时，降息降准也很难硬逼着大家花钱）。</li>
+</ul>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“央行就是一家大银行，普通人也能去开户存钱。”</strong></li>
+</ul>
+<p>不行。央行不面向个人营业，它的客户是普通银行和国家财政，目标是稳定物价和金融系统不出乱子。</p>
+<ul>
+<li><strong>误解二：“央行印钱就是开印钞机多印百元大钞。”</strong></li>
+</ul>
+<p>纸钞在今天全社会资金里只占极小零头（不到 5%）。现代<strong>央行</strong>发<strong>基础货币</strong>主要是改商业银行在央行电子账户上的数字。</p>
+<ul>
+<li><strong>误解三：“只要降准降息，房价和物价明天就一定会暴涨。”</strong></li>
+</ul>
+<p>不一定。降准降息只是“把水池蓄满、把水价调便宜”，如果大家对未来收入没信心不愿借钱消费，水就只会停在银行内部空转。比如第 1 天我们看到，2023 年、2024 年中国社会上的存款总量其实一直在增加，央行也在持续降息、<strong>降准</strong>，但 <strong>CPI</strong> 全年却只涨了 0.2% 左右——原因正是很多家庭拿到钱后没有拿去买房或大额消费，而是把钱存进了<strong>定期存款</strong>，钱没有冲到菜市场和商场里去抢商品，物价自然涨不起来。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>央行</td><td>国家的货币大管家，“银行的银行”，管发钱和定基准利率</td></tr>
+<tr><td>基础货币</td><td>央行直接发出的最底层“源头钱”（社会现金 + 银行存央行的准备金）</td></tr>
+<tr><td>货币乘数</td><td>1 元基础货币通过银行“存进再借出”，最终在全社会放大出的总倍数</td></tr>
+<tr><td>降准</td><td>调低存款准备金比例，让银行把押金拿出来放贷，拧大放大倍数</td></tr>
+<tr><td>降息</td><td>央行下调基准利率，降低全社会借钱的利息成本</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜利率是万物之锚：利率高低怎么影响存款、房贷、企业和股价</h2>
+<p>前两个模块看清了钱在银行和央行之间怎么转。模块三要回答整套 14 天课程里会反复用到的问题：<strong>为什么说“利率是金融世界里所有资产价格的锚”？</strong></p>
+<p>所谓“锚”，就是船抛进海底的重铁块——船可以随波晃动，但活动范围永远被铁锚拴住。大洋彼岸的美联储宣布“不降息”，第二天国内金店金价、美股科技产品价格、甚至银行售卖的理财收益（银行按实际盈亏算价值的理财产品，第 4 天细讲）都会跟着晃动，靠的就是这根锚。</p>
+<h3>先用大白话认清四个新词</h3>
+<ol>
+<li><strong>无风险利率</strong>：在一个市场上，<strong>几乎没有违约风险（借钱不还的风险）、几乎确定能稳稳拿回本息</strong>的最高基准收益率。通常用大国的<strong>国债</strong>（国家打的欠条，第 5 天细讲）利率来代表，它是所有其他投资用来比价的“起步底线”。</li>
+<li><strong>LPR</strong>：全称“贷款市场报价利率”，是中国人民银行每月 20 日公布的官方贷款基准利率，分为 <strong>1 年期</strong>（参考短期贷款）和 <strong>5 年期以上</strong>（参考房贷和长期大额贷款）。你去银行借钱，合同利率基本都在它上面加减点。</li>
+<li><strong>融资成本</strong>：个人或公司为了借钱或筹钱，每年必须付出的利息和手续费代价。利率越低，融资成本越低。</li>
+<li><strong>估值跷跷板</strong>：先用大白话解释一下什么是“估值”——<strong>一件资产（比如一套能收租的房子、或一家能赚钱的公司，第 7 天和第 13 天细讲）在市场上现在值多少钱、大家愿意出多少价钱买它</strong>，就叫它的估值。<strong>估值跷跷板</strong>指的是：<strong>无风险利率</strong>和<strong>资产的合理价格</strong>像坐在一个跷跷板的两端——利率升上去，另一头的合理价格常会被压下来；利率降下来，另一头的合理价格常会被抬上去。</li>
+</ol>
+<h3>算一笔账：利率一动，三本账同时变天</h3>
+<p>#### 第一本账：无风险利率怎么压出“估值跷跷板”？</p>
+<p>假设街口有家极稳的便利店，每年扣完房租人工，稳稳给你净赚 <strong>10 万元</strong>。店主想把店卖给你，你愿意出多少钱？这高度取决于<strong>隔壁国债（无风险利率）给多少钱</strong>。</p>
+<ul>
+<li><strong>情况 A：无风险利率只有 2%</strong></li>
+</ul>
+<p>买国家担保的国债每年稳赚 2%。开便利店更操心，你心里算盘一打：起码要比国债多赚 3% 才值得干，也就是要求每年回报 <strong>2% + 3% = 5%</strong>。</p>
+<p>每年稳赚 10 万，要达到 5% 的年化回报，这家店最多值：10 万 ÷ 5% = <strong>200 万元</strong>。</p>
+<ul>
+<li><strong>情况 B：大幅加息后，无风险利率飙升到 5%</strong></li>
+</ul>
+<p>现在买绝对安全的国债每年都能稳拿 5% 了，你绝不会再花 200 万去买每年只赚 10 万（5%）的便利店！你依然要求比国债多 3% 补偿，要求回报变成 <strong>5% + 3% = 8%</strong>。</p>
+<p>同样一年赚 10 万的便利店，合理价码直接跌成：10 万 ÷ 8% = <strong>125 万元</strong>。</p>
+<p>你看：<strong>便利店一年赚 10 万的能力一分钱没变，仅仅因为无风险利率从 2% 升到 5%，它的合理售价就从 200 万摔到了 125 万，跌去 37.5%！</strong></p>
+<p>而且，同样这条<strong>估值跷跷板</strong>原理，不仅压在股票和店铺上，也一样压在<strong>房子</strong>和<strong>长期欠条（国债）</strong>上：</p>
+<ul>
+<li>如果是一套年租金净收入 4 万元的房子，无风险利率 2% 时，大家愿意出 200 万买它（租金回报率 2% 左右）；一旦无风险利率涨到 5%，存银行买国债都比收租高出两倍多，愿意接盘这套房的人就会大幅减少，房价自然承压。</li>
+<li>如果是那种“现在还不怎么赚钱、画饼说 10 年后才赚大钱”的高科技小店，利率涨上去时它跌得比便利店更狠——因为越是遥远未来的钱，在高利率眼里折算回今天的价值就越缩水。反过来降息时，它们的价格又会被跷跷板抬回高位。</li>
+</ul>
+<p>#### 第二本账：LPR 降了，房贷到底省多少钱？</p>
+<p>假设贷款 <strong>100 万元</strong>、期限 <strong>30 年</strong>（360 个月），按最常见的<strong>等额本息</strong>还款（每月还款总额一模一样，早期利息占大头、后期本金占大头），只看 <strong>5 年期以上 LPR</strong> 本身（暂按无额外加减点计算）：</p>
+<ul>
+<li><strong>2019 年底</strong>（4.80%）：每月月供约 <strong>5,232.64 元</strong>，30 年总利息约 <strong>88.38 万元</strong>；</li>
+<li><strong>2024 年底</strong>（3.60%）：每月月供降到约 <strong>4,543.53 元</strong>，30 年总利息约 <strong>63.57 万元</strong>；</li>
+<li><strong>2025 年 5 月至今（2026 年 11 月）</strong>（3.50%）：每月月供约 <strong>4,490.45 元</strong>，30 年总利息约 <strong>61.66 万元</strong>。</li>
+</ul>
+<p>前后一比：100 万房贷每月少还 <strong>742 元</strong>，30 年下来足足省出 <strong>26.7 万元</strong>的<strong>购买力</strong>。</p>
+<p>这里顺便算清一个很多人搞混的细节：<strong>为什么 LPR 降了，你的月供却不是下个月马上降？</strong></p>
+<p>因为房贷合同里通常有两条约定：</p>
+<ol>
+<li><strong>“加点”部分固定，只跟着 LPR 变动</strong>：比如你 2020 年买房时签的是 <code>5 年期以上 LPR + 0.60%</code>（当时 LPR 是 4.65%，你实际利率是 5.25%）。后来 LPR 降到 3.50%，在没有国家统一批量调整存量房贷加点的情况下，你的实际利率会变成 <code>3.50% + 0.60% = 4.10%</code>，而不是直接变成 3.50%。</li>
+<li><strong>每年只有一个“重定价日”</strong>：绝大多数人的重定价日定在每年 <strong>1 月 1 日</strong>，或者当年银行给你放款的那一天。假如 2024 年 10 月 LPR 刚降过一次，你的月供在 11 月、12 月并不会变，要等到 2025 年 1 月 1 日才统一按最新 LPR 重新算月供。知道这两条，你就再也不用对着手机银行账单怀疑是不是银行算错了。</li>
+</ol>
+<p>#### 第三本账：一家小工厂的“融资成本”账</p>
+<p>一家零件厂想买新设备扩产，需要借 <strong>1,000 万元</strong>，预计新设备一年能多创造 45 万元毛利润：</p>
+<ul>
+<li>利率 <strong>5.0%</strong> 时，一年光利息就要交 <strong>50 万元</strong>，干一年反而倒亏 5 万，老板直接放弃扩产；</li>
+<li><strong>降息</strong>后<strong>融资成本</strong>降到 <strong>3.0%</strong>，一年利息只要 <strong>30 万元</strong>，老板净落 15 万，于是拍板借钱买设备、多招工人，整条经济链条就活了。</li>
+</ul>
+<h3>真实世界的历史例子：利率跷跷板的两面</h3>
+<p><strong>例子一：2022 年美国暴力加息，压垮科技股跷跷板</strong></p>
+<p>2022 年美国为了压住飙到 9.1% 的<strong>通货膨胀</strong>，美联储从 2022 年 3 月到 2023 年 7 月连续加息 <strong>11 次</strong>，累计拉高基准利率 <strong>5.25 个百分点</strong>。作为全球核心<strong>无风险利率</strong>锚的 10 年期美国国债利率，从 2022 年初约 <strong>1.5%</strong> 一路飙到 2022 年 10 月约 <strong>4.2%～4.3%</strong>，2023 年 10 月更冲破 <strong>5.0%</strong>（2007 年以来新高）。</p>
+<p>跷跷板另一头的科技股（代表公司一小部分所有权的凭证叫<strong>股票</strong>，第 6 天细讲）遭到正面重击。2022 年全年，聚集了大量科技巨头的美国<strong>纳斯达克综合指数</strong>（把众多美国科技公司股票打包算出的平均价格温度计，第 9 天细讲）累计暴跌约 <strong>33.1%</strong>，创下 2008 年全球金融危机以来最惨的一年。</p>
+<p><strong>例子二：中国 2019–2026 年 LPR 下降与连续 18 个月按兵不动</strong></p>
+<p>中国 5 年期以上 <strong>LPR</strong> 从 2019 年底的 <strong>4.80%</strong> 一路下调到 2025 年 5 月的 <strong>3.50%</strong>，1 年期降至 <strong>3.00%</strong>，大大压低了全社会的<strong>融资成本</strong>和房贷支出。到 <strong>2026 年 11 月 20 日</strong>最新报价，两个品种的 LPR 已<strong>连续 18 个月维持不变</strong>——原因正是银行<strong>存贷利差</strong>已压得很薄，再单方面降贷不降存会伤及银行安全，同时也在观察前期政策的效果。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“降息对所有人都是好事。”</strong></li>
+</ul>
+<p>对借钱的房贷族和企业是利好，但对纯靠存款利息养老的老年储户来说，一年期定存降到 0.95%，利息收入大幅缩水。</p>
+<ul>
+<li><strong>误解二：“LPR 今天宣布降了，下个月房贷账单立刻变少。”</strong></li>
+</ul>
+<p>不会立刻变。大多数房贷一年只有一次“重定价日”（通常是每年 1 月 1 日或放款对应日），要等到下一个重定价日才会调整；另外早期合同里的固定“加点”不会自动消失。</p>
+<ul>
+<li><strong>误解三：“只要无风险利率往下掉，股票价格就一定涨。”</strong></li>
+</ul>
+<p>不一定。如果<strong>降息</strong>是因为经济太差、公司赚钱能力本身从 10 万腰斩到 4 万，就算估值倍数被抬高一点，总价格依然可能跌。</p>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>无风险利率</td><td>几乎没有违约风险、确定能拿到本息的基准收益率（通常看大国国债）</td></tr>
+<tr><td>LPR</td><td>贷款市场报价利率，国内央行每月 20 日公布的房贷和企业贷款基准线</td></tr>
+<tr><td>融资成本</td><td>借钱或筹钱必须付出的利息和费用代价</td></tr>
+<tr><td>估值跷跷板</td><td>无风险利率与资产合理价格像坐跷跷板两头：利率升压低估值，利率降抬高估值</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">本周市场动态与延伸阅读周报（2026 年 11 月 23 日–29 日 · 周日特辑）</h2>
+<p>今天是周日，也是用“已学过的词”读懂真实市场的第一篇周报。这周全球市场走得颇有戏剧性，我们严格只用第 1 天和第 2 天学到的概念，把最关键的三股力量拆开看：</p>
+<h3>1. 利率风向：中国守稳存贷利差，美国高通胀拉住加息预期</h3>
+<ul>
+<li><strong>国内</strong>：11 月 20 日中国 <strong>1 年期 LPR 维持 3.0%、5 年期以上维持 3.5%</strong>，连续 18 个月不变，说明银行<strong>存贷利差</strong>处于低位，国内没有急着再次全面<strong>降息</strong>。</li>
+<li><strong>海外</strong>：本周美国公布 10 月消费物价同比涨幅依然偏高（美国常用的物价追踪篮子指标叫 PCE，原理和第 1 天学的 <strong>CPI</strong> 一样），加上经济数据强劲，市场几乎笃定美联储 12 月还要再加息 0.25 个百分点。这把全球<strong>无风险利率</strong>（10 年期美债收益率）继续钉在 <strong>5% 附近的高位</strong>。</li>
+</ul>
+<h3>2. A 股与美股：流动性预期与估值跷跷板的各自拔河</h3>
+<p><em>(注：股市指数指把一篮子代表性公司股票打包算出的平均价格水平，第 9 天细讲)</em></p>
+<ul>
+<li><strong>A 股（深蹲后靠流动性预期拉起）</strong>：11 月中旬以来 A 股一度经历明显<strong>回撤</strong>。11 月 27 日（周五）午间，国家层面召开会议明确加大稳市力度、引导更多长期资金入市，市场对未来资金面（<strong>流动性</strong>）的预期瞬间转暖，当天下午大盘直线拉升，<strong>上证指数单日大涨 3.73%</strong>，重回 3,600 点上方。这直观说明：当市场信心不足时，稳住<strong>流动性</strong>预期往往最能止住<strong>回撤</strong>。</li>
+<li><strong>美股科技股（高位晃动，被跷跷板压着）</strong>：本周前期美股科技板块遭遇抛售，后半周才小幅回稳。背后正是模块三的<strong>估值跷跷板</strong>——美国<strong>通货膨胀</strong>没降下来、12 月加息预期升温，<strong>无风险利率</strong>这一头高高翘起，把前期涨得很贵的科技股那一头往下压，<strong>波动</strong>明显加大。</li>
+</ul>
+<h3>3. 黄金大起大落：无息资产遇上高利率与抢现金</h3>
+<p>国际金价在之前一周大跌后，本周中一度下探至每盎司 3,430～3,500 美元，随后在 11 月 27 日单日反弹近 <strong>3%</strong> 回到 <strong>3,668 美元</strong>左右。两天学过的知识正好解释原因：</p>
+<ol>
+<li>黄金不生<strong>利息</strong>。当美国国债这种<strong>无风险利率</strong>高达 5% 时，拿一年黄金相当于白白放弃 5% 的稳当利息；</li>
+<li>前期美股大跌时，部分亏钱的机构急着卖掉容易变现的黄金换回现金（补充<strong>流动性</strong>来填补账户亏空），把金价一起砸出了短期<strong>回撤</strong>；恐慌卖盘过去后，逢低买盘又把价格拉了回来。记住第 1 天的教训：哪怕常被看作避险的资产，短期一样会有剧烈<strong>波动</strong>，绝不能用很快要花的钱去赌短期涨跌。</li>
+</ol>
+<h3>4. 本周重点政策与延伸消化（Saved Content Digest）</h3>
+<p>本周国内有两项和今天课程严丝合缝的金融新规值得收藏记笔记：</p>
+<ol>
+<li><strong>央行发布《人民币存贷款利率管理规定》（11 月 27 日公布，2027 年 3 月施行）</strong>：① 硬性要求所有贷款营销和合同必须以醒目方式标明<strong>年化</strong>利率和逾期罚息年化利率（帮你直接避开第 1 天讲的“每期手续费”年化陷阱）；② 统一改成按自然年 <strong>365 天</strong>换算日利率（年利率 = 日利率 × 365），告别过去按 360 天换算带来的算账差异。</li>
+<li><strong>央行上调外汇存款准备金率至 6%（11 月 15 日生效）</strong>：把银行收到的美元等外汇（外币）<strong>存款准备金</strong>比例从 4% 提到 <strong>6%</strong>。用模块二的逻辑反过来想：提高准备金比例，就是要求银行把更多外币押在央行不准外借，拧紧外币的<strong>货币乘数</strong>和市场<strong>流动性</strong>，用来稳住<strong>汇率</strong>（人民币兑换外币的比价）。</li>
+</ol>
+<hr>
+<h2 id="sec-5">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<ol>
+<li><strong>查一查今天真正的 LPR</strong>：浏览器搜索“中国人民银行 LPR”，核对最新 1 年期和 5 年期以上 <strong>LPR</strong>，算一算如果贷款 100 万买房目前处在什么利率水平。</li>
+<li><strong>检查存款的 50 万安全线</strong>：打开手机银行 App 看一眼<strong>活期存款</strong>和一年期<strong>定期存款</strong>利率；盘点一下你在单家银行的存款本息合计有没有超过 <strong>50 万元</strong>的<strong>存款保险</strong>全额保障上限。</li>
+<li><strong>乘数心算小练</strong>：假设<strong>存款准备金</strong>比例是 <strong>5%</strong>，央行投入 1,000 元<strong>基础货币</strong>，理论上银行一轮轮存进借出最多能变成多少元存款？（提示：1 ÷ 5%）。</li>
+</ol>
+<h3>间隔复习题（第 2 天）</h3>
+<blockquote>
+<p>说明：间隔复习按 <strong>1 天前、3 天前、7 天前</strong> 抽取考点。今天是第 2 天，重点抽取 <strong>1 天前（第 1 天）</strong> 核心内容（第 4 天、第 8 天起将陆续加入 3 天前与 7 天前跨周期回顾）：</p>
+</blockquote>
+<ol>
+<li><strong>【1 天前 · 实际收益】</strong> 一年期<strong>定期存款</strong>利率 <strong>0.95%</strong>，全年 <strong>CPI</strong> 同比上涨 <strong>0.2%</strong>，<strong>名义收益</strong>率和<strong>实际收益</strong>率大约分别是多少？购买力变强了还是变弱了？</li>
+<li><strong>【1 天前 · 72 法则与防骗】</strong> 有人向你推销“保本保息、年化 12%、6 年翻倍”的理财产品。请用 <strong>72 法则</strong> 和 <strong>打破刚兑</strong> 规律判断：翻倍时间算对了吗？这东西能不能买？</li>
+<li><strong>【1 天前 · 回撤回本】</strong> 账户买在高点后遭遇 <strong>20%</strong> 的<strong>回撤</strong>，接下来至少需要涨百分之多少才能回本？</li>
+<li><strong>【今日巩固 · 流动性】</strong> 为什么一家账面上没赔钱、借出去的钱以后都能收回的银行，也可能在两天内关门？（提示：用<strong>流动性</strong>和<strong>挤兑</strong>作答）</li>
+</ol>
+<p><em>(参考答案：1. 名义 0.95%、实际约 +0.75%，购买力微增；2. 72 ÷ 12 = 6 年算术对，但打破刚兑后保本又超 6%～8% 直接按骗局处理，不能买；3. 100 亏 20 剩 80，回到 100 需涨 20 ÷ 80 = +25%；4. 恐慌同时取钱引发挤兑，银行手头现金不足导致流动性突然枯竭。)</em></p>
+<h3>明日预告</h3>
+<p><strong>第 3 天｜看懂宏观经济大盘：GDP、经济周期与常见指标</strong></p>
+<ul>
+<li><strong>模块一</strong>：GDP 与经济增长——“GDP 增长 5%”怎么算出来的，消费、投资、净出口“三驾马车”怎么拉动经济？</li>
+<li><strong>模块二</strong>：经济周期——为什么经济总在繁荣、过热、衰退、复苏之间循环，什么是“逆周期调节”？</li>
+<li><strong>模块三</strong>：读懂宏观新闻——5 分钟看懂 <strong>PMI</strong>、荣枯线、<strong>社会融资规模</strong>，还有新闻里常提的 <strong>M1 和 M2</strong>。</li>
+</ul>
+</article>
+<nav class="pager">
+  <a href="day_01.html">← 上一课（第 1 天）</a>
+  <a href="day_03.html">下一课（第 3 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜银行怎么赚钱：存贷利差、准备金、银行会不会倒</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜央行和货币：央行是谁、钱是怎么“印”出来的、降准降息</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜利率是万物之锚：利率高低怎么影响存款、房贷、企业和股价</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">本周市场动态与延伸阅读周报（2026 年 11 月 23 日–29 日 · 周日特辑）</a></li>
+<li><a href="#sec-5" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

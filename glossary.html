@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的零基础金融词典</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">📖 我的零基础金融词典（共 64 词）</h1>
+<input id="termSearch" class="search-box" type="search" placeholder="输入关键词搜索已学概念，例如：复利、LPR、PMI、M2..." oninput="filterTerms(this.value)">
+<div id="termList">
+<div class="term-item" data-search="风险等级r1-r5 产品风险从低到高的五档标记，数字越大波动和亏损可能越大，r2 也不保本。">
+  <div class="term-head">
+    <span class="term-name">风险等级R1-R5</span>
+    <span class="term-tag">第 4 天 · 模块 4-3</span>
+  </div>
+  <p class="term-def">产品风险从低到高的五档标记，数字越大波动和亏损可能越大，R2 也不保本。</p>
+</div>
+<div class="term-item" data-search="破净 产品净值跌破 1.0000，比如 1 元买入变成 0.9962 元，账面上本金出现亏损。">
+  <div class="term-head">
+    <span class="term-name">破净</span>
+    <span class="term-tag">第 4 天 · 模块 4-3</span>
+  </div>
+  <p class="term-def">产品净值跌破 1.0000，比如 1 元买入变成 0.9962 元，账面上本金出现亏损。</p>
+</div>
+<div class="term-item" data-search="净值化 理财产品像基金一样每份标一个价格，涨跌都算投资者的，不再承诺固定收益率。">
+  <div class="term-head">
+    <span class="term-name">净值化</span>
+    <span class="term-tag">第 4 天 · 模块 4-3</span>
+  </div>
+  <p class="term-def">理财产品像基金一样每份标一个价格，涨跌都算投资者的，不再承诺固定收益率。</p>
+</div>
+<div class="term-item" data-search="银行理财子公司 银行把理财业务单独拆出来成立的独立公司，产品亏了银行不兜底，2018 年后陆续设立。">
+  <div class="term-head">
+    <span class="term-name">银行理财子公司</span>
+    <span class="term-tag">第 4 天 · 模块 4-3</span>
+  </div>
+  <p class="term-def">银行把理财业务单独拆出来成立的独立公司，产品亏了银行不兜底，2018 年后陆续设立。</p>
+</div>
+<div class="term-item" data-search="同业存单 银行等金融机构之间发行的短期存款凭证，是货币基金常见投资品种之一。">
+  <div class="term-head">
+    <span class="term-name">同业存单</span>
+    <span class="term-tag">第 4 天 · 模块 4-2</span>
+  </div>
+  <p class="term-def">银行等金融机构之间发行的短期存款凭证，是货币基金常见投资品种之一。</p>
+</div>
+<div class="term-item" data-search="万份收益 货币基金每持有1万份在一天内实际赚到的收益金额，方便看每日到账收益。">
+  <div class="term-head">
+    <span class="term-name">万份收益</span>
+    <span class="term-tag">第 4 天 · 模块 4-2</span>
+  </div>
+  <p class="term-def">货币基金每持有1万份在一天内实际赚到的收益金额，方便看每日到账收益。</p>
+</div>
+<div class="term-item" data-search="七日年化收益率 把货币基金最近七天的平均收益折算成一年的收益率，仅作收益参考不代表未来。">
+  <div class="term-head">
+    <span class="term-name">七日年化收益率</span>
+    <span class="term-tag">第 4 天 · 模块 4-2</span>
+  </div>
+  <p class="term-def">把货币基金最近七天的平均收益折算成一年的收益率，仅作收益参考不代表未来。</p>
+</div>
+<div class="term-item" data-search="货币基金 主要投资短期货币工具、风险较低、流动性好的基金，常用于存放短期闲钱。">
+  <div class="term-head">
+    <span class="term-name">货币基金</span>
+    <span class="term-tag">第 4 天 · 模块 4-2</span>
+  </div>
+  <p class="term-def">主要投资短期货币工具、风险较低、流动性好的基金，常用于存放短期闲钱。</p>
+</div>
+<div class="term-item" data-search="单位净值 基金净资产除以基金总份额得出的每份价格，是申购赎回和计算收益的基础。">
+  <div class="term-head">
+    <span class="term-name">单位净值</span>
+    <span class="term-tag">第 4 天 · 模块 4-1</span>
+  </div>
+  <p class="term-def">基金净资产除以基金总份额得出的每份价格，是申购赎回和计算收益的基础。</p>
+</div>
+<div class="term-item" data-search="基金份额 表示投资者持有基金数量的单位，类似“份”，份额多少对应你在基金中的权益。">
+  <div class="term-head">
+    <span class="term-name">基金份额</span>
+    <span class="term-tag">第 4 天 · 模块 4-1</span>
+  </div>
+  <p class="term-def">表示投资者持有基金数量的单位，类似“份”，份额多少对应你在基金中的权益。</p>
+</div>
+<div class="term-item" data-search="托管银行 接受基金委托保管基金财产、监督资金运作并办理清算交割的商业银行。">
+  <div class="term-head">
+    <span class="term-name">托管银行</span>
+    <span class="term-tag">第 4 天 · 模块 4-1</span>
+  </div>
+  <p class="term-def">接受基金委托保管基金财产、监督资金运作并办理清算交割的商业银行。</p>
+</div>
+<div class="term-item" data-search="基金管理人 负责基金募集、投资决策和日常管理运作的专业机构，通常就是基金公司。">
+  <div class="term-head">
+    <span class="term-name">基金管理人</span>
+    <span class="term-tag">第 4 天 · 模块 4-1</span>
+  </div>
+  <p class="term-def">负责基金募集、投资决策和日常管理运作的专业机构，通常就是基金公司。</p>
+</div>
+<div class="term-item" data-search="公募基金 面向普通大众公开募集资金，由专业机构统一投资管理，并受严格监管的基金产品。">
+  <div class="term-head">
+    <span class="term-name">公募基金</span>
+    <span class="term-tag">第 4 天 · 模块 4-1</span>
+  </div>
+  <p class="term-def">面向普通大众公开募集资金，由专业机构统一投资管理，并受严格监管的基金产品。</p>
+</div>
+<div class="term-item" data-search="环比 与紧挨着的上一个统计周期（如上个月或上一季度）相比，能灵敏反映短期冷暖拐点">
+  <div class="term-head">
+    <span class="term-name">环比</span>
+    <span class="term-tag">第 3 天 · 模块 3-3</span>
+  </div>
+  <p class="term-def">与紧挨着的上一个统计周期（如上个月或上一季度）相比，能灵敏反映短期冷暖拐点</p>
+</div>
+<div class="term-item" data-search="m1与m2 m1（狭义货币）是随时准备花掉的现金与活期活钱；m2（广义货币）是m1加上定期存款等全社会货币总池子">
+  <div class="term-head">
+    <span class="term-name">M1与M2</span>
+    <span class="term-tag">第 3 天 · 模块 3-3</span>
+  </div>
+  <p class="term-def">M1（狭义货币）是随时准备花掉的现金与活期活钱；M2（广义货币）是M1加上定期存款等全社会货币总池子</p>
+</div>
+<div class="term-item" data-search="社会融资规模 实体经济（企业和居民）一定时期内从整个金融体系借到和筹集到的资金总额">
+  <div class="term-head">
+    <span class="term-name">社会融资规模</span>
+    <span class="term-tag">第 3 天 · 模块 3-3</span>
+  </div>
+  <p class="term-def">实体经济（企业和居民）一定时期内从整个金融体系借到和筹集到的资金总额</p>
+</div>
+<div class="term-item" data-search="荣枯线 pmi的50%分界线，高于50%代表行业整体环比扩张回暖，低于50%代表整体环比收缩">
+  <div class="term-head">
+    <span class="term-name">荣枯线</span>
+    <span class="term-tag">第 3 天 · 模块 3-3</span>
+  </div>
+  <p class="term-def">PMI的50%分界线，高于50%代表行业整体环比扩张回暖，低于50%代表整体环比收缩</p>
+</div>
+<div class="term-item" data-search="pmi 采购经理指数，每月调查企业订单与生产比上月变好还是变差的宏观经济先行温度计">
+  <div class="term-head">
+    <span class="term-name">PMI</span>
+    <span class="term-tag">第 3 天 · 模块 3-3</span>
+  </div>
+  <p class="term-def">采购经理指数，每月调查企业订单与生产比上月变好还是变差的宏观经济先行温度计</p>
+</div>
+<div class="term-item" data-search="货币政策 央行通过控制货币供应松紧（如降准）和调节利率高低（如降息）来影响全社会融资与经济的手段">
+  <div class="term-head">
+    <span class="term-name">货币政策</span>
+    <span class="term-tag">第 3 天 · 模块 3-2</span>
+  </div>
+  <p class="term-def">央行通过控制货币供应松紧（如降准）和调节利率高低（如降息）来影响全社会融资与经济的手段</p>
+</div>
+<div class="term-item" data-search="财政政策 政府财政部门通过调整税收高低（减税/加税）和政府支出规模（修基建、发补贴）调节经济的手段">
+  <div class="term-head">
+    <span class="term-name">财政政策</span>
+    <span class="term-tag">第 3 天 · 模块 3-2</span>
+  </div>
+  <p class="term-def">政府财政部门通过调整税收高低（减税/加税）和政府支出规模（修基建、发补贴）调节经济的手段</p>
+</div>
+<div class="term-item" data-search="逆周期调节 经济过冷衰退时踩油门托底、经济过热通胀时踩刹车降温的宏观反向平衡政策">
+  <div class="term-head">
+    <span class="term-name">逆周期调节</span>
+    <span class="term-tag">第 3 天 · 模块 3-2</span>
+  </div>
+  <p class="term-def">经济过冷衰退时踩油门托底、经济过热通胀时踩刹车降温的宏观反向平衡政策</p>
+</div>
+<div class="term-item" data-search="产能过剩 工厂生产能力扩张过猛，造出的商品总量远超市场真实购买需求，导致闲置与价格战">
+  <div class="term-head">
+    <span class="term-name">产能过剩</span>
+    <span class="term-tag">第 3 天 · 模块 3-2</span>
+  </div>
+  <p class="term-def">工厂生产能力扩张过猛，造出的商品总量远超市场真实购买需求，导致闲置与价格战</p>
+</div>
+<div class="term-item" data-search="经济周期 宏观经济在复苏、繁荣、过热、衰退四个阶段之间波浪式循环起伏的规律">
+  <div class="term-head">
+    <span class="term-name">经济周期</span>
+    <span class="term-tag">第 3 天 · 模块 3-2</span>
+  </div>
+  <p class="term-def">宏观经济在复苏、繁荣、过热、衰退四个阶段之间波浪式循环起伏的规律</p>
+</div>
+<div class="term-item" data-search="名义gdp与实际gdp 名义gdp按当年现价计算（含物价涨跌水分），实际gdp剔除物价变化只衡量真实产量增减">
+  <div class="term-head">
+    <span class="term-name">名义GDP与实际GDP</span>
+    <span class="term-tag">第 3 天 · 模块 3-1</span>
+  </div>
+  <p class="term-def">名义GDP按当年现价计算（含物价涨跌水分），实际GDP剔除物价变化只衡量真实产量增减</p>
+</div>
+<div class="term-item" data-search="净出口 出口商品服务总额减去进口商品服务总额的顺差净额，拉动经济的第三驾马车">
+  <div class="term-head">
+    <span class="term-name">净出口</span>
+    <span class="term-tag">第 3 天 · 模块 3-1</span>
+  </div>
+  <p class="term-def">出口商品服务总额减去进口商品服务总额的顺差净额，拉动经济的第三驾马车</p>
+</div>
+<div class="term-item" data-search="投资 宏观上指企业新建厂房买设备、国家修基建、新建住宅及新增存货（不含个人买理财或炒二手房）">
+  <div class="term-head">
+    <span class="term-name">投资</span>
+    <span class="term-tag">第 3 天 · 模块 3-1</span>
+  </div>
+  <p class="term-def">宏观上指企业新建厂房买设备、国家修基建、新建住宅及新增存货（不含个人买理财或炒二手房）</p>
+</div>
+<div class="term-item" data-search="消费 居民日常吃穿住用娱乐及政府公共服务支出，拉动经济增长的第一驾马车">
+  <div class="term-head">
+    <span class="term-name">消费</span>
+    <span class="term-tag">第 3 天 · 模块 3-1</span>
+  </div>
+  <p class="term-def">居民日常吃穿住用娱乐及政府公共服务支出，拉动经济增长的第一驾马车</p>
+</div>
+<div class="term-item" data-search="gdp 国内生产总值，一国或地区在一定时期内新生产出来的全部最终商品和服务的市场总价值">
+  <div class="term-head">
+    <span class="term-name">GDP</span>
+    <span class="term-tag">第 3 天 · 模块 3-1</span>
+  </div>
+  <p class="term-def">国内生产总值，一国或地区在一定时期内新生产出来的全部最终商品和服务的市场总价值</p>
+</div>
+<div class="term-item" data-search="估值跷跷板 无风险利率与资产合理价格呈反向变动关系：利率升高常压低估值，利率下降常抬高估值">
+  <div class="term-head">
+    <span class="term-name">估值跷跷板</span>
+    <span class="term-tag">第 2 天 · 模块 2-3</span>
+  </div>
+  <p class="term-def">无风险利率与资产合理价格呈反向变动关系：利率升高常压低估值，利率下降常抬高估值</p>
+</div>
+<div class="term-item" data-search="融资成本 个人或企业为了从外部借钱或筹集资金每年必须付出的利息和费用代价">
+  <div class="term-head">
+    <span class="term-name">融资成本</span>
+    <span class="term-tag">第 2 天 · 模块 2-3</span>
+  </div>
+  <p class="term-def">个人或企业为了从外部借钱或筹集资金每年必须付出的利息和费用代价</p>
+</div>
+<div class="term-item" data-search="lpr 贷款市场报价利率，央行每月20日公布的国内房贷及企业贷款基准参照利率">
+  <div class="term-head">
+    <span class="term-name">LPR</span>
+    <span class="term-tag">第 2 天 · 模块 2-3</span>
+  </div>
+  <p class="term-def">贷款市场报价利率，央行每月20日公布的国内房贷及企业贷款基准参照利率</p>
+</div>
+<div class="term-item" data-search="无风险利率 市场上几乎没有违约风险、确定能收回本息的基准收益率（通常以大国国债利率代表）">
+  <div class="term-head">
+    <span class="term-name">无风险利率</span>
+    <span class="term-tag">第 2 天 · 模块 2-3</span>
+  </div>
+  <p class="term-def">市场上几乎没有违约风险、确定能收回本息的基准收益率（通常以大国国债利率代表）</p>
+</div>
+<div class="term-item" data-search="降息 央行下调基准利率，降低银行拿钱成本并引导全社会借贷利率下行">
+  <div class="term-head">
+    <span class="term-name">降息</span>
+    <span class="term-tag">第 2 天 · 模块 2-2</span>
+  </div>
+  <p class="term-def">央行下调基准利率，降低银行拿钱成本并引导全社会借贷利率下行</p>
+</div>
+<div class="term-item" data-search="降准 央行下调法定存款准备金比例，释放银行原本冻结在央行的资金以扩大可贷额度">
+  <div class="term-head">
+    <span class="term-name">降准</span>
+    <span class="term-tag">第 2 天 · 模块 2-2</span>
+  </div>
+  <p class="term-def">央行下调法定存款准备金比例，释放银行原本冻结在央行的资金以扩大可贷额度</p>
+</div>
+<div class="term-item" data-search="货币乘数 1元基础货币经过银行系统“存进再借出”循环后，在全社会账面放大出的存款总倍数">
+  <div class="term-head">
+    <span class="term-name">货币乘数</span>
+    <span class="term-tag">第 2 天 · 模块 2-2</span>
+  </div>
+  <p class="term-def">1元基础货币经过银行系统“存进再借出”循环后，在全社会账面放大出的存款总倍数</p>
+</div>
+<div class="term-item" data-search="基础货币 由央行直接创造的最底层“源头钱”，包括社会流通现金与商业银行存在央行的存款准备金">
+  <div class="term-head">
+    <span class="term-name">基础货币</span>
+    <span class="term-tag">第 2 天 · 模块 2-2</span>
+  </div>
+  <p class="term-def">由央行直接创造的最底层“源头钱”，包括社会流通现金与商业银行存在央行的存款准备金</p>
+</div>
+<div class="term-item" data-search="央行 中央银行，一国最高货币管理机构（“银行的银行”），负责发钱与制定基准利率">
+  <div class="term-head">
+    <span class="term-name">央行</span>
+    <span class="term-tag">第 2 天 · 模块 2-2</span>
+  </div>
+  <p class="term-def">中央银行，一国最高货币管理机构（“银行的银行”），负责发钱与制定基准利率</p>
+</div>
+<div class="term-item" data-search="流动性 手头拥有现钱的充裕程度，或资产能否快速且不折价地换成现金的能力">
+  <div class="term-head">
+    <span class="term-name">流动性</span>
+    <span class="term-tag">第 2 天 · 模块 2-1</span>
+  </div>
+  <p class="term-def">手头拥有现钱的充裕程度，或资产能否快速且不折价地换成现金的能力</p>
+</div>
+<div class="term-item" data-search="存款准备金 国家规定银行每收到一笔存款必须交给央行留存、不能外借的押金">
+  <div class="term-head">
+    <span class="term-name">存款准备金</span>
+    <span class="term-tag">第 2 天 · 模块 2-1</span>
+  </div>
+  <p class="term-def">国家规定银行每收到一笔存款必须交给央行留存、不能外借的押金</p>
+</div>
+<div class="term-item" data-search="存贷利差 银行向借款人收取的贷款利率减去付给储户的存款利率之间的差价">
+  <div class="term-head">
+    <span class="term-name">存贷利差</span>
+    <span class="term-tag">第 2 天 · 模块 2-1</span>
+  </div>
+  <p class="term-def">银行向借款人收取的贷款利率减去付给储户的存款利率之间的差价</p>
+</div>
+<div class="term-item" data-search="定期存款 与银行约定固定期限的存款，利率高于活期，提前支取一般按活期利率计息">
+  <div class="term-head">
+    <span class="term-name">定期存款</span>
+    <span class="term-tag">第 2 天 · 模块 2-1</span>
+  </div>
+  <p class="term-def">与银行约定固定期限的存款，利率高于活期，提前支取一般按活期利率计息</p>
+</div>
+<div class="term-item" data-search="活期存款 随时都能取出来花的存款，流动性最高、利率最低">
+  <div class="term-head">
+    <span class="term-name">活期存款</span>
+    <span class="term-tag">第 2 天 · 模块 2-1</span>
+  </div>
+  <p class="term-def">随时都能取出来花的存款，流动性最高、利率最低</p>
+</div>
+<div class="term-item" data-search="风险承受能力 投资者在客观财务上亏得起多少、在主观心理上扛得住多大回撤的能力">
+  <div class="term-head">
+    <span class="term-name">风险承受能力</span>
+    <span class="term-tag">第 1 天 · 模块 1-3</span>
+  </div>
+  <p class="term-def">投资者在客观财务上亏得起多少、在主观心理上扛得住多大回撤的能力</p>
+</div>
+<div class="term-item" data-search="打破刚兑 理财产品按实际投资净值结算，赚亏皆由投资者自担，银行不再兜底保本">
+  <div class="term-head">
+    <span class="term-name">打破刚兑</span>
+    <span class="term-tag">第 1 天 · 模块 1-3</span>
+  </div>
+  <p class="term-def">理财产品按实际投资净值结算，赚亏皆由投资者自担，银行不再兜底保本</p>
+</div>
+<div class="term-item" data-search="刚性兑付 过去理财产品即使投资亏损，金融机构也自掏腰包保本保息的做法（2018年资管新规后已打破）">
+  <div class="term-head">
+    <span class="term-name">刚性兑付</span>
+    <span class="term-tag">第 1 天 · 模块 1-3</span>
+  </div>
+  <p class="term-def">过去理财产品即使投资亏损，金融机构也自掏腰包保本保息的做法（2018年资管新规后已打破）</p>
+</div>
+<div class="term-item" data-search="存款保险 国家法定的存款保护制度，单人在单家银行本息合计50万元以内全额偿付">
+  <div class="term-head">
+    <span class="term-name">存款保险</span>
+    <span class="term-tag">第 1 天 · 模块 1-3</span>
+  </div>
+  <p class="term-def">国家法定的存款保护制度，单人在单家银行本息合计50万元以内全额偿付</p>
+</div>
+<div class="term-item" data-search="最大回撤 在统计周期内，从任一历史高点到后续最低点的最大下跌百分比">
+  <div class="term-head">
+    <span class="term-name">最大回撤</span>
+    <span class="term-tag">第 1 天 · 模块 1-3</span>
+  </div>
+  <p class="term-def">在统计周期内，从任一历史高点到后续最低点的最大下跌百分比</p>
+</div>
+<div class="term-item" data-search="回撤 资产价格或账户净值从前期最高点往下跌落的幅度">
+  <div class="term-head">
+    <span class="term-name">回撤</span>
+    <span class="term-tag">第 1 天 · 模块 1-3</span>
+  </div>
+  <p class="term-def">资产价格或账户净值从前期最高点往下跌落的幅度</p>
+</div>
+<div class="term-item" data-search="波动 资产价格在一段时间内上上下下摆动的剧烈程度">
+  <div class="term-head">
+    <span class="term-name">波动</span>
+    <span class="term-tag">第 1 天 · 模块 1-3</span>
+  </div>
+  <p class="term-def">资产价格在一段时间内上上下下摆动的剧烈程度</p>
+</div>
+<div class="term-item" data-search="风险 投资结果的不确定性，包括可能赚多少、会不会亏、亏多少">
+  <div class="term-head">
+    <span class="term-name">风险</span>
+    <span class="term-tag">第 1 天 · 模块 1-3</span>
+  </div>
+  <p class="term-def">投资结果的不确定性，包括可能赚多少、会不会亏、亏多少</p>
+</div>
+<div class="term-item" data-search="年化收益率 把任意时长的总收益按复利折算成平均每年赚多少，用于统一比较不同期限的投资">
+  <div class="term-head">
+    <span class="term-name">年化收益率</span>
+    <span class="term-tag">第 1 天 · 模块 1-2</span>
+  </div>
+  <p class="term-def">把任意时长的总收益按复利折算成平均每年赚多少，用于统一比较不同期限的投资</p>
+</div>
+<div class="term-item" data-search="72法则 用 72 除以年化收益率（百分数前的数字），可快速心算本金翻倍所需年数">
+  <div class="term-head">
+    <span class="term-name">72法则</span>
+    <span class="term-tag">第 1 天 · 模块 1-2</span>
+  </div>
+  <p class="term-def">用 72 除以年化收益率（百分数前的数字），可快速心算本金翻倍所需年数</p>
+</div>
+<div class="term-item" data-search="复利 每期产生的利息并入本金，下一期连本带利一起计算利息（利滚利）">
+  <div class="term-head">
+    <span class="term-name">复利</span>
+    <span class="term-tag">第 1 天 · 模块 1-2</span>
+  </div>
+  <p class="term-def">每期产生的利息并入本金，下一期连本带利一起计算利息（利滚利）</p>
+</div>
+<div class="term-item" data-search="单利 只按最初本金计算利息，每期产生的利息不再加入本金生息">
+  <div class="term-head">
+    <span class="term-name">单利</span>
+    <span class="term-tag">第 1 天 · 模块 1-2</span>
+  </div>
+  <p class="term-def">只按最初本金计算利息，每期产生的利息不再加入本金生息</p>
+</div>
+<div class="term-item" data-search="利率 一定时期内（通常为一年）利息占本金的百分比">
+  <div class="term-head">
+    <span class="term-name">利率</span>
+    <span class="term-tag">第 1 天 · 模块 1-2</span>
+  </div>
+  <p class="term-def">一定时期内（通常为一年）利息占本金的百分比</p>
+</div>
+<div class="term-item" data-search="利息 资金借用方因为使用本金而支付给资金出借方的报酬">
+  <div class="term-head">
+    <span class="term-name">利息</span>
+    <span class="term-tag">第 1 天 · 模块 1-2</span>
+  </div>
+  <p class="term-def">资金借用方因为使用本金而支付给资金出借方的报酬</p>
+</div>
+<div class="term-item" data-search="本金 最初投入或存入的那笔钱">
+  <div class="term-head">
+    <span class="term-name">本金</span>
+    <span class="term-tag">第 1 天 · 模块 1-2</span>
+  </div>
+  <p class="term-def">最初投入或存入的那笔钱</p>
+</div>
+<div class="term-item" data-search="实际收益 扣除通货膨胀因素后，实际购买力真正增加的部分（实际收益率 ≈ 名义收益率 - 通胀率）">
+  <div class="term-head">
+    <span class="term-name">实际收益</span>
+    <span class="term-tag">第 1 天 · 模块 1-1</span>
+  </div>
+  <p class="term-def">扣除通货膨胀因素后，实际购买力真正增加的部分（实际收益率 ≈ 名义收益率 - 通胀率）</p>
+</div>
+<div class="term-item" data-search="名义收益 未扣除物价上涨因素、账面上直接看到的多出来的钱或收益率">
+  <div class="term-head">
+    <span class="term-name">名义收益</span>
+    <span class="term-tag">第 1 天 · 模块 1-1</span>
+  </div>
+  <p class="term-def">未扣除物价上涨因素、账面上直接看到的多出来的钱或收益率</p>
+</div>
+<div class="term-item" data-search="同比 与去年同一个月或同一统计周期相比">
+  <div class="term-head">
+    <span class="term-name">同比</span>
+    <span class="term-tag">第 1 天 · 模块 1-1</span>
+  </div>
+  <p class="term-def">与去年同一个月或同一统计周期相比</p>
+</div>
+<div class="term-item" data-search="cpi 居民消费价格指数，统计局每月追踪固定日常消费篮子的价格变化">
+  <div class="term-head">
+    <span class="term-name">CPI</span>
+    <span class="term-tag">第 1 天 · 模块 1-1</span>
+  </div>
+  <p class="term-def">居民消费价格指数，统计局每月追踪固定日常消费篮子的价格变化</p>
+</div>
+<div class="term-item" data-search="通货紧缩 大部分商品和服务的价格在较长时间里普遍、持续下跌">
+  <div class="term-head">
+    <span class="term-name">通货紧缩</span>
+    <span class="term-tag">第 1 天 · 模块 1-1</span>
+  </div>
+  <p class="term-def">大部分商品和服务的价格在较长时间里普遍、持续下跌</p>
+</div>
+<div class="term-item" data-search="通货膨胀 大部分商品和服务的价格在较长时间里普遍、持续上涨">
+  <div class="term-head">
+    <span class="term-name">通货膨胀</span>
+    <span class="term-tag">第 1 天 · 模块 1-1</span>
+  </div>
+  <p class="term-def">大部分商品和服务的价格在较长时间里普遍、持续上涨</p>
+</div>
+<div class="term-item" data-search="购买力 一笔钱实际能买到多少商品或服务">
+  <div class="term-head">
+    <span class="term-name">购买力</span>
+    <span class="term-tag">第 1 天 · 模块 1-1</span>
+  </div>
+  <p class="term-def">一笔钱实际能买到多少商品或服务</p>
+</div>
+</div>
+<script>
+function filterTerms(q) {
+  const kw = (q || '').trim().toLowerCase();
+  document.querySelectorAll('#termList .term-item').forEach(el => {
+    const s = el.getAttribute('data-search') || '';
+    el.style.display = (!kw || s.includes(kw)) ? '' : 'none';
+  });
+}
+</script>
+
+</main>
+
+
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>
