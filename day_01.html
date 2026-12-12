@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 1 天｜钱的三条基本规律</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_01">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 1 天｜钱的三条基本规律</h1>
+<div class="meta-strip">
+  <span>📝 约 4,045 字</span>
+  <span>⏱ 预计 12 分钟</span>
+  <span>📑 共 4 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<p>今天讲三件事，它们是后面所有理财和投资知识的地基：</p>
+<ul>
+<li><strong>模块一</strong>：钱放着不动，也会悄悄变少（通胀与购买力）</li>
+<li><strong>模块二</strong>：钱放对了地方，会自己长大，而且越往后长得越快（利息与复利）</li>
+<li><strong>模块三</strong>：想让钱长得快，就要承担亏钱的可能，天下没有又安全又赚得多的东西（风险与收益）</li>
+</ul>
+<h2 id="sec-1">模块一｜同样一百块，为什么十年后买不到同样多的东西？</h2>
+<p>你可能听长辈说过：“我年轻的时候，一碗面才几毛钱。”现在街边一碗面要十几二十块。面还是那碗面，变的是钱。</p>
+<h3>一笔钱能换多少东西，叫“购买力”</h3>
+<p>你钱包里的 100 块，数字永远是 100。但它今天能买 5 碗面，十年后可能只能买 3 碗。<strong>一笔钱能买到多少东西，就叫它的“购买力”</strong>。数字没变，能换的东西少了，就是购买力下降了。</p>
+<p>所以判断一笔钱有没有“变少”，不能只看数字，要看它还能买多少东西。这是整门课最重要的一个视角：<strong>以后看任何收益，都要问一句“扣掉物价上涨之后还剩多少”</strong>。</p>
+<h3>东西普遍、持续变贵，叫“通货膨胀”</h3>
+<p><strong>通货膨胀</strong>（简称通胀），意思是：<strong>大部分东西的价格，在一段比较长的时间里，普遍往上涨</strong>。</p>
+<p>注意两个关键词：</p>
+<ul>
+<li><strong>“大部分”</strong>：今年猪肉突然贵了 30%，这不叫通胀，只是猪肉这一样东西涨价了，可能是养猪的人少了，明年也许就便宜回去。米、菜、房租、交通、看病、上学，大部分东西一起变贵，才叫通胀。</li>
+<li><strong>“持续”</strong>：涨一个月又跌回去不算，要一年、几年地往上走才算。</li>
+</ul>
+<p>为什么会通胀？最常见的原因有两个：</p>
+<ol>
+<li><strong>社会上流通的钱变多了，但东西没有变多那么快。</strong> 好比一个小镇上本来有 100 块钱、100 个苹果，一块钱一个。后来镇上的钱变成 200 块，苹果还是 100 个，苹果就会慢慢涨到两块钱一个。钱为什么会变多，第 2 天讲央行的时候会细说。</li>
+<li><strong>大家都抢着买，或者生产成本变高了。</strong> 比如国际油价大涨，运输变贵，几乎所有需要运输的东西都会跟着涨一点。</li>
+</ol>
+<h3>怎么知道通胀有多严重？看“CPI”</h3>
+<p>国家统计局每个月会公布一个数字，叫<strong>居民消费价格指数</strong>，英文缩写 <strong>CPI</strong>。</p>
+<p>你可以把它想象成一个固定的“购物篮”。篮子里装着一个普通家庭日常要买的东西：米面肉蛋、衣服、房租水电、交通、看病、上学、娱乐，每一类按大家平时花钱的多少占一定比例。比如大家花在吃上的钱多，食品在篮子里的比重就大。统计局每个月去全国各地记录这一篮子东西的价格。</p>
+<p>新闻里常见这样的说法：<strong>“本月 CPI 同比上涨 0.2%”</strong>。</p>
+<ul>
+<li><strong>同比</strong>：跟<strong>去年同一个月</strong>比。今年 3 月和去年 3 月比，就是同比。为什么不跟上个月比？因为很多东西有季节性，比如春节前肉和菜一定会贵，跟上个月比会被季节干扰，跟去年同月比更公平。</li>
+<li>这句话的意思是：这一篮子东西，比去年同一个月总共贵了 0.2%。</li>
+</ul>
+<p>看几个真实的数字，感受一下通胀高低的差别有多大：</p>
+<ul>
+<li><strong>中国 2023 年、2024 年</strong>，全年 CPI 都只上涨了 0.2% 左右。这是很低的水平，你几乎感觉不到物价在涨，有些月份甚至是下跌的。</li>
+<li><strong>美国 2022 年 6 月</strong>，CPI 同比上涨 9.1%，是四十年来最高。那一年美国人去超市，明显感觉什么都贵了一截。</li>
+<li>很多国家的央行（管理一个国家货币的机构，第 2 天专门讲）把<strong>每年 2% 左右</strong>的温和上涨当作理想目标。</li>
+</ul>
+<h3>为什么 CPI 和你“感觉到的”物价不一样？</h3>
+<p>很多人看到“CPI 只涨了 0.2%”会觉得不对：我明明觉得什么都在涨。这里有三个原因：</p>
+<ol>
+<li><strong>篮子是全国平均的，你的篮子不一样。</strong> 统计局的篮子按全国家庭的平均花费来配比。如果你住在大城市、租房、经常在外面吃饭，你的“个人篮子”里房租和餐饮比重远高于平均，涨价感受自然更强。</li>
+<li><strong>不同东西涨价速度差别很大。</strong> 手机、电脑、电视这类电子产品，同样的价钱，性能一年比一年强，相当于在变便宜；而理发、看病、上学、请人做家务这类<strong>主要靠人工的服务</strong>，很难靠机器提高效率，价格往往长期上涨。如果你花钱主要在服务上，会觉得物价涨得比 CPI 快。</li>
+<li><strong>买房子的价格不直接算进 CPI。</strong> 中国 CPI 里的“居住”一项，主要算的是房租、水电燃气，以及把自己住的房子按“如果租出去值多少租金”折算进去，而不是房子的买卖价格。所以房价大涨或大跌的年份，CPI 不一定跟着大变。</li>
+</ol>
+<p>记住这一点很有用：<strong>CPI 是一把平均的尺子，不是你个人生活成本的精确记录。</strong></p>
+<h3>算一笔账：10 万块放抽屉里 10 年</h3>
+<p>假设你现在有 10 万块现金，放进抽屉，10 年不动。如果每年物价平均上涨 2%：</p>
+<ul>
+<li>第 1 年后，今天 10 万能买的东西，要 10.2 万才买得到。</li>
+<li>第 2 年，是在 10.2 万的基础上再涨 2%，变成 10.404 万，而不是 10.4 万。</li>
+<li>这样一年一年<strong>在上一年的基础上</strong>往上叠，10 年后，要大约 <strong>12.19 万</strong>才能买到今天 10 万块的东西。</li>
+</ul>
+<p>反过来说：你抽屉里那 10 万块，10 年后只相当于今天的约 <strong>8.2 万</strong>。什么都没做，少了将近两万块的购买力。如果平均每年涨 3%，10 年后只相当于今天的约 <strong>7.44 万</strong>。</p>
+<h3>账面上赚了，不等于真的赚了</h3>
+<p>假设你把 10 万块存进银行，一年期定期，利率 1%。一年后，账户里是 10.1 万，多了 1000 块。</p>
+<ul>
+<li>这 1000 块（1%）是你在账面上看到的收益，叫<strong>名义收益</strong>。</li>
+<li>扣掉物价上涨之后、真正多买到的那部分，叫<strong>实际收益</strong>。简单估算公式：<strong>实际收益率 ≈ 名义收益率 − 通胀率</strong>。</li>
+<li>存款利率 1%，通胀 2%：实际收益 ≈ 1% − 2% = <strong>−1%</strong>，购买力缩水了。</li>
+<li>存款利率 1%，通胀 0.2%（像中国 2023、2024 年那样）：实际收益 ≈ 1% − 0.2% = <strong>+0.8%</strong>，购买力其实还涨了一点。</li>
+</ul>
+<h3>常见误解与新词卡</h3>
+<ul>
+<li><strong>误解一：“存银行一定跑不赢通胀。”</strong> 不一定，通胀极低的年份存款实际收益可能是正的；真正的问题在长期，一旦某几年通胀明显高于存款利率，购买力就会被悄无声息地吃掉。</li>
+<li><strong>误解二：“物价越低越好，最好一直跌。”</strong> 大部分东西长期降价叫<strong>通货紧缩（通缩）</strong>。大家会想“明天更便宜，等等再买”，商家卖不出东西就会减产、降薪、裁员，形成恶性循环。所以各国更希望物价温和慢涨。</li>
+<li><strong>本模块新词</strong>：<code>购买力</code>（一笔钱能买多少东西）、<code>通货膨胀</code>（大部分东西较长时间普遍变贵）、<code>通货紧缩</code>（大部分东西较长时间普遍变便宜）、<code>CPI</code>（日常购物篮价格指数）、<code>同比</code>（跟去年同期比）、<code>名义收益 / 实际收益</code>（账面收益 / 扣除通胀后的真实购买力增长）。</li>
+</ul>
+<h2 id="sec-2">模块二｜钱是怎么“长大”的：利息和复利</h2>
+<p>模块一讲的是坏消息：钱放着会变少。这个模块讲好消息：钱放对了地方，会自己长大。而且有一个规律，会让它越往后长得越快。</p>
+<h3>先认识三个最基本的词</h3>
+<p>你把 10 万块存进银行，银行一年后多给你 2000 块：</p>
+<ul>
+<li><strong>本金</strong>：你一开始放进去的钱，这里是 10 万。</li>
+<li><strong>利息</strong>：别人因为用了你的钱而付给你的报酬，这里是 2000 块。</li>
+<li><strong>利率</strong>：利息占本金的比例，2000 ÷ 100000 = 2%。如果没有特别说明，利率一般指<strong>一年</strong>的比例。</li>
+</ul>
+<h3>单利和复利：差在“利息要不要再生利息”</h3>
+<p>还是 10 万块，利率 5%，放 30 年。有两种算法：</p>
+<p><strong>1. 单利</strong>：每年只按最开始的本金算利息，利息拿出来放一边，不再生钱。</p>
+<ul>
+<li>每年利息都是 10 万 × 5% = 5000 块；30 年一共拿 5000 × 30 = 15 万利息；最后本息合计 <strong>25 万</strong>。</li>
+</ul>
+<p><strong>2. 复利</strong>：每年的利息不拿走，自动加进本金，第二年按“本金 + 去年利息”一起算利息，也就是<strong>利滚利</strong>。</p>
+<ul>
+<li>第 1 年：10 万 × 5% = 5000，变成 10.5 万</li>
+<li>第 2 年：10.5 万 × 5% = 5250，变成 11.025 万（比第一年多出 250 元，因为去年的 5000 元利息也在生钱）</li>
+<li>第 10 年：约 <strong>16.3 万</strong>（前十年多出 6.3 万）</li>
+<li>第 20 年：约 <strong>26.5 万</strong>（中间十年多出 10.2 万）</li>
+<li>第 30 年：约 <strong>43.2 万</strong>（最后十年多出 16.7 万）</li>
+</ul>
+<p>同样的本金、同样的利率、同样的 30 年，单利是 25 万，复利是 43.2 万，足足多了 18.2 万。再看一个更明显的对比：10 万块按每年 6% 复利，放 <strong>20 年</strong>是约 <strong>32.1 万</strong>，放 <strong>40 年</strong>则是约 <strong>102.9 万</strong>——时间只多了一倍，钱却多了三倍多。</p>
+<h3>72 法则：心算翻倍要几年</h3>
+<p>不用计算器，估算本金翻一倍需要多少年：</p>
+<p><strong>翻倍年数 ≈ 72 ÷ 年收益率（去掉百分号的数字）</strong></p>
+<ul>
+<li>每年 6%：72 ÷ 6 = 12，约 12 年翻一倍</li>
+<li>每年 3%：72 ÷ 3 = 24，约 24 年翻一倍</li>
+<li>反过来算通胀：如果每年通胀 3%，72 ÷ 3 = 24，大约 24 年后钱的购买力就会<strong>减半</strong>。</li>
+</ul>
+<h3>“年化收益率”：把不同时间的收益放在同一把尺子上比</h3>
+<ul>
+<li>小张：“我这个投资 3 年总共赚了 30%！”</li>
+<li>小李：“我这个 1 年赚了 10%！”</li>
+</ul>
+<p>怎么比？需要折算成<strong>年化收益率</strong>（按复利算平均每年赚多少）。如果每年赚 10% 连续复利 3 年，总收益应该是 1.1 × 1.1 × 1.1 − 1 = 33.1%，高于 30%。所以小张 3 年赚 30%，实际年化收益率只有 <strong>约 9.1%</strong>，比小李的 10% 还要低一点。</p>
+<h3>复利的反面：信用卡分期的真实年化陷阱</h3>
+<p>刷信用卡买一部 1.2 万元的手机，分 12 期还款，银行宣传“每期手续费仅 0.6%”。很多人以为年利率就是 0.6% × 12 = 7.2%。</p>
+<p>真相是：你每个月都在归还 1000 元本金，欠银行的本金从 1.2 万一路降到最后一个月的 1000 元，平均下来全年实际只占用了银行约一半的本金；但银行每个月仍然按最初的 1.2 万全额收你 72 元手续费。按实际占用的本金折算，<strong>真实年化利率高达约 13%</strong>，几乎是表面数字的两倍。这也是为什么 2021 年起央行强制要求所有贷款产品必须明示年化利率。</p>
+<h3>常见误解与新词卡</h3>
+<ul>
+<li><strong>误解一：“复利就是钱自己越变越多，放着就行。”</strong> 复利的前提是能持续产生正收益且<strong>中间不能出现大额亏损</strong>（模块三马上讲为什么）。</li>
+<li><strong>误解二：“收益率差一两个点无所谓。”</strong> 10 万块放 30 年，年化 4% 变成 32.4 万，年化 6% 变成 57.4 万，2 个百分点在 30 年后差出 25 万。</li>
+<li><strong>本模块新词</strong>：<code>本金</code>、<code>利息</code>、<code>利率</code>、<code>单利</code>、<code>复利</code>、<code>72法则</code>、<code>年化收益率</code>。</li>
+</ul>
+<h2 id="sec-3">模块三｜想赚得多，就要准备好可能亏</h2>
+<p>前两个模块给了你一个目标：让钱跑赢通胀，并借助复利长大。那是不是直接找收益最高的地方放钱就行？不是。这个模块讲投资世界里最硬的一条规律：<strong>收益和风险是绑在一起的</strong>。</p>
+<h3>风险是什么，为什么高收益必然伴随高风险？</h3>
+<p>在投资里，<strong>风险指的是结果的不确定性</strong>——你没法提前确定最后赚多少、会不会亏、亏多少。</p>
+<p>如果世界上真有“绝对安全、每年稳赚 10%”的东西，所有人都会把存款搬过去疯抢，把它的买入价格抬高，直到它的收益率降到和普通安全资产差不多为止。所以市场上长期能给出高收益的资产，一定是因为它附带着某种让人难受的不确定性，高出来的那部分收益，本质上是给你的<strong>“受惊吓补偿费”</strong>。</p>
+<h3>常见的风险阶梯（从低到高）</h3>
+<ol>
+<li><strong>银行存款（极低风险）</strong>：2015 年起中国实行<strong>存款保险</strong>制度，单人在单家银行本息合计 <strong>50 万元以内全额赔付</strong>。</li>
+<li><strong>国债（极低风险）</strong>：借钱给国家，国家信用担保。</li>
+<li><strong>货币基金（低风险）</strong>：如余额宝，随时能取，收益和短期存款接近，极少亏损。</li>
+<li><strong>债券基金（中低风险）</strong>：集中投资各类借款凭证，大多数年份稳健正收益，但债市大跌时也会短期亏钱。</li>
+<li><strong>股债混合基金 / 股票型基金（中高～高风险）</strong>：好年份能赚 20%～40%，差年份可能浮亏 30% 以上。</li>
+<li><strong>单只股票 / 加杠杆与衍生品（很高～极高风险）</strong>：可能翻倍，也可能亏掉大半甚至本金归零。</li>
+</ol>
+<h3>波动、最大回撤与“亏损回本的不对称性”</h3>
+<ul>
+<li><strong>波动</strong>：价格平时上下摆动的幅度。</li>
+<li><strong>回撤 / 最大回撤</strong>：从前期最高点跌下来的幅度；历史上跌得最深的一次叫<strong>最大回撤</strong>（代表如果你运气最差买在最高点，最多会亏多少）。</li>
+<li>真实历史数据：<strong>2007 年 10 月至 2008 年 10 月</strong>，上证指数从 6124 点跌到 1664 点，最大回撤约 <strong>73%</strong>；<strong>2015 年 6 月至 2016 年 1 月</strong>，从 5178 点跌到 2638 点，回撤约 <strong>49%</strong>。</li>
+</ul>
+<p>更关键的是<strong>亏损和盈利不对称</strong>：10 万块先跌 50% 变成 5 万，想从 5 万涨回 10 万，需要涨 <strong>+100%</strong>，而不是 +50%！</p>
+<ul>
+<li>亏 10% → 需涨 <strong>+11.1%</strong> 回本</li>
+<li>亏 20% → 需涨 <strong>+25.0%</strong> 回本</li>
+<li>亏 50% → 需涨 <strong>+100.0%</strong> 回本</li>
+<li>亏 73% → 需涨 <strong>+270.4%</strong> 回本</li>
+</ul>
+<p>这就是为什么<strong>复利最怕中间大亏一次</strong>。</p>
+<h3>“打破刚兑”与一眼识破骗局</h3>
+<p>过去银行理财就算亏了，银行常会自掏腰包补上，叫<strong>刚性兑付（刚兑）</strong>。2018 年国家出台《资管新规》正式<strong>打破刚兑</strong>，2022 年底债市大跌时，大批银行理财产品出现<strong>破净</strong>（净值跌破本金），许多人第一次意识到：<strong>现在除了存款和国债，没有任何理财产品承诺保本。</strong></p>
+<p>这也给你了一条最硬的防骗铁律：<strong>任何承诺“保本”同时年化收益超过 6%～8% 的产品，直接按骗局处理。</strong>（例如 2015 年爆雷的“e租宝”，打着年化 9%～14.6% 稳健理财旗号，最终 hundreds of thousands 人血本无归。）</p>
+<h3>风险承受能力与新词卡</h3>
+<p><strong>风险承受能力</strong>不是看你“想赚多少”，而是看两件事：① <strong>客观上亏得起多少</strong>（亏掉 30% 会不会影响交房租、还房贷、看病？）；② <strong>心理上扛得住多少</strong>（10 万变 7 万还能不能睡着觉？）。</p>
+<ul>
+<li><strong>本模块新词</strong>：<code>风险</code>、<code>波动</code>、<code>回撤 / 最大回撤</code>、<code>存款保险</code>、<code>刚性兑付 / 打破刚兑</code>、<code>风险承受能力</code>。</li>
+</ul>
+<h2 id="sec-4">动手 10 分钟 &amp; 每日复习题</h2>
+<h3>今天动手 10 分钟（在你的红米手机上实操）</h3>
+<ol>
+<li>浏览器搜“国家统计局 CPI”，查最新一个月的 CPI 同比数据。</li>
+<li>打开你常用的手机银行 App，看一眼一年期定期存款利率，算算扣掉 CPI 后的实际收益率。</li>
+<li>用 72 法则心算：年化 4% 的产品，10 万变 20 万大约要几年？</li>
+<li>在手机银行理财页面点开任意一款产品，找到它的<strong>风险等级（R1～R5）</strong>和<strong>历史最大回撤</strong>。</li>
+</ol>
+<h3>今日复习题</h3>
+<ol>
+<li>朋友说“今年猪肉涨了 30%，通胀太严重了”，用今天学的定义看，这句话哪里不严谨？</li>
+<li>某产品宣传“5 年累计赚了 50%”，它的实际复利年化收益率是大于 10%、等于 10% 还是小于 10%？为什么？</li>
+<li>账户如果不小心亏了 20%，接下来需要涨多少才能回本？</li>
+</ol>
+<h3>明日预告</h3>
+<p><strong>第 2 天｜你存进银行的钱去哪了？</strong></p>
+<ul>
+<li>模块一：银行怎么赚钱（存贷利差、存款准备金、银行会不会倒）</li>
+<li>模块二：央行和货币（央行是谁、钱是怎么“印”出来的、降准和降息到底在干什么）</li>
+<li>模块三：为什么说“利率是金融世界里所有资产价格的锚”</li>
+</ul>
+</article>
+<nav class="pager">
+  <a href="index.html">← 返回书架</a>
+  <a href="day_02.html">下一课（第 2 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜同样一百块，为什么十年后买不到同样多的东西？</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜钱是怎么“长大”的：利息和复利</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜想赚得多，就要准备好可能亏</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">动手 10 分钟 &amp; 每日复习题</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

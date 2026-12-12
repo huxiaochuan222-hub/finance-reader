@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 9 天｜读懂市场温度计：股票指数全解</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_09">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 9 天｜读懂市场温度计：股票指数全解</h1>
+<div class="meta-strip">
+  <span>📝 约 7,983 字</span>
+  <span>⏱ 预计 23 分钟</span>
+  <span>📑 共 4 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<p>昨天你已经走进交易所，看清了一笔买卖从下单到成交的流程，也算过佣金和印花税。但站到行情屏前，满屏红绿数字里最显眼的，往往是一行大字：上证指数涨了 1.2%。这个数字到底在说什么？它凭什么是 3800 点，而不是 3.8 点？</p>
+<ul>
+<li><strong>模块一</strong>：股票指数、成分股是什么？谁在选股、按什么规则选、多久换一次？自由流通市值加权和等权重，两种算法会让同一批股票走出不同曲线，差别在哪？</li>
+<li><strong>模块二</strong>：宽基指数那么多，上证指数、沪深300、中证500、中证A500、创业板指，加上美国的标普500和纳斯达克100，各自装的是哪一批公司？看到哪个数字，能判断市场的冷暖？</li>
+<li><strong>模块三</strong>：行业指数、策略指数怎么把“喝酒吃药”“科技行情”“高分红”变成一串代码？中证红利和红利低波差在哪一步？</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜指数是什么：选股规则、成分股、市值加权与等权重</h2>
+<p>12 月工资到账，你刷到一条新闻：“沪深 300 定期调样，更换 20 余只样本股。”你心里冒出一串问号：指数不是电视里那条上上下下的线吗？它怎么还会“换人”？买了照着指数买的基金，是不是基金经理每天在挑股票？更奇怪的是，新闻说沪深 300 涨了 1%，你手里的股票却跌了 3%。同一片市场，为什么两个温度？</p>
+<p>把这些问题拆开，只需要弄懂四件事：指数是一张选股规则；被选中的股票叫成分股；每只股票在指数里的分量，按自由流通市值算；名单每隔一段时间换一次，叫定期调样。今天用一个小城三家公司的算术题，把这条线从头到尾算一遍。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>股票指数</strong>：一张公开的选股规则，加一套算法，把一篮子股票的价格变化压成一个数字。指数涨，代表这篮子股票按权重（一只股票在指数里占多大比例）算，整体涨了。它不代表每只股票都涨。沪深 300 是沪深两个交易所选 300 只股票算出的指数；标普 500 是美国选 500 只股票算出的指数。</li>
+</ol>
+<ol>
+<li><strong>成分股</strong>：被指数规则选进篮子的股票。沪深 300 有 300 只成分股，标普 500 有 500 只，道琼斯工业平均指数有 30 只。只有成分股的涨跌，才影响这条指数。没被选中的股票，涨到天上，指数也不理。</li>
+</ol>
+<ol>
+<li><strong>自由流通市值加权</strong>：给成分股分权重时，只算能在市场上自由买卖的股份。股价 × 自由流通股数 = 自由流通市值。谁的自由流通市值大，谁的权重大。创始人、国家大股东锁住不卖的那部分股份，不算。这是简化模型，真实规则还会看成交活跃度、上市时间等门槛。</li>
+</ol>
+<ol>
+<li><strong>定期调样</strong>：指数公司按固定周期重新选名单。沪深 300 每年 6 月和 12 月各调一次，把自由流通市值掉队、买卖不活跃的股票换出去，把达标的股票换进来。两次调样之间，名单一般不动。调样不是天天换，也不是谁想进就进。</li>
+</ol>
+<h3>算一笔账：小城三家公司的“指数”怎么算</h3>
+<p>假设小城只有三家上市公司，我们编一条“小城指数”，起点定为 1000 点。把基期（作为起点的那个日期）的总自由流通市值定为 29 亿元，对应 1000 点。</p>
+<p><strong>第一步，算每家的自由流通市值。</strong></p>
+<p>A 包子铺：股价 10 元，总股本 1 亿股，创始人锁住 6000 万股，自由流通 4000 万股。自由流通市值 = 4000 万 × 10 = 4 亿元。</p>
+<p>B 面条厂：股价 5 元，总股本 2 亿股，自由流通 1 亿股。自由流通市值 = 1 亿 × 5 = 5 亿元。</p>
+<p>C 奶茶店：股价 40 元，总股本 5000 万股，全部自由流通。自由流通市值 = 5000 万 × 40 = 20 亿元。</p>
+<p>三家合计：4 + 5 + 20 = 29 亿元。</p>
+<p><strong>第二步，算权重。</strong></p>
+<p>A 包子铺：4 ÷ 29 = 13.79%。</p>
+<p>B 面条厂：5 ÷ 29 = 17.24%。</p>
+<p>C 奶茶店：20 ÷ 29 = 68.97%。</p>
+<p>三家相加：13.79% + 17.24% + 68.97% = 100%。奶茶店一家占了近七成权重。它打喷嚏，指数就感冒。</p>
+<p><strong>第三步，假设奶茶店涨 10%，指数涨多少。</strong></p>
+<p>奶茶店股价从 40 元涨到 44 元，自由流通市值从 20 亿元涨到 22 亿元。三家合计变成 4 + 5 + 22 = 31 亿元。</p>
+<p>指数 = 1000 × 31 ÷ 29 = 1068.97 点。</p>
+<p>涨幅 = 1068.97 ÷ 1000 - 1 = 6.90%。</p>
+<p>也可以直接算：68.97% × 10% = 6.897%。结果一样。权重大的股票，对指数影响大。</p>
+<p><strong>第四步，换成等权重，结果差多少。</strong></p>
+<p>等权重就是三家各占 1/3，每家 33.33%。奶茶店涨 10%，指数涨 10% ÷ 3 = 3.33%，到 1033.33 点。</p>
+<p>同样是奶茶店涨 10%，自由流通市值加权让指数涨 6.90%，等权重只涨 3.33%。差别来自奶茶店的权重：一个 68.97%，一个 33.33%。</p>
+<p>再看包子铺跌 10%。自由流通市值加权下，它只拖累指数 13.79% × 10% = 1.38%。等权重下，它拖累 3.33%。所以，指数涨跌常常由少数大权重股决定。</p>
+<p><strong>第五步，定期调样，换掉面条厂。</strong></p>
+<p>假设 D 新公司上市满一年，股价 30 元，自由流通 1 亿股，自由流通市值 30 亿元，买卖活跃，达到选样门槛。B 面条厂自由流通市值只有 5 亿元，排名掉队，被调出；D 被调入。</p>
+<p>新名单三家合计：A 4 亿元 + C 20 亿元 + D 30 亿元 = 54 亿元。</p>
+<p>如果直接把 54 亿元套进老公式：1000 × 54 ÷ 29 = 1862 点，指数一天虚增 862 点。这显然不对。指数公司会改除数（用来保持指数不断档的一个数）。</p>
+<p>旧除数 = 29 亿元 ÷ 1000 = 290 万元/点。</p>
+<p>新除数 = 54 亿元 ÷ 1000 = 540 万元/点。</p>
+<p>调样当天，指数 = 54 亿元 ÷ 540 万元 = 1000 点。指数没有跳。第二天 D 涨 10%，市值 33 亿元，三家合计 57 亿元，指数 = 57 亿元 ÷ 540 万元 = 1055.56 点，涨 5.56%。D 的权重是 30 ÷ 54 = 55.56%，10% × 55.56% = 5.56%。算术对得上。</p>
+<h3>真实世界的历史例子：中国石油与标普 500</h3>
+<p><strong>例子一：2007 年中国石油进入上证综指。</strong></p>
+<p>上证综指是上交所全部股票按总市值（股价 × 总股本，不管股份锁不锁）加权的指数。2007 年 11 月 5 日，中国石油 A 股在上交所上市，开盘 48.6 元。总股本约 1830 亿股，按开盘价算，总市值约 8.9 万亿元；A 股股本约 1619 亿股，A 股市值约 7.9 万亿元。按当时上交所总市值算，中国石油 A 股一家占到约四分之一。它一涨一跌，上证综指跟着晃。</p>
+<p>之后中国石油从 48.6 元跌到 2008 年 10 月的 10 元以下，跌幅约 80%。上证综指也从 2007 年 10 月 16 日的 6124 点，跌到 2008 年 10 月 28 日的 1664 点，跌幅约 73%。中国石油集团持有的股份占绝大多数，真正能在市场上自由买卖的 A 股很少。如果按自由流通市值加权，中国石油的权重会小很多，对指数的拖累也会小很多。这就是“总市值加权”和“自由流通市值加权”的差别。</p>
+<p><strong>例子二：2024 年标普 500 的前十大权重股。</strong></p>
+<p>标普 500 按自由流通市值加权。2024 年，标普 500 把现金分红也算进去，总收益约 25%。到 2024 年底，前十大权重股占指数接近 39%。七家最大的科技公司，市场叫“七巨头”，贡献了当年指数涨幅的一半以上。</p>
+<p>算一笔账：500 只股票等权重，每只 0.2%，前十大合计只有 2%。自由流通市值加权下，前十大合计接近 39%。如果前十大跌 10%，指数被拖累约 3.9 个百分点；其余 490 只涨 1%，只贡献约 0.61 个百分点，指数仍然跌约 3.29 个百分点。指数看起来分散，实际分量很集中。股价越涨，权重越大，指数会自动买更多已经涨过的股票。这是规则带来的结果，不是谁在背后指挥。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“指数涨了，我买的股票就该涨。”</strong> 指数只统计成分股，而且按权重算。2024 年标普 500 涨约 25%，但大约四成成分股当年是下跌的。用小城指数看：奶茶店权重 68.97%，涨 10%，指数涨 6.90%；包子铺权重 13.79%，跌 10%，只拖累 1.38%。指数涨，你的股票跌，完全可能。</li>
+</ul>
+<ul>
+<li><strong>误解二：“指数公司选股，是挑未来会涨的好公司。”</strong> 选样看的是自由流通市值、上市时间、买卖活跃度等硬门槛，不做未来涨跌预测。中国石油 2007 年上市时是亚洲最赚钱的公司之一，进入上证综指时市值巨大，之后股价仍跌了约 80%。大，不等于未来涨；进指数，也不等于被看好。</li>
+</ul>
+<ul>
+<li><strong>误解三：“定期调样就是高抛低吸，跟着调样能赚钱。”</strong> 调样只是按规则换名单。调样当天，指数公司改除数，指数不会凭空跳高。小城指数把面条厂换成 D 公司，总市值从 29 亿元变成 54 亿元，除数从 290 万元改成 540 万元，指数仍是 1000 点。真正要买卖股票的是照着指数名单买股票的基金，调样前后会产生佣金、印花税、过户费和买卖价差。换名单不等于旧股必跌、新股必涨。</li>
+</ul>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>股票指数</td><td>一张选股规则加一套算法，把一篮子股票的涨跌压成一个数字。</td></tr>
+<tr><td>成分股</td><td>被指数规则选进篮子的股票，只有它们的涨跌影响这条指数。</td></tr>
+<tr><td>自由流通市值加权</td><td>分权重时只算能自由买卖的股份，谁的自由流通市值大，谁分量重。</td></tr>
+<tr><td>定期调样</td><td>指数按固定时间换名单，把掉队的换出去，把达标的换进来。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜常见宽基指数：上证指数、沪深300、中证500、中证A500、创业板指、标普500、纳指100</h2>
+<p>年底发年终奖，你想拿出一部分钱做长期投资。打开手机里的基金 App，首页推荐了几十只产品：有的名字带“沪深300”，有的带“中证500”，有的带“标普500”。</p>
+<p>你点进详情页，页面上写着“跟踪标的：沪深300指数”，还有一条曲线，十年涨了多少个点。你看不懂这条线代表什么，也不知道它凭什么能十年一直存在。</p>
+<p>新闻里天天报“上证指数今天涨了 0.6%”“纳指再创新高”。可你账户里那只基金，明明名字里也有“300”，当天却跌了。这些数字到底在量什么？</p>
+<p>问题出在：你在拿一个“平均数”当“自己那只”，拿一个“市场温度计”当“买卖信号”。</p>
+<p>今天把这几把最常用的尺子，一根一根拿出来量清楚。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>宽基指数</strong>：一只篮子里装了几百只股票，什么行业都有一点，不押注单一赛道。对应的是“窄基指数”，只装一个行业，比如白酒、芯片、银行。宽基指数的作用，是为整个市场提供一把尺子，衡量市场整体表现。</li>
+</ol>
+<ol>
+<li><strong>沪深300</strong>：从上交所和深交所挑出市值最大、成交最活跃的 300 家公司，按自由流通市值加权算出一个数。它衡量的是“中国最大的 300 家上市公司整体表现怎么样”。银行、白酒、保险、新能源龙头大概率在里面。</li>
+</ol>
+<ol>
+<li><strong>中证500</strong>：把沪深300 那 300 家排除，在剩下的公司里挑市值排名靠前的 500 家。它衡量的是“中国中盘公司”的表现。公司规模比沪深300 小一档，行业分布更散，制造业、化工、医药、电子更多。</li>
+</ol>
+<ol>
+<li><strong>标普500</strong>：美国标准普尔公司编制的指数，装的是美国市值最大的 500 家上市公司。苹果、微软、英伟达、亚马逊都在里面。它是全球被跟踪资金最多的股票指数之一，衡量的是“美国大型公司整体表现”。</li>
+</ol>
+<ol>
+<li><strong>纳斯达克100</strong>：美国纳斯达克交易所里挑出市值最大的 100 家非金融公司。科技股占绝大部分，苹果、微软、英伟达、特斯拉、谷歌都在其中。它衡量的是“美国大型科技公司整体表现”，波动比标普500 大。</li>
+</ol>
+<p>一句话分清：沪深300 和标普500 都是“大公司尺子”，中证500 是“中公司尺子”，纳斯达克100 是“科技公司尺子”，宽基指数是这四把尺子的统称。</p>
+<p>后文出现的上证指数、中证A500、创业板指，也用同样方式理解：</p>
+<ul>
+<li><strong>上证指数</strong>（上海证券交易所全部上市股票的综合指数，1991 年 7 月 15 日起发布，基日 1990 年 12 月 19 日，基点 100 点），它只装在上交所上市的公司，是 A 股历史最久的温度计。</li>
+<li><strong>中证A500</strong>（2024 年 9 月发布的指数，从各行业挑出 500 家龙头公司，行业分布比沪深300 更均衡，2024 年 10 月首批跟踪基金成立），它想解决的是“沪深300 里金融地产权重偏高”的问题。</li>
+<li><strong>创业板指</strong>（从深交所创业板挑出 100 家市值大、流动性好的公司，2010 年 6 月 1 日起发布），它衡量的是成长型、科技型中小公司的表现，波动在三者中最大。</li>
+</ul>
+<h3>算一笔账：10 万元买这三把尺子，五年后差多少</h3>
+<p>假设 2021 年初，老陈手里有 10 万元，想投五年。他面对三个选择：沪深300、中证500、纳斯达克100。我们用简化模型算一遍，看差别在哪。</p>
+<p><strong>第一步：先看这三把尺子各自的“成分”</strong></p>
+<p>沪深300 装 300 家最大的公司，金融和白酒权重高。中证500 装 500 家中型公司，制造业权重高。纳斯达克100 装 100 家美国科技公司。</p>
+<p>注意：三者的成分股完全不重叠。沪深300 和中证500 都装 A 股，但一家公司只能进一个篮子。</p>
+<p><strong>第二步：设一个简化涨幅，算五年后的钱</strong></p>
+<p>这是简化模型，真实年度涨跌不按这个来。</p>
+<p>假设 2021 年初到 2025 年底，累计涨幅分别是：</p>
+<ul>
+<li>沪深300：-15%</li>
+<li>中证500：-5%</li>
+<li>纳斯达克100：+80%</li>
+</ul>
+<p>10 万元分别变成：</p>
+<ul>
+<li>沪深300：100,000 × (1 - 15%) = 85,000 元</li>
+<li>中证500：100,000 × (1 - 5%) = 95,000 元</li>
+<li>纳斯达克100：100,000 × (1 + 80%) = 180,000 元</li>
+</ul>
+<p>两者最大差 95,000 元。</p>
+<p><strong>第三步：换成实际收益，把通货膨胀扣掉</strong></p>
+<p>假设这五年中国 CPI 累计上涨 10%。</p>
+<p>名义收益：纳斯达克100 赚了 80,000 元。</p>
+<p>实际收益要扣掉购买力下降：(1 + 80%) ÷ (1 + 10%) - 1 = 1.8 ÷ 1.1 - 1 ≈ 63.6%。</p>
+<p>换算成钱：100,000 × 63.6% ≈ 63,600 元实际购买力增长。名义上赚 80,000 元，实际只多出 63,600 元的购买力。</p>
+<p>沪深300 那边：名义 -15%，实际 (1 - 15%) ÷ 1.1 - 1 ≈ -22.7%。10 万元的实际购买力缩到约 77,300 元。</p>
+<p><strong>第四步：换成年度波动，看中途要承受什么</strong></p>
+<p>这是关键。收益不是直线给的。</p>
+<p>纳斯达克100 在 2022 年一年跌了 33%（这是真实数据）。10 万元在 2022 年底一度只剩 67,000 元。要拿到后面那 80%，得先扛住账户浮亏三分之一。</p>
+<p>沪深300 在 2022 年跌了约 21.6%。中证500 同年跌约 20.3%。</p>
+<p>最大回撤决定了你中途会不会卖掉。跌 33% 时卖出，前面的账全部作废。</p>
+<p><strong>第五步：算一笔“指数不会归零”的账</strong></p>
+<p>单只股票可能退市归零。宽基指数不会。因为它有定期调样机制：每年 6 月和 12 月，把变差的公司踢出去，把变好的公司装进来。</p>
+<p>这就是宽基指数和单只股票最本质的差别。你买的不是一家公司，是一套“每年更新一次的筛选规则”。</p>
+<p>按自由流通市值加权也起作用：公司越大，权重越高；公司缩水，权重自动下降。不需要人做决定。</p>
+<h3>真实世界的历史例子：两次指数级别的转折</h3>
+<p><strong>例子一：2015 年 A 股，沪深300 和中证500 的分叉</strong></p>
+<p>2015 年上半年，A 股出现一轮快速上涨。创业板指从 2015 年初约 1,500 点涨到 6 月 5 日的 4,038 点，半年多涨约 170%。中证500 同期涨得更猛，从约 5,000 点涨到 11,000 点上方。</p>
+<p>沪深300 涨得相对温和。</p>
+<p>原因在成分股：2015 年的行情由中小市值公司和概念股带动，创业板和中证500 里的公司弹性更大。沪深300 里银行、保险权重高，涨得慢。</p>
+<p>随后 2015 年 6 月中旬到 8 月，市场快速回落。创业板指从 4,038 点跌到 1,800 点附近，跌幅超过 55%。中证500 从 11,000 点上方跌回 6,000 点附近，跌约 45%。沪深300 从 5,300 点上方跌到 3,000 点附近，跌约 43%。</p>
+<p>这就是宽基指数的第一个真实功课：<strong>不同的宽基指数，波动大小不一样，跌起来幅度也不一样。</strong> 你在 2015 年 6 月买入创业板指，要等到 2020 年 7 月才回本，中间整整五年。买沪深300 的话，2017 年底就回本了。</p>
+<p>同一笔钱，同一个市场，选错尺子，回本时间差三年。</p>
+<p><strong>例子二：2022 年，纳斯达克100 的最大回撤</strong></p>
+<p>2022 年全年，美联储连续加息，从 0 利率加到 4.25%-4.5%。纳斯达克100 全年跌 32.97%，这是 2008 年金融危机以来最大年度跌幅。</p>
+<p>具体看个股：Meta 2022 年跌 64%，亚马逊跌 49%，特斯拉跌 65%，英伟达跌 50%。</p>
+<p>但纳斯达克100 这个篮子的跌幅只有 33%，为什么？</p>
+<p>因为篮子有 100 家公司，单只跌 65%，对整体拖累被其他公司分摊了。这就是宽基指数的第二个功能：<strong>分散。</strong> 你买一只股票跌 65% 就是跌 65%，买指数跌 33% 就是跌 33%。</p>
+<p>2023 年纳斯达克100 反弹 53.81%，2024 年再涨 24.88%。2022 年底卖掉的人，错过了后面两年。这就是最大回撤的实际含义：它不只是一个数字，它决定你会在哪个时点卖出。</p>
+<p>对比一下：2022 年沪深300 跌约 21.6%，创业板指跌约 29.4%。三个指数在同一年一起跌，但幅度不同。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“上证指数涨了，我的基金就该涨。”</strong></li>
+</ul>
+<p>上证指数只装在上交所上市的公司。你买的基金可能跟踪沪深300（跨两个交易所）、中证500（跨两个交易所），或者纳斯达克100（全是美国公司）。2015 年到 2024 年，上证指数长期在 3,000 点附近，但同期纳斯达克100 涨了好几倍。两把尺子量的是两个市场，涨跌没有必然同步。同一天，上证指数涨 0.6%，你的创业板基金可能跌 1%。</p>
+<ul>
+<li><strong>误解二：“沪深300 里都是大公司，所以最安全。”</strong></li>
+</ul>
+<p>“大”和“安全”是两回事。2021 年 2 月到 2024 年 2 月，沪深300 从 5,800 点跌到 3,200 点附近，最大回撤超过 40%。大公司也会跌，只是跌的方式和小公司不同。沪深300 里金融地产权重高，遇到房地产下行周期，拖累明显。安全取决于你的买入价格、持有时间和风险承受能力，不取决于公司大小。</p>
+<p>算一笔：2021 年 2 月高点买入 10 万元沪深300，到 2024 年 2 月剩约 55,000 元。要涨回 10 万元，需要涨 82%，不是涨 40%。跌 45% 后涨 82% 才回本，这个不对称很多人事先没算过。</p>
+<ul>
+<li><strong>误解三：“指数十年不涨，说明指数没用。”</strong></li>
+</ul>
+<p>上证指数 2007 年 10 月最高 6,124 点，2024 年长期在 3,000 点附近，确实十七年没涨。但这背后有三个原因：第一，上证指数只装沪市，不含深市；第二，它是价格指数，不含现金分红，而 A 股整体股息率长期在 2% 左右，分红被漏掉了；第三，2007 年的 6,124 点是极端估值高点，当时沪深300 市盈率超过 50 倍。</p>
+<p>换成含分红的沪深300 全收益指数，2005 年初到 2024 年底，年化收益率约 9%。差别在哪？分红再投入加复利。价格指数漏掉分红，就像量身高时不算鞋跟。</p>
+<p>这里补一句：股息率（每年现金分红÷股价）不在今天词库里，你只要知道 A 股整体每年分红大约占股价 2%，十年下来这部分被价格指数漏掉了。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>宽基指数</td><td>一只篮子装几百只股票，跨行业，用来量整个市场，不押单一赛道。</td></tr>
+<tr><td>沪深300</td><td>沪深两市市值最大的 300 家公司，按自由流通市值加权，量中国大盘股。</td></tr>
+<tr><td>中证500</td><td>剔除沪深300 后市值靠前的 500 家公司，量中国中盘股，制造业权重高。</td></tr>
+<tr><td>标普500</td><td>美国市值最大的 500 家上市公司，全球跟踪资金最多的股票指数之一。</td></tr>
+<tr><td>纳斯达克100</td><td>纳斯达克交易所 100 家最大的非金融公司，科技股为主，波动偏大。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜行业、主题与策略指数：消费、医药、科技，红利指数与红利低波</h2>
+<p>2026年12月，工资到账。你打开手机，看到四只基金：消费指数、医药指数、科技指数、红利低波指数。名字都懂，放在一起就犯难。超市里牛奶在涨价，药店门口排着队，新闻里说芯片扩产。你想，买消费是不是跟着超市走？买医药是不是跟着医院走？买科技是不是跟着新闻走？红利低波又是什么，听起来像存款。更麻烦的是，同样10万元，买科技行业指数和红利低波，三年后可能差出一辆车。也可能反过来。今天把四个词拆开：行业指数、策略指数、中证红利、红利低波。先看它们怎么装篮子，再算10万元的分红、除息、回撤三笔账。最后看两个真实年份：科技篮子怎么跌掉七成多，红利篮子怎么在下跌年少亏。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>行业指数</strong>：把同一行业的上市公司装进一个篮子。消费行业指数装白酒、牛奶、超市；医药行业指数装药厂、药店、医疗器械；科技行业指数装芯片、软件、通信设备。成分股按自由流通市值加权，大公司权重大。行业指数涨跌看这个行业冷不冷。主题指数（围绕一个题材装篮子，比如人工智能）也类似，边界更宽，题材更集中。</li>
+</ol>
+<ol>
+<li><strong>策略指数</strong>：先写选股规则，再装篮子。规则可以是现金分红多、股价波动小、分红稳定。它不按市值大小选，按规则选。规则公开，定期调样。策略指数（按一套选股规则装篮子，不只看公司大小）把“怎么挑公司”摆在明面上。红利、低波、等权都是常见规则。等权（每只股票给一样权重）不是本模块重点，知道它也是一种规则就行。</li>
+</ol>
+<ol>
+<li><strong>中证红利</strong>：中证指数公司编的指数。它选沪深市场100只现金分红多、分红稳定、规模和流动性达标的公司。现金分红多，权重高。这里的“股息率”（一年现金分红÷股价，每100元股票一年分几元）是选股尺子。中证红利不是每年固定发钱。分红来自公司净利润。利润下滑，分红可能少。股价跌，股息率也会变。</li>
+</ol>
+<ol>
+<li><strong>红利低波</strong>：在中证红利思路里再挑股价波动小的50只。全称是中证红利低波动指数。名字里的“低波”指股价上下晃动幅度小。它仍会跌。它把“现金分红多”和“波动小”放一起。这是简化模型。真实指数还有分红稳定、流动性等条件。红利低波不等于保本，也不等于每年稳赚。</li>
+</ol>
+<h3>算一笔账：10万元买“高分红”和“低波动”，三年差在哪</h3>
+<p>拿10万元做假设。中证红利一年现金分红回报5%，红利低波4.5%。这是假设，不是承诺。第一步，算现金分红。10万元×5%=5000元。10万元×4.5%=4500元。两者差500元。5000元能买一部中端手机，4500元差一点。分红差距第一年不大。</p>
+<p>第二步，看除息。基金净值1.000元，分红0.050元，除息后净值变0.950元。涨回1.000元需要0.050÷0.950=5.26%。红利低波分红0.045元，净值变0.955元。填权需要0.045÷0.955=4.71%。现金分红不是白送。除息先挖一个坑，填权才把坑补回。不填权，账户里多了现金，基金市值少了，总资产不变。</p>
+<p>第三步，看下跌回本。假设中证红利最大回撤20%。10万元剩8万元。涨回10万元需要2÷8=25%。红利低波最大回撤12%。10万元剩8.8万元。涨回10万元需要1.2÷8.8=13.64%。低波少亏8000元，回本路短一截。跌20%和跌12%，看起来差8个百分点。回本涨幅差11.36个百分点。跌得少，回本压力小。</p>
+<p>第四步，算三年总账。简化假设：中证红利三年现金分红累计15%，价格累计涨5%，总收益约20%，10万元变12万元。红利低波三年现金分红累计13.5%，价格累计涨6%，总收益约19.5%，10万元变11.95万元。两者差500元。市场平稳时，高分红和低波动差距不大。市场大跌时，低波回撤小，持有人更容易拿住。市场大涨时，中证红利可能冲得高，低波可能跟不上。这是简化模型，实际收益每年不同。</p>
+<p>第五步，把分红再买入。中证红利第一年5000元分红，按除息后净值0.950元买，能买5000÷0.950=5263份。红利低波4500元按0.955元买，能买4500÷0.955=4712份。分红再投入，份额变多，下一年分红基数变大。复利在分红再投入里起作用。但前提是公司继续赚钱、继续分红。公司利润下滑，分红缩水，复利链条会断。</p>
+<h3>真实世界的历史例子：科技篮子的深坑与红利篮子的缓冲</h3>
+<p>先看美国科技篮子的深坑。2000年3月10日，纳斯达克综合指数（纳斯达克市场全部股票的篮子，比纳斯达克100更宽）收在5048.62点。2002年10月9日，跌到1114.11点。跌幅=(5048.62-1114.11)÷5048.62=77.9%。10万元剩2.21万元。从低点涨回5048.62点，需要(5048.62-1114.11)÷1114.11=353%。科技主题集中，行业指数波动大。买在顶部，跌掉七成多，回本要涨三倍半。行业指数不是宽基指数。宽基分散多个行业，行业指数押注一个行业。押对涨得快，押错跌得深。</p>
+<p>再看中国红利篮子的缓冲。2022年，沪深300全年跌21.63%。中证红利指数价格跌5.45%。10万元买沪深300，剩100000×(1-21.63%)=78370元。10万元买中证红利，剩100000×(1-5.45%)=94550元。两者差16180元。中证红利指数2005年发布，起点1000点，选100只现金分红多的公司。2022年煤炭、银行、交通等分红多的行业跌得少，现金分红又抵消一部分价格下跌。红利低波同思路，再挑波动小的50只，回撤通常更小。它仍会跌。2022年中证红利价格跌5.45%，说明红利篮子也有风险。现金分红不是保险绳，只是缓冲垫。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“中证红利每年固定发5%，像存款利息。”</strong> 现金分红来自公司净利润，不保证。公司利润下滑，分红可能少。除息后净值下降。100元净值分红5元，净值变95元，现金5元，总资产仍是100元。不填权，分红只是把左口袋的钱放到右口袋。填权后，总资产才增加。股息率5%是历史结果，不是未来承诺。</li>
+</ul>
+<ul>
+<li><strong>误解二：“红利低波不会跌。”</strong> 低波指历史股价晃动小，不是保本。2022年中证红利价格跌5.45%，红利低波同思路也会跌。最大回撤仍可能超过10%。10万元跌10%剩9万元，涨回10万元需要1÷9=11.11%。低波只是跌得少一些，回本快一些。它不能把下跌变成上涨。</li>
+</ul>
+<ul>
+<li><strong>误解三：“行业指数比宽基赚得快，买消费医药科技一定赢。”</strong> 行业集中，涨跌都大。纳斯达克综合指数2000年到2002年跌77.9%，10万元剩2.21万元。10万元跌50%剩5万元，涨回10万元需要100%。宽基分散多个行业，行业指数押注一个行业。行业有冷热，今天消费强，明天科技强，后天医药强。押错行业，回本路长。策略指数也不是稳赚，它只是把选股规则写清楚。</li>
+</ul>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>行业指数</td><td>把同一行业的上市公司装进一个篮子，按市值加权，涨跌看行业冷暖。</td></tr>
+<tr><td>策略指数</td><td>先定选股规则再装篮子，比如挑分红多或波动小的公司，不只看市值。</td></tr>
+<tr><td>中证红利</td><td>中证公司编的指数，选沪深100只现金分红多且稳定的公司，分红多的权重高。</td></tr>
+<tr><td>红利低波</td><td>在中证红利思路里再挑股价波动小的50只，追求分红和稳当。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<ol>
+<li>打开支付宝或微信理财通，进“股票/行情”入口，搜“沪深300”。记下两个数字：今日涨跌幅、当前点位。再点“成分股”，看前五大成分股的名字。问自己：这五家公司是不是平时常见的大公司？这就是宽基指数的“大块头”样本。</li>
+</ol>
+<ol>
+<li>打开手机银行或财经 App，同时搜“沪深300”和“中证500”。把今日涨跌幅并排记下，算差值。比如沪深300跌 1%，中证500涨 0.5%，差值就是 1.5 个百分点。看谁更贴近大公司，谁更贴近中盘公司。这是两个宽基指数的温度差。</li>
+</ol>
+<ol>
+<li>打开中证指数官网或财经 App，搜“中证红利”和“红利低波”。各看前十大成分股，数一数重叠几只，记下数字。再看两个指数今日涨跌幅。体会策略指数选股规则不同，走势也会不同。</li>
+</ol>
+<h3>间隔复习题（第 9 天）</h3>
+<ol>
+<li>小王今天上午在主板买入一手某股票，成交价 10 元。收盘后他挂明天开盘卖出。问他最早哪一天能卖？一手多少股？若明天该股涨停，主板涨停价是多少？</li>
+</ol>
+<p><em>(参考答案：最早明天卖，T+1 制度；一手 100 股；主板涨停价 11 元，前收盘 10 元×1.1。)</em></p>
+<ol>
+<li>某上市公司总股本 10 亿股，股价 8 元；流通股 6 亿股。算总市值和流通市值。若每股现金分红 0.5 元，除息参考价多少？</li>
+</ol>
+<p><em>(参考答案：总市值 80 亿元；流通市值 48 亿元；除息参考价 7.5 元，8 元减 0.5 元。)</em></p>
+<ol>
+<li>央行降准 0.5 个百分点。某银行体系基础货币 100 亿元，存款准备金率从 10% 降到 9.5%，不考虑现金漏损。用简化货币乘数算，理论总存款增加多少？</li>
+</ol>
+<p><em>(参考答案：原乘数 10，总存款 1000 亿元；新乘数约 10.53，总存款约 1053 亿元；增加约 53 亿元。这是简化模型。)</em></p>
+<ol>
+<li>沪深300和中证500都叫宽基指数。问：中证500的成分股通常会不会同时出现在沪深300里？中证红利和红利低波选股规则最大的共同点是什么？</li>
+</ol>
+<p><em>(参考答案：中证500一般剔除沪深300成分股后再选，所以通常不重叠；两者都偏好现金分红高的公司，红利低波再加一层“价格波动相对小”的筛选。)</em></p>
+<h3>明日预告</h3>
+<p>明天第 10 天，讲普通人的主力武器：指数基金与ETF。</p>
+<p>第一问：被动投资（不主动挑股，只复制指数，明天细讲）为什么能让大多数主动选股（自己挑股票）长期跑不赢？巴菲特十年赌局（巴菲特用标普500指数基金和主动管理基金对赌十年）到底谁赢？</p>
+<p>第二问：ETF（在交易所像股票一样买卖的指数基金，明天细讲）、场外指数基金（在支付宝、银行等渠道按当天公布价格买入卖出的指数基金，明天细讲）和ETF联接基金（把大部分钱投到对应ETF的场外产品，明天细讲），场内买和支付宝买差在哪？</p>
+<p>第三问：挑一只好指数基金，盯四个数：跟踪误差（基金收益与指数收益的差距）、基金规模（基金管理的钱的总量）、费率（每年从基金资产里扣的费用比例）、场内溢价率（ETF场内价格高于实际净值的幅度）。哪个数最容易让新手多付钱？明天拆开算。</p>
+</article>
+<nav class="pager">
+  <a href="day_08.html">← 上一课（第 8 天）</a>
+  <a href="day_10.html">下一课（第 10 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜指数是什么：选股规则、成分股、市值加权与等权重</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜常见宽基指数：上证指数、沪深300、中证500、中证A500、创业板指、标普500、纳指100</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜行业、主题与策略指数：消费、医药、科技，红利指数与红利低波</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

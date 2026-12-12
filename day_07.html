@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 7 天｜第一周复盘与个人财务体检</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_07">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 7 天｜第一周复盘与个人财务体检</h1>
+<div class="meta-strip">
+  <span>📝 约 8,520 字</span>
+  <span>⏱ 预计 24 分钟</span>
+  <span>📑 共 4 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<p>买股票，是买公司未来赚钱的能力。公司赚不赚钱，看三张表；你家赚不赚钱、扛不扛得住事，也看两张表。学了六天股票、基金、利率、通胀，今天先停一下，把镜头从交易所转回你自己的钱包：你手里到底有多少家底，每月钱从哪来、往哪去，万一明天失业或住院，能撑几个月。</p>
+<ul>
+<li><strong>模块一</strong>：把家里的东西和欠的钱各列一栏，算出你真正的家底有多厚；再看每月进账和支出，算出能自由支配的现金还剩多少。</li>
+<li><strong>模块二</strong>：先算清该留多少应急备用金，再看医疗险、意外险、定期寿险这三道防线各自挡住哪一种风险，搞明白为什么顺序是先保障、后投资。</li>
+<li><strong>模块三</strong>：把手中的钱分成活钱管理、稳健理财、长期投资、保险保障四笔，各归各位；最后用一套小测，把第一周的六个概念一次过一遍。</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜个人财务体检：家庭资产负债表与现金流量表</h2>
+<p>年底发年终奖那天，很多人会点开手机银行看余额。数字比上个月多了一截，心里踏实。</p>
+<p>但另一个问题马上冒出来：这一年到底攒下多少？卡里的数字变多了，可房贷还有二十多年，车是贷款的，信用卡还挂着分期。余额看着舒服，家底到底厚不厚，说不上来。</p>
+<p>问题出在：余额只是一个点，家底是一张网。</p>
+<p>公司每年要做两件事：年底盘一次家底，看看有多少东西、欠多少钱；再算一年进账多少、花掉多少、剩下多少。第一件事叫资产负债表，第二件事叫现金流量表。</p>
+<p>个人和家庭也一样。你不需要会计证，用一张纸、一支笔、一部手机，半小时能盘清楚。今天就把这两张表用生活语言拆开，再算一遍真实数字。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>资产</strong>：你手里能换成钱的东西。房子、车子、存款、基金、股票账户里的钱、别人欠你的钱，都算。判断标准只有一条：能不能在未来给你带来现金，或者卖掉换回现金。自己住的房子能卖，算资产；衣柜里的旧衣服卖不出价，不算。</li>
+</ol>
+<ol>
+<li><strong>负债</strong>：你欠别人的钱。房贷余额、车贷余额、信用卡未还部分、花呗白条欠款、向亲戚借的钱，都算。注意是“余额”，不是“当初借了多少”。房贷还了五年，欠的是剩下的本金，不是最初那笔总额。</li>
+</ol>
+<ol>
+<li><strong>净资产</strong>：资产减去负债，剩下的才是真正属于你的部分。一套市价 200 万的房子，房贷还欠 120 万，这套房给你的净资产是 80 万，不是 200 万。净资产是家底的真实刻度。</li>
+</ol>
+<ol>
+<li><strong>自由现金流</strong>：一段时间里，收入减去所有支出后剩下的钱，并且这笔钱你可以自由支配。工资 1.5 万，房贷 5000、生活开销 6000、保险和孩子学费摊到每月 2000，剩 2000，这 2000 就是当月自由现金流。它是负数，说明这个月在吃老本。</li>
+</ol>
+<p>四个词的关系一句话：<strong>资产减负债等于净资产，收入减支出等于自由现金流。前者是存量，是某一年的家底快照；后者是流量，是一段时间的进出水。</strong></p>
+<h3>算一笔账：一个三口之家的两张表</h3>
+<p>假设一个典型城市家庭。丈夫在制造业做技术，妻子在事业单位，孩子上小学。所有数字为演示用，取 2026 年一个中等城市的常见水平。</p>
+<p><strong>第一步：列资产，按“能卖多少钱”算，不按“当初花多少钱”算。</strong></p>
+<ul>
+<li>自住房：2018 年买入价 180 万，按同小区近期成交价估 210 万。</li>
+<li>车：2021 年买入 15 万，二手车市场报价 7 万。</li>
+<li>活期加定期存款：28 万。</li>
+<li>货币基金：6 万。</li>
+<li>公募基金账户：投入 12 万，当前单位净值折算市值 10.4 万。</li>
+<li>股票账户：市值 5.2 万。</li>
+<li>公积金账户余额：14 万。</li>
+<li>借给小舅子的钱：3 万，说好明年还。</li>
+</ul>
+<p>资产合计：210 + 7 + 28 + 6 + 10.4 + 5.2 + 14 + 3 = <strong>283.6 万</strong>。</p>
+<p>这里有个关键动作：基金账户按 10.4 万计，不按投入的 12 万计。浮亏 1.6 万已经是事实，资产端必须诚实。</p>
+<p><strong>第二步：列负债，只看当前余额。</strong></p>
+<ul>
+<li>房贷余额：112 万。</li>
+<li>车贷余额：3.6 万。</li>
+<li>信用卡未还：1.1 万。</li>
+<li>花呗分期余额：0.5 万。</li>
+</ul>
+<p>负债合计：112 + 3.6 + 1.1 + 0.5 = <strong>117.2 万</strong>。</p>
+<p><strong>第三步：算净资产。</strong></p>
+<p>283.6 − 117.2 = <strong>166.4 万</strong>。</p>
+<p>这家人常对外说“房子值两百多万”，但真实家底是 166.4 万。差额就是负债。</p>
+<p>再看一个比例：负债除以资产，117.2 ÷ 283.6 ≈ 41%。这个比例的健康区间，一般家庭控制在 50% 以内比较稳。超过 60%，遇到收入中断就会很被动。这是经验参考，不是硬标准。</p>
+<p><strong>第四步：算一年的自由现金流。</strong></p>
+<p>先看进账（税后）：</p>
+<ul>
+<li>丈夫工资加年终奖：26 万。</li>
+<li>妻子工资：14 万。</li>
+<li>存款利息和货币基金收益：约 0.8 万。</li>
+<li>基金分红：0.2 万。</li>
+</ul>
+<p>合计 <strong>41 万</strong>。</p>
+<p>再看支出：</p>
+<ul>
+<li>房贷月供 6800 × 12 = 8.16 万。</li>
+<li>车贷月供 1500 × 12 = 1.8 万。</li>
+<li>日常生活（吃穿行水电物业）：9.6 万。</li>
+<li>孩子教育：3.6 万。</li>
+<li>保险：1.8 万。</li>
+<li>医疗和意外支出：1.2 万。</li>
+<li>旅游和人情往来：2.4 万。</li>
+<li>信用卡和花呗利息：0.3 万。</li>
+</ul>
+<p>合计 <strong>28.86 万</strong>。</p>
+<p>自由现金流：41 − 28.86 = <strong>12.14 万</strong>。</p>
+<p><strong>第五步：交叉验证，两张表必须对得上。</strong></p>
+<p>这一年净资产应该增加多少？粗略看两处：自由现金流 12.14 万，加上基金浮亏 1.6 万（资产缩水），再加上房贷本金已还部分。房贷月供 6800 里，前期大约 4500 是利息、2300 还本金，一年还本金约 2.76 万，负债减少同样金额，净资产同额增加，但现金已从支出里扣过，不重复计。</p>
+<p>所以净资产变动约等于：12.14 − 1.6 = <strong>10.54 万</strong>。</p>
+<p>去年净资产 155.86 万，今年 166.4 万，差额 10.54 万。对上了。</p>
+<p>这个交叉验证是整张表最有用的地方。对不上，说明有笔钱不知去向，或者漏记了负债。</p>
+<p><strong>第六步：看两个比率。</strong></p>
+<p>自由现金流 ÷ 收入 = 12.14 ÷ 41 ≈ <strong>29.6%</strong>。这个比例能到 20% 以上，抗风险能力就不错。</p>
+<p>净资产里，自住房贡献 210 − 112 = 98 万，占总净资产 166.4 万的 59%。这意味着家底大半压在一套房上，流动性差。真要急用钱，房子半年卖不掉。</p>
+<p>这两条结论，比“我家有 166 万”这句话有用得多。</p>
+<h3>真实世界的历史例子：两张表在关键时刻的差别</h3>
+<p><strong>例子一：日本家庭在 1990 年后的资产负债表变化。</strong></p>
+<p>1980 年代，日本房价和股价连涨。很多家庭把房子当资产、把贷款当“反正工资会涨”的安排。1989 年底日经指数接近 3.9 万点，东京圈房价收入比高到离谱。</p>
+<p>1990 年起泡沫破裂。日经指数到 2003 年跌到 7600 点附近，跌幅约八成。地价连续下跌十几年。</p>
+<p>用今天的词看：资产端大幅缩水，负债端一分不少。一套高峰时 1 亿日元的房子跌到 4000 万，贷款还欠 7000 万，净资产直接变成负数。这就是“资产负债表衰退”的民间版本。</p>
+<p>后果是自由现金流被逼着转向还债。家庭减少消费，企业减少投资，整个经济陷入通缩。日本 CPI 在 1990 年代后期多次为负。这不是某个家庭判断失误，是一整代人在资产价格高位加了杠杆。</p>
+<p>教训很直接：<strong>净资产是资产减负债，资产价格会跌，负债不会。杠杆越高，净资产对价格下跌越敏感。</strong></p>
+<p><strong>例子二：中国 2021 年之后的房贷家庭与提前还贷潮。</strong></p>
+<p>2021 年下半年起，部分城市房价从高位回落。同时，存量房贷利率普遍在 5% 以上，而 2022 年后新发放房贷利率一路下行，2024 年一度低于 3%。</p>
+<p>一个家庭手里有 50 万闲钱，摆在面前两个选择：存定期，年利率约 2%；提前还房贷，等于锁定 5% 的“收益”。</p>
+<p>算术很清楚：50 万存一年拿 1 万利息，提前还贷一年省 2.5 万利息，差额 1.5 万。这就是 2022 到 2023 年提前还贷排队数月的原因。</p>
+<p>从两张表看：这个动作不改变净资产，存款减少 50 万、负债减少 50 万，两边同减。但它改变了自由现金流——月供减少，每月可支配的钱变多；也改变了流动性——存款是活钱，房子不是。所以提前还贷不是纯赚，是拿流动性换现金流。</p>
+<p>这轮还贷潮的真实规模：2023 年个人住房贷款余额出现多年来的首次同比下降。央行数据显示，2023 年末个人住房贷款余额约 38.17 万亿元，同比下降 1.6%。</p>
+<p>教训：<strong>看净资产要看结构，看自由现金流要看稳定性。两个指标一起看，才不会做错方向。</strong></p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“房子值多少钱，我就有多少家底。”</strong></li>
+</ul>
+<p>错在把资产当净资产。房子 210 万，贷款 112 万，净资产只有 98 万。而且这 98 万要扣掉交易税费和中介费，实际能落袋的更少。房价跌 10%，210 万变 189 万，净资产从 98 万变 77 万，缩水 21%。资产跌一成，净资产跌两成，这就是杠杆的放大作用。</p>
+<ul>
+<li><strong>误解二：“工资不低，日子应该越过越宽。”</strong></li>
+</ul>
+<p>错在只看收入不看自由现金流。月入 3 万、月供加开销 2.9 万，自由现金流只有 1000 元，抗风险能力接近零。一次住院、一次失业，立刻转为负现金流，只能刷信用卡，负债端抬高，净资产反向下滑。收入高不等于家底厚，中间隔着支出这道闸门。</p>
+<ul>
+<li><strong>误解三：“我没有任何负债，所以财务很健康。”</strong></li>
+</ul>
+<p>错在忽略资产端的质量问题。零负债但全部家底是活期存款 30 万，看着安全，实际每年被通货膨胀啃掉一块。按 CPI 同比 2% 算，30 万的购买力一年缩水约 6000 元。反过来，负债 117 万但资产 283 万、自由现金流一年 12 万的家庭，短期偿债能力远强于前者。健康的判断标准是结构，不是“有没有欠钱”这一个开关。</p>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>资产</td><td>你手里能换成钱、能生钱的东西，房子、存款、基金都算，按现在能卖多少钱估。</td></tr>
+<tr><td>负债</td><td>你欠别人的钱，只看当前还没还的余额，房贷车贷信用卡都算，一分不能漏。</td></tr>
+<tr><td>净资产</td><td>资产减负债，真正属于你的家底，房子值两百万但欠一百二十万，净资产只有八十万。</td></tr>
+<tr><td>自由现金流</td><td>一段时间收入减掉全部支出后剩的钱，能自由支配，是负数说明在吃老本。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜先保障再投资：应急备用金与基础保障防线</h2>
+<p>发工资那天，小林盯着手机银行里刚到账的 12,000 元，先划走 3,500 元房贷，再留 2,000 元生活费，剩下的钱他想全投进基金。同事拦了他一句：你家里要是有人住院，押金谁出？小林愣住。他 28 岁，单身，父母在老家，存款 4 万元，基金账户 6 万元。他算了算：真出事，基金要卖出才能取钱，卖出到账要等一两天，赶上净值回撤还得认亏。这就是第 7 天要解决的真问题——投资之前，先给自己的钱和生活修两道墙。第一道墙叫应急备用金，管“突然要用的钱”；第二道墙叫基础保障，管“突然要花的几十万”。墙没砌好，投资赚的那点年化收益率，一次意外就能全吐回去。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>应急备用金</strong>：放在手边、随时能取、不指望它赚钱的一笔钱。它的任务不是生利息，而是在你失业、生病、家里出事时，让你不用割肉卖基金、不用刷信用卡、不用找人借钱。判断标准就三条：取得出、亏不了、够花几个月。</li>
+</ol>
+<ol>
+<li><strong>医疗险</strong>：你跟保险公司签的一份合同，约定“我住院花的钱，超过一定门槛的部分你按比例给我报销”。它管的是医院账单。注意它是报销制，花多少报多少，不会让你靠生病赚钱。常见的是百万医疗险这类产品，一年几百元，报销上限几百万元——便宜是因为门槛高，通常先自付一万元左右，超出部分才报。</li>
+</ol>
+<ol>
+<li><strong>意外险</strong>：只赔“外来的、突发的、非本意”的事故，比如车祸、摔伤、烫伤、溺水。生病不算。它便宜得惊人：一年一百多元，能买到几十万元意外身故与伤残保额，外加一两万元意外医疗报销。原因很简单——年轻人意外死亡率低，保险公司赔得少。</li>
+</ol>
+<ol>
+<li><strong>定期寿险</strong>：在约定的期限内（比如 20 年、保到 60 岁），人不在了就赔一笔钱给家人；期限内人好好活着，合同到期，保费不退。它保的不是你，是你身后的房贷、孩子学费、父母养老。所以它只该买给“有人靠他吃饭”的人。30 岁男性买 100 万元保额、保 20 年，每年保费大约一千元出头；同样保额的终身寿险要贵十几倍，因为终身寿险早晚会赔。</li>
+</ol>
+<h3>算一笔账：一个 28 岁年轻人的两道墙要花多少钱</h3>
+<p>拿小林做样本。月收入 12,000 元，到手约 9,800 元，每月固定支出：房贷 3,500 元、吃饭交通 2,000 元、水电通讯 500 元、给父母 500 元。合计 6,500 元。</p>
+<p><strong>第一步，算应急备用金的底线。</strong></p>
+<p>先算“每月必须花的钱”，不是全部开销，是断了收入也省不掉的那部分。房贷 3,500 元必须还，吃饭交通压到 1,500 元，水电通讯 500 元，父母 500 元。合计 6,000 元/月。</p>
+<p>单身、工作稳定、父母暂不需要他出大钱：留 3 个月，6,000 × 3 = 18,000 元。</p>
+<p>如果他已婚、有孩子、或者收入靠提成不稳定：留 6 个月，6,000 × 6 = 36,000 元。</p>
+<p>他还要还房贷，房贷不能断供，所以取上限。目标：36,000 元。这是底线，不是建议值，是“低于这个数就睡不着”的线。</p>
+<p><strong>第二步，算这笔钱放在哪。</strong></p>
+<p>这 36,000 元不能买股票，不能买中长债基金，因为急用时赶上回撤就要亏本金。放两部分：</p>
+<ul>
+<li>10,000 元放活期存款或货币基金，随时可取。货币基金按七日年化 1.5% 算，一年利息 10,000 × 1.5% = 150 元。</li>
+<li>26,000 元放定期存款，拆成三笔：8,000 元存 3 个月、9,000 元存 6 个月、9,000 元存 1 年。这样每隔几个月就有一笔到期，既拿较高利率，又不至于全部锁死。假设 1 年期利率 1.6%，三笔加权平均按 1.4% 算，一年利息 26,000 × 1.4% ≈ 364 元。</li>
+</ul>
+<p>两笔合计一年利息约 514 元。这笔钱一年赚 514 元，跑不赢 CPI，这是故意接受的损失，叫“流动性溢价的反面”——你为随时能取，付了机会成本。</p>
+<p><strong>第三步，算保障的保费预算。</strong></p>
+<p>行规参考：纯保障型保费控制在年收入 5%～10%。小林年收入 12,000 × 12 = 144,000 元，5% 是 7,200 元，10% 是 14,400 元。他是单身，没有家庭责任，先按低的买：</p>
+<ul>
+<li>医疗险：一年 400 元，保额 300 万元，免赔额（自付门槛）1 万元。</li>
+<li>意外险：一年 150 元，意外身故伤残 50 万元，意外医疗 2 万元。</li>
+<li>定期寿险：他暂时没人靠他吃饭，房贷余额还有 80 万元，父母无退休金。可以买 50 万元保额、保 20 年、交 20 年，每年约 550 元。</li>
+</ul>
+<p>三项合计 400 + 150 + 550 = 1,100 元/年，占年收入 1,100 ÷ 144,000 ≈ 0.76%。这就是“先保障”的成本，一年一顿饭钱。</p>
+<p><strong>第四步，算顺序。</strong></p>
+<p>小林手上 4 万元存款。先补齐 36,000 元备用金，剩 4,000 元。然后每年从收入里挤出 1,100 元买保障。做完这两步，剩下的钱才进基金账户。如果他反过来，先把 4 万元全投基金，遇到住院自付 3 万元，就得卖基金。假设卖出时基金正好回撤 15%，他需要卖出 30,000 ÷ (1 − 15%) ≈ 35,294 元的持仓，才拿到 3 万元现金，等于在最低点兑现了 5,294 元亏损。这 5,294 元，够他买 4 年多的保障。</p>
+<p><strong>第五步，算“不买保障”的代价。</strong></p>
+<p>假设同样的住院，总费用 25 万元。有医疗险：自付 1 万元门槛，剩余 24 万元按 100% 报销，他掏 1 万元。没医疗险：25 万元全靠自己，他的 4 万元存款不够，要么借，要么卖基金，要么放弃治疗。25 万 ÷ 1,100 元 ≈ 227 年。一年 1,100 元的保费，买的是“227 年里任何一年出事都不至于破产”的权利。这是简化模型，不涉及续保、等待期、既往症等细则，但数量级关系是真的。</p>
+<h3>真实世界的历史例子：两场病与一场灾难</h3>
+<p><strong>例子一：2020 年起中国“惠民保”铺开。</strong></p>
+<p>2020 年，多个城市推出“城市定制型商业医疗保险”，俗称惠民保，一年保费几十元到一百多元，保额上百万元。以 2020 年上线的“沪惠保”为例，2021 年上海版本一年 115 元，不限年龄、不问健康状况，报销医保目录外的住院自费药。它出现的原因很直接：基本医保有报销目录和封顶线，一场重病自费部分动辄十几万、几十万元，普通家庭扛不住。到 2022 年底，全国惠民保参保人次超过 1 亿。用今天的概念说，这是把“医疗险”做成白菜价，用大数法则覆盖最怕大额医疗费的人群。但它有免赔额，通常 2 万元，小额住院用不上——它防的是“大额”，不是“全部”。</p>
+<p><strong>例子二：美国 2009 年前后的“ underwater mortgage ”与无保险之痛。</strong></p>
+<p>2008 年金融危机后，美国失业率在 2009 年 10 月冲到 10%。大量家庭失去工作，同时失去雇主提供的医疗保险——美国医保长期与就业绑定。凯撒家庭基金会的数据显示，2009 年美国无保险人口约 5,000 万，占总人口 16% 左右。一个典型家庭若有人患癌，自费账单常达数万美元，而当时美国家庭收入中位数约 5 万美元。结果就是：失业→断保→生病→破产。哈佛大学 2009 年一项研究称，2007 年美国约 62% 的个人破产与医疗支出有关。这不是说保险能防失业，而是说：没有应急备用金和医疗险，一次失业加一次生病就能把一个中产家庭打穿。对照小林：36,000 元备用金撑 6 个月，医疗险挡住 25 万元账单——两道墙，挡住的是同一条因果链。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“我年轻身体好，医疗险和意外险都是白花钱。”</strong></li>
+</ul>
+<p>事实是概率低不等于成本低。25 岁的意外险一年 150 元，保 50 万元。假设一年内出险概率是 0.05%，期望赔付是 50 万 × 0.05% = 250 元。你交 150 元，保险公司收的比期望赔付少，靠的是投资收入和大量低风险人群摊薄。但对个人来说，0.05% 落到你头上就是 100%。你付 150 元不是赌自己会出事，是买“出了事不用卖基金、不用借 30 万”。一年 150 元，相当于每月 12.5 元，两瓶水的钱。</p>
+<ul>
+<li><strong>误解二：“应急备用金放活期太亏，不如全买基金，急用时再卖。”</strong></li>
+</ul>
+<p>算一下：36,000 元放货币基金一年利息约 540 元；放股票基金，假设年化 8%，一年赚 2,880 元，多赚 2,340 元。但急用钱那天如果赶上 15% 回撤，36,000 元变成 30,600 元，你要拿出 30,000 元，等于把浮亏 5,400 元变成真亏。多赚 2,340 元、多亏 5,400 元，风险收益不对等。备用金的意义不是收益，是让你在坏日子里不被迫卖出。它是你投资账户的“防撞垫”，不是“赛道”。</p>
+<ul>
+<li><strong>误解三：“定期寿险到期不返钱，太亏；买返本的才划算。”</strong></li>
+</ul>
+<p>返本型产品本质是“保障 + 储蓄”捆一起。同样 100 万元保额、保 20 年，定期寿险年缴约 1,000 元；返本型可能年缴 1 万多元，多出的钱被拿去做储蓄，到期返还。算账：多缴 9,000 元/年 × 20 年 = 180,000 元，到期返你 20 万元左右，看着没亏。但这 18 万元如果自己买国债，按 2% 单利算，20 年利息 18 万 × 2% × 20 = 72,000 元，本息 25.2 万元。而且返本型保额通常更低、条款更复杂。保险归保险，储蓄归储蓄，分开买更便宜、更透明。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>应急备用金</td><td>放在手边随时能取的一笔钱，够花 3～6 个月，专门应付失业、生病等突发开支，不指望它赚钱。</td></tr>
+<tr><td>医疗险</td><td>和保险公司约定，住院花的钱超过自付门槛后按比例报销，管医院账单，花多少报多少。</td></tr>
+<tr><td>意外险</td><td>只赔车祸、摔伤、烫伤这类外来突发事故，一年一百多元能买几十万元保额，生病不赔。</td></tr>
+<tr><td>定期寿险</td><td>约定 20 年或保到 60 岁，人在期限内不在了就赔给家人，管房贷、孩子学费、父母养老。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜四笔钱框架与第一周综合小测</h2>
+<p>发工资那天，钱躺在卡里。三个月后，你不知道它去哪了。这是很多人的真实困惑，与记性无关。问题在于：钱没有分工。应急的钱、明年要用的钱、二十年后才动的钱、防止一场病把家底掏空的钱，全混在一个池子里。混在一起，就会出现两种错误。要么太保守：二十年后才用的钱，一直放活期，每年被通货膨胀啃掉一块购买力。要么太激进：明年要交的房款，也拿去买股票，一个回撤就被迫割肉。解法是分桶。把一笔钱按“什么时候要用”切成四份，每份配不同的工具。今天讲的就是这个框架，顺便把第一周的账算一遍。这是简化模型：四笔钱的比例没有标准答案，只有适合你家的答案。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>活钱管理</strong>：管“随时可能要用”的钱。放的地方要满足两条：随时能取，本金别晃。收益排第三。这笔钱不是为了赚钱，是为了让你不用在最坏的时点卖出别的东西。</li>
+</ol>
+<ol>
+<li><strong>稳健理财</strong>：管“一两年内确定要用、但眼下不急”的钱。比如明年装修、后年换车。它要在看得见的期限里，给出比活钱高一点的名义收益，同时接受很小的波动。</li>
+</ol>
+<ol>
+<li><strong>长期投资</strong>：管“五年以上、甚至二十年才用”的钱。养老、孩子上大学。这笔钱的任务是跑赢通货膨胀，靠复利干活。代价是中途会有波动、会有回撤，你必须扛得住不看账户。</li>
+</ol>
+<ol>
+<li><strong>保险保障</strong>：它不产生收益，它买的是“不出事”。用小额确定支出，挡住小额概率、大额损失的风险。医疗险、意外险、定期寿险都在这一格里。它不让你变富，它防止你变穷。</li>
+</ol>
+<p>四笔钱的分界线是时间：今天用、两年内用、五年后用、任何一天可能出大事。时间决定工具，反过来不行。</p>
+<h3>算一笔账：10 万元怎么切成四块，每一块各自跑出什么结果</h3>
+<p>假设小陈夫妻有一笔可动用的钱 10 万元，两人月收入合计 1.6 万元，每月固定开销 9,000 元，有房贷，有一个三岁孩子。</p>
+<p><strong>第一步：先算应急备用金，它属于活钱管理。</strong></p>
+<p>月固定开销 9,000 元。备用金按 3～6 个月算：</p>
+<ul>
+<li>9,000 × 3 = 27,000 元</li>
+<li>9,000 × 6 = 54,000 元</li>
+</ul>
+<p>小陈选中间值，取 4 个月：9,000 × 4 = 36,000 元。这是第一格。这 36,000 元要求随时能取、本金不晃，所以放活期存款和货币基金。假设综合年化收益率 1.5%：</p>
+<ul>
+<li>一年利息：36,000 × 1.5% = 540 元</li>
+<li>一个月：540 ÷ 12 = 45 元</li>
+</ul>
+<p>45 元不够一顿饭。但它的作用不在利息，在于让你失业时不用刷信用卡。</p>
+<p><strong>第二步：再算两年内确定要用的钱，它属于稳健理财。</strong></p>
+<p>小陈计划 2028 年换车，预算 40,000 元。这笔钱离使用还有 1～2 年。它可以买短债基金、中长债基金、R1-R2 的银行理财。假设到期收益率 2.8%：</p>
+<ul>
+<li>两年利息：40,000 × 2.8% × 2 = 2,240 元</li>
+<li>到期本息合计：40,000 + 2,240 = 42,240 元</li>
+</ul>
+<p>注意，这 2,240 元按单利算，因为每年利息不滚入本金。换个算法看复利：</p>
+<ul>
+<li>第一年末：40,000 × 1.028 = 41,120 元</li>
+<li>第二年末：41,120 × 1.028 = 42,271 元</li>
+</ul>
+<p>42,271 减 42,240，差 31 元。两年期，单利和复利差不了多少。72法则在这里也没用，因为 2.8% 要把本金翻倍需要约 72 ÷ 2.8 ≈ 25.7 年。稳健理财赚的是“时间确定的钱”，不是“翻倍的钱”。</p>
+<p><strong>第三步：算长期的钱，它属于长期投资。</strong></p>
+<p>10 万减去 36,000 的活钱，再减去 40,000 的稳健钱，剩 24,000 元。再加上小陈每月能存的结余：16,000 − 9,000 − 房贷假设 3,000 = 4,000 元/月。一年能存 4,000 × 12 = 48,000 元。这 48,000 元按年投入长期投资，假设年化收益率 7%，连投 20 年。</p>
+<p>用复利公式估算：</p>
+<ul>
+<li>每年 48,000 元，20 年，年化 7%，大约是 48,000 × 41.0 ≈ 196.8 万元。</li>
+</ul>
+<p>（这个 41.0 是普通年金终值系数：在年化 7% 下连投 20 年，累计倍数接近 41 倍，属于简化模型。）</p>
+<p>其中投入本金：48,000 × 20 = 96 万元。差额约 100 万元以上来自复利。这就是长期投资的真实作用：不是第一年赚多少，是第二十年的本金规模。</p>
+<p>但必须配合回撤理解。假设第 8 年遇到一次 30% 的最大回撤：</p>
+<ul>
+<li>当年账户 30 万，回撤 30% → 30 万 × 0.7 = 21 万，账面少了 9 万。</li>
+</ul>
+<p>如果这笔钱是明年要交的学费，你会被迫在低点卖出，9 万变成实亏。如果它是二十年后才用的养老钱，你不动它，波动只是账面数字。同一场回撤，工具没错，是钱放错了桶。</p>
+<p><strong>第四步：算保险保障的预算。</strong></p>
+<p>保险保障不看收益，看保额是否够。家庭年收入 19.2 万元（1.6 万 × 12）。定期寿险保额通常按年收入 5～10 倍配置，取 8 倍：19.2 万 × 8 ≈ 153.6 万元，取 150 万。一个三十多岁的人，150 万保额、20 年期的定期寿险，年交保费大致在 1,000～2,000 元区间（具体随年龄、健康、产品浮动）。加医疗险、意外险，全家一年保费预算控制在 5,000 元左右，占总收入比：</p>
+<ul>
+<li>5,000 ÷ 192,000 ≈ 2.6%</li>
+</ul>
+<p>这个比例不到 3%，换来的是：一场大病不会把前面三格全部推倒。</p>
+<p><strong>第五步：合起来看四格的年化产出。</strong></p>
+<ul>
+<li>活钱 36,000 元 × 1.5% = 540 元</li>
+<li>稳健 40,000 元 × 2.8% = 1,120 元/年</li>
+<li>长期 48,000 元/年投入，第一年谈不上收益，看的是二十年</li>
+<li>保险 5,000 元支出，收益为负，功能为正</li>
+</ul>
+<p>第一年三格可见收益合计：540 + 1,120 = 1,660 元。看起来很少。但把通货膨胀放进来：假设 CPI 同比 2%，活钱 1.5% 的实际收益是 1.5% − 2% = −0.5%，是负的；稳健 2.8% 的实际收益是 0.8%，勉强为正；长期投资的名义收益目标 7%，实际收益约 5%。这就是为什么不能用活钱装长期的钱：实际收益为负，购买力每年在缩水。</p>
+<h3>真实世界的历史例子：美国 2022 年的股债双杀，与中国 2022 年银行理财破净</h3>
+<p><strong>例子一：美国 2022 年。</strong> 那一年美联储连续加息，联邦基金利率从接近 0 一路加到 4.25%～4.5% 区间。利率上行，债券价格下跌，久期越长跌得越狠。美国十年期国债收益率从年初约 1.5% 升到年末约 3.9%。同期标普 500 全年跌约 19%。这就是股债跷跷板失效的年份：股票和债券一起跌。教训是什么？如果一个人把两年后要用的钱放进了中长债基金，久期偏长，2022 年这一年的回撤会让他很难受。但如果他按四笔钱框架，把这笔钱放在短债基金，久期短、利率风险小，同样的加息环境，损失就小得多。工具没错，错在期限错配。</p>
+<p><strong>例子二：中国 2022 年。</strong> 2022 年 3 月和 11 月，银行理财出现两轮“破净”潮。原因要追溯到 2018 年 4 月发布的资管新规：打破刚兑、净值化，理财产品不再保本，净值随底层债券价格波动。2022 年 11 月，债市调整，大量 R2 级固收类理财净值跌破 1 元，也就是破净。不少储户第一次看到自己“稳健”的理财出现负收益，纷纷赎回。赎回又逼着理财子公司卖出债券，债券价格进一步下跌，形成负反馈。这个案例把两件事讲透了：第一，稳健理财不等于保本，它的风险等级 R1-R5 里 R2 也有波动；第二，如果你买的是三个月后要用的钱，破净那天赎回就是把账面波动变成实亏。所以稳健理财的前提是：期限确定，且能扛住短期净值波动。</p>
+<p>两个例子指向同一句话：分桶不是为了赚更多，是为了在坏年份不被迫卖出。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“钱放着不动最安全，全都存活期。”</strong> 算一下：10 万元全放活期，年利率按 0.2% 算，一年利息 200 元。同期 CPI 同比假设 2%，一年后这 10 万元的购买力相当于 100,000 ÷ 1.02 ≈ 98,039 元，少了约 1,961 元。名义收益 200 元，实际收益约 −1,761 元。不动，才是最确定的亏。</li>
+</ul>
+<ul>
+<li><strong>误解二：“稳健理财就是保本，净值不会跌。”</strong> 2022 年 11 月那轮破净就是反例。净值化之后，理财产品的净值等于底层资产价格除以份额，底层债券跌，净值就跌。R2 不等于保本，它只代表风险相对低。刚性兑付已经在 2018 年资管新规后被打破，打破刚兑的意思是：没人再拿机构的钱来垫你的亏损。</li>
+</ul>
+<ul>
+<li><strong>误解三：“我还年轻，保险是浪费钱。”</strong> 换个角度算：一场需要 30 万元治疗费的病，如果没有医疗险，30 万元从哪来？从长期投资里割。假设长期账户正好遇到 30% 回撤那年，你要卖出 30 万，实际要卖出的份额相当于回撤前的约 42.9 万（30 ÷ 0.7 ≈ 42.9）。一场病，把两年的投入抹掉。而百万医疗险一年保费几百元到一千多元。保险保障买的不是收益，是让你其他三格不被强行平仓。</li>
+</ul>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>活钱管理</td><td>管随时要用的钱，放能随时取、本金不晃的地方，利息少也没关系。</td></tr>
+<tr><td>稳健理财</td><td>管一两年内确定要用的钱，要一点收益，也要接受很小的净值波动。</td></tr>
+<tr><td>长期投资</td><td>管五年以上才用的钱，靠复利滚大，代价是中途要扛得住回撤不看账户。</td></tr>
+<tr><td>保险保障</td><td>不赚钱，花小钱挡大损失，防止一场病把其他三笔钱全部推倒。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<ol>
+<li>打开手机银行，列两行：资产和负债。活期、定期、理财余额，算资产。信用卡没还的钱、借款没还的钱，算负债。资产减负债，就是净资产。看它是正还是负。别把下月工资先算进资产。</li>
+<li>打开支付宝或微信理财通，找一笔货币基金。看七日年化收益率和万份收益。再打开国家统计局网页，查最近一年居民人均消费支出（一个人一年平均花多少钱），除以12，估你的月必要支出。应急备用金留3到6个月。活钱管理先看能不能随时取。</li>
+<li>打开手机银行或保险App，找医疗险、意外险、定期寿险三张保单。有就记保额和到期日。没有就写“缺”。保险保障先补大缺口，再看价格。</li>
+</ol>
+<h3>间隔复习题（第 7 天）</h3>
+<ol>
+<li>甲公司总股本10亿股，股价20元，市值多少？公司宣布每股现金分红0.5元，除息后理论股价多少？公司净利润5亿元，市场原本预期6亿元，股价为什么可能跌？</li>
+</ol>
+<p><em>(参考答案：市值=20×10亿=200亿元；除息价=20-0.5=19.5元；净利润低于预期，预期差为负，股东用卖出投票。)</em></p>
+<ol>
+<li>货币基金七日年化收益率1.8%，万份收益0.5元。1万元放一天，收益约多少？R1和R5哪个风险高？银行理财“破净”是什么意思？</li>
+</ol>
+<p><em>(参考答案：约0.5元；R5风险高；破净=单位净值跌破1元。)</em></p>
+<ol>
+<li>小李买公募基金，单位净值1.2元，买1000份，花多少钱？基金的钱由基金管理人管，还是托管银行管？某上市公司总股本10亿股、流通股4亿股、股价10元，总市值多少？</li>
+</ol>
+<p><em>(参考答案：1.2×1000=1200元；托管银行管钱，基金管理人管投资；总市值=10×10亿=100亿元。)</em></p>
+<ol>
+<li>小王有活期2万元、货币基金1万元、股票5万元；信用卡未还1万元、消费贷3万元。月收入1万元，月必要支出6000元，月还款2000元。算资产、负债、净资产、自由现金流。应急备用金几个月？他只有医疗险和意外险，缺什么？</li>
+</ol>
+<p><em>(参考答案：资产=8万元；负债=4万元；净资产=4万元；自由现金流=10000-6000-2000=2000元；活钱3万元，约5个月，先还信用卡则约3.3个月；缺定期寿险。)</em></p>
+<h3>明日预告</h3>
+<p>明天走进股市。先看市场版图：上交所、深交所、北交所（三家交易所），主板、创业板、科创板（不同板块），还有港股与美股（香港和美国的股市）。再拆交易规则：证券账户（买卖股票要先开的户）、一手100股、T+1（今天买，最快明天卖）、涨跌停板（一天最多涨或跌的界线）、集合竞价（开盘前排队撮合价格）。最后算交易成本：佣金、印花税、过户费（三笔交易费用）。频繁买卖，小钱怎么被磨掉？为什么有人刚买就亏？明天用一张买卖账单算清。</p>
+</article>
+<nav class="pager">
+  <a href="day_06.html">← 上一课（第 6 天）</a>
+  <a href="day_08.html">下一课（第 8 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜个人财务体检：家庭资产负债表与现金流量表</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜先保障再投资：应急备用金与基础保障防线</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜四笔钱框架与第一周综合小测</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

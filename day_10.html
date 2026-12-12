@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 10 天｜普通人的主力武器：指数基金与ETF</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_10">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 10 天｜普通人的主力武器：指数基金与ETF</h1>
+<div class="meta-strip">
+  <span>📝 约 8,086 字</span>
+  <span>⏱ 预计 23 分钟</span>
+  <span>📑 共 4 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<p>昨天你学会了看股票指数：它是一篮子股票的平均分，是市场的温度计。今天的问题是：温度计看懂了，普通人怎么把这篮子股票装进自己账户？答案是指数基金（照着指数名单买股票的公募基金，第 10 天细讲）和 ETF（能在股票软件里像股票一样买卖的指数基金，第 10 天细讲）。这两种工具不需要你选股、不需要你盯盘，却是全球普通人账户里最常见的武器。</p>
+<ul>
+<li><strong>模块一</strong>：为什么大多数主动选股的人长期跑不赢指数？巴菲特那场十年赌局赢在哪？“幸存者偏差”和“零和博弈”这两个词，怎么解释你身边那些“炒股很牛”的故事？</li>
+<li><strong>模块二</strong>：同一只指数基金，在股票软件里买和在支付宝买，到底差在哪？场内交易、场外申赎分别是什么意思，ETF 和 ETF 联接基金又是什么关系？</li>
+<li><strong>模块三</strong>：名字一样的指数基金有好几只，挑哪只？跟踪误差、基金规模、费率、场内溢价率这四个数，各管什么事，哪个数超标要立刻换掉？</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜被动投资哲学：为什么大多数主动选股长期跑不赢指数、巴菲特十年赌局</h2>
+<p>老王今年 45 岁，在二线城市一家公司做财务。2026 年 12 月，他拿到年终奖 8 万元，加上之前攒的，手头有 20 万元闲钱。他打开手机，看到两个画面：一个是某只明星基金近一年涨了 68%，评论区里有人晒收益截图；另一个是自己三年前买的一只宽基指数基金，还在原地磨，年化收益大约 6%。</p>
+<p>他犯了难。追那只涨了 68% 的，怕高位接盘；抱着年化 6% 的，又觉得太慢。他问了我一个问题：“那些基金经理都是名校毕业、天天看研报，为什么就干不过一个什么都不做的指数？”</p>
+<p>这个问题，也是华尔街问了五十年、至今没有翻盘的问题。今天这节，我们就把“躺着不动也能赢”这件事，拆成街头算术题。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>被动投资</strong>：不猜哪只股票会涨，也不挑时点进出，而是照着一条现成的指数清单，买入、拿着、定期微调，目标是“跟上市场的平均成绩”。它的反面是“主动投资”——研究、选股、择时，目标是打败市场平均。</li>
+<li><strong>指数基金</strong>：把一篮子股票按指数规则打包成一份可买卖的份额的基金。买它，相当于一次买下指数里的全部成分股。沪深300 指数基金，就是一键买下沪深两市市值最大的 300 家公司，按权重分配。</li>
+<li><strong>幸存者偏差</strong>：只看到活下来的、成功的那部分，看不到已经消失的部分，于是得出错误结论。你看到朋友圈里 10 个人晒基金赚了钱，却看不到另外 90 个人亏了钱不说话。你统计到的“平均”，是被过滤后的平均。</li>
+<li><strong>零和博弈</strong>：参与者的盈亏相加正好等于零。一个人赚 100 元，必然有另一个人亏 100 元，钱只是在桌面上换手，桌子本身不长大。牌局是零和，炒股在扣掉手续费和印花税之后，是“负和”。</li>
+</ol>
+<p>一句话收口：被动投资承认自己猜不准，于是买下整个市场；指数基金是它的工具；幸存者偏差解释了为什么你总觉得“别人都在赚钱”；零和博弈解释了为什么主动选股整体赢不了。</p>
+<h3>算一笔账：20 万元，两种打法，十年后差多少</h3>
+<p>我们用老王这 20 万元做假设。为看清结构，先不考虑税费和交易成本，这是简化模型，真实数字会略低。</p>
+<p><strong>第一步：算主动选股的期望值。</strong></p>
+<p>假设市场上有 1 万名主动选股的投资者，每人本金 20 万元，合计 200 亿元。这 200 亿元投在同一个市场里，市场里的公司每年创造的真实回报是固定的——比如把全部净利润和分红算进来，一年增长 6%，那么这 200 亿元的“蛋糕”一年长出 12 亿元。</p>
+<p>这 12 亿元怎么分？按定义，所有投资者的收益之和，就等于这 12 亿元，也就是市场平均 6%。有人赚 20%，就一定有人赚 −8%，加起来平均 6%。这就是零和博弈的味道：超额部分是互相从对方口袋里掏的。</p>
+<p><strong>第二步：把成本扣掉，平均线就下沉了。</strong></p>
+<p>主动选股要付研究费用、基金经理管理费、交易佣金、印花税。假设这些加起来，一年吃掉本金的 1.5%。这 1.5% 不会消失，而是从投资者口袋进入了基金公司、券商和税务部门。</p>
+<p>于是这 1 万名投资者的平均年化，不是 6%，而是 6% − 1.5% = <strong>4.5%</strong>。</p>
+<p><strong>第三步：看中位数在哪里。</strong></p>
+<p>平均 4.5%，不代表一半人高于 4.5%。因为收益分布是偏斜的：少数人赚得很多，把平均数往上拉；多数人挤在平均线以下。假设分布结果是：200 人年化 15%，1800 人年化 8%，6000 人年化 4%，2000 人年化 −2%。</p>
+<p>验算平均数：(200×15% + 1800×8% + 6000×4% + 2000×(−2%)) ÷ 10000 = (3000 + 14400 + 24000 − 4000) ÷ 10000 = 3.74%。略低于 4.5%，我把亏损组的深度调浅一点，重新配：200 人 15%、1800 人 8%、6000 人 4.5%、2000 人 0%。</p>
+<p>(3000 + 14400 + 27000 + 0) ÷ 10000 = 4.44%，约等于 4.5%，对上了。此时<strong>高于 4.5% 的只有 2000 人，占 20%</strong>。也就是说，八成主动选股者，跑不赢扣费后的市场平均线。</p>
+<p><strong>第四步：把被动那一档放进来对比。</strong></p>
+<p>被动投资买指数基金，管理费假设 0.5%，交易极少，摩擦成本低，一年总成本算 0.6%。它拿到的就是市场平均 6% 减去 0.6%，等于 <strong>5.4%</strong>。</p>
+<p><strong>第五步：十年复利，看终点。</strong></p>
+<ul>
+<li>主动选股的中位数那档，年化 4.5%，20 万元 × 1.045 的 10 次方。用 72 法则粗算：72 ÷ 4.5 = 16 年翻倍，10 年大约是 ×1.55，终值约 <strong>31 万元</strong>。</li>
+<li>被动那一档，年化 5.4%，20 万元 × 1.054 的 10 次方，大约 ×1.69，终值约 <strong>33.8 万元</strong>。</li>
+</ul>
+<p>差 2.8 万元。这不惊人。但注意，这是“中位数主动选手”对“被动选手”。如果你恰好是那 20% 里的一员，你会赢；问题是你事前不知道自己是不是。而八成的人，是拿 2.8 万元去买一个“我可能是那 20%”的感觉。</p>
+<p>再看被明星基金吸引的那位：假设他今年追高买入那只涨了 68% 的基金，第二年这只基金回撤 30%，第三年再涨 12%。三年下来：1 × 1.68 × 0.7 × 1.12 = 1.317，赚 31.7%；而同期指数基金假设三年分别 6%、−3%、9%，1 × 1.06 × 0.97 × 1.09 = 1.121，赚 12.1%。追高的确赢了这一轮。但把时间拉到十年，靠三年一轮的高波动去连赢，概率很低——因为每一轮你都得判断对，一次判断错，前面的超额就吐回去。</p>
+<h3>真实世界的历史例子：一场十年赌局和一只指数基金的三十年</h3>
+<p><strong>案例一：巴菲特十年赌局（2008—2017）。</strong></p>
+<p>2007 年 12 月，巴菲特公开设下一个赌局：他押注标普500 指数基金，十年后的累计收益会跑赢一组精选的对冲基金组合（对冲基金：收费很高、号称靠复杂策略赚钱的基金，这里按大白话理解即可）。只有一家资产管理公司 Protégé Partners 应战，精选了 5 只“基金中的基金”，背后是上百位基金经理。</p>
+<p>赌期为 2008 年 1 月 1 日至 2017 年 12 月 31 日。结果：标普500 指数基金累计收益约 <strong>125.8%</strong>，年化约 8.5%；5 只对冲基金组合平均累计收益约 <strong>36%</strong>，年化约 2.2%，其中最好的一只年化约 6.5%，最差的一只年化约 0.3%。指数基金完胜，赢了赌局。</p>
+<p>这里的关键数字不是 125.8%，而是那 1 个百分点左右的管理费差距，乘以十年。对冲基金组合每年收 2% 管理费加 20% 业绩提成，被动指数基金一年 0.04%—0.2%。成本差被复利放大十年，就是 90 个百分点的差距。这就是第三步那个“1.5%”在现实里的样子。</p>
+<p><strong>案例二：中国第一只开放式指数基金，2002 年至今。</strong></p>
+<p>2002 年 11 月，华安上证180 指数基金成立，是中国第一只开放式指数基金。它跟踪上证180 指数，不做选股。截至 2026 年，中国市场上的指数基金（含 ETF）规模已超过 5 万亿元，产品数量上千只，沪深300 指数基金是其中规模最大的一类。</p>
+<p>看一个可查的行业事实：中国证券投资基金业协会与多家第三方机构多年统计显示，以年度为窗口，主动权益类基金跑赢沪深300 的比例时高时低，但把窗口拉长到 10 年，跑赢的比例明显下降，通常在<strong>三成以下</strong>。这就是幸存者偏差在现实里的作用：你在 App 首页看到的，永远是近一年排名前十的那几只，它们的数量只有几十只，而全市场主动权益基金有几千只。</p>
+<p>一句话对比：美国有巴菲特赌局，中国有沪深300 这条尺子。两边的结论指向同一件事——扣掉成本后，主动选股的平均线低于市场平均线。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“基金经理都是专业选手，肯定比我强，所以买主动基金一定赚。”</strong></li>
+</ul>
+<p>专业选手确实比普通人强，但这句话有两个坑。第一，跑赢的是“其他专业选手”，不是跑赢指数，因为零和博弈里超额收益要从对手口袋里掏。第二，你付的管理费是从你的本金里扣的，不管他赢不赢。算一笔：主动基金一年收 1.5% 管理费，指数基金 0.5%，10 万元本金放十年，光费用差就是 1% × 10 万元的复利效应，粗算约 1.1 万元。他必须每年多赚 1 个百分点以上，你才跟买指数打平。</p>
+<ul>
+<li><strong>误解二：“指数基金就是躺平，什么都不用管，肯定不亏。”</strong></li>
+</ul>
+<p>指数基金不保证不亏。它只保证“跟上指数”。2008 年沪深300 全年下跌约 65%，2018 年下跌约 25%，指数基金同步下跌。它的价值不在“不跌”，而在“不额外多跌”：不会踩个股爆雷，不会因为基金经理换人而风格漂移。指数基金是工具，不是保险。</p>
+<ul>
+<li><strong>误解三：“我看到的那些基金都在涨，说明大部分基金是赚钱的。”</strong></li>
+</ul>
+<p>这是幸存者偏差。清盘退市的基金、业绩太差被下架的基金，不会出现在推荐列表里。用真实算术：假设某年全市场 4000 只主动权益基金，其中 1200 只跑赢沪深300（30%）。App 首页展示近一年涨幅前 50 只。你看到的 50 只，100% 是赚钱的；但你没看到的 3950 只里，有 2800 只没跑赢。你拿 100% 的印象，去推断 30% 的事实。</p>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>被动投资</td><td>不选股不择时，照指数清单买下整个市场，只求跟上平均成绩。</td></tr>
+<tr><td>指数基金</td><td>按指数规则打包一篮子成分股的基金，买一次等于买下全部成分股。</td></tr>
+<tr><td>幸存者偏差</td><td>只统计活下来的成功者，漏掉消失的失败者，算出的平均被抬高。</td></tr>
+<tr><td>零和博弈</td><td>有人赚多少就有人亏多少，钱只在桌面换手，桌子本身不长大。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜ETF、场外指数基金与ETF联接基金：场内买和支付宝买有什么区别</h2>
+<p>发工资那天，你打开手机，准备拿 10 万元买沪深300。</p>
+<p>同事说，去券商 App 买“510300”，佣金万分之 2.5，比支付宝便宜。你转头在支付宝搜“沪深300”，跳出一长串名字：XX沪深300ETF联接A、XX沪深300ETF联接C、XX沪深300指数A。点进去看，单位净值 1.5 元。再回券商 App 看 510300，价格 4.0 元。</p>
+<p>同一个沪深300，两个价。一个 4 元，一个 1.5 元。一个白天跟着行情跳，一个一天只变一次。一个要开股票账户，一个点两下就能买。</p>
+<p>你盯着屏幕，不知道点哪个。同事说的“万分之 2.5”，听着便宜，一年到底省多少钱？</p>
+<p>这两个东西确实不一样。名字里差的那几个字——ETF、联接、场内、场外——决定了你的钱走哪条路、交多少手续费、按什么价格成交。这条路上没有玄学，全是能算出来的账。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>场内交易</strong>：在证券交易所里买卖。你得先开股票账户，就是券商 App 里那个。价格由买家和卖家互相报价，谈拢就成交，一秒一变。像菜市场，价格是讨价还价出来的，没有统一标价。买 ETF、买股票，都走这条路。买 1 手 100 份起。</li>
+</ol>
+<ol>
+<li><strong>场外申赎</strong>：不经过交易所，直接跟基金公司买、卖。支付宝、银行 App、天天基金，都是场外。价格不看讨价还价，看基金公司每天收盘后算出的一个数——单位净值。一天一个价，下午 3 点前下单算今天，3 点后算明天。申购（买入时交钱）、赎回（卖出时收钱），合起来叫申赎。</li>
+</ol>
+<ol>
+<li><strong>ETF</strong>：全称 Exchange Traded Fund，直译过来就是“在交易所上市交易的基金”。它跟着某个指数走，比如沪深300，但份额像股票一样挂牌，能在场内买卖。价格实时跳动，你能看到买一价、卖一价。它把“买一篮子股票”压缩成“敲一个代码”，几百只股票一次买完，佣金按一笔算。</li>
+</ol>
+<ol>
+<li><strong>ETF联接基金</strong>：一只场外基金，主要工作就是拿你的钱去场内买对应的 ETF。按规定，至少 90% 的资产要投到那只 ETF 上。你在支付宝买联接基金，联接基金转身去买 ETF。绕了一层，换来两个好处：10 元起买、能自动定投。场外还有一类普通指数基金，直接照着指数买股票，不买 ETF；两者都是一天一个净值，都能在支付宝买。</li>
+</ol>
+<ol>
+<li><strong>QDII基金</strong>：投资境外市场的基金。你用人民币买，基金公司换成外币，去买美股、港股、日本股。QDII 是“合格境内机构投资者”的缩写，不用背全称，记住“出海买股票的基金”就行。它受外汇额度（国家给基金公司换外币的限额）管着，额度用完就得暂停申购。</li>
+</ol>
+<h3>算一笔账：10 万元买沪深300，场内和支付宝各掏多少钱</h3>
+<p>先澄清一句：4 元和 1.5 元只是每份标价，不代表贵贱。10 万元买 4 元的 ETF，拿到 25000 份；买 1.5 元的联接基金，拿到 66667 份。份数不同，背后是同一篮子股票。</p>
+<p><strong>第一步，算买入手续费。</strong></p>
+<p>场内买 ETF，交券商佣金。按万分之 2.5 算：100000 × 0.00025 = 25 元。</p>
+<p>场外买联接基金，交申购费（买入时付的手续费）。标准费率 1.5%，支付宝这类平台常打 1 折，就是 0.15%：100000 × 0.0015 = 150 元。</p>
+<p>一次买入，场内少花 125 元。</p>
+<p><strong>第二步，算卖出手续费。</strong></p>
+<p>场内卖出，再交一次佣金：25 元。</p>
+<p>场外赎回，交赎回费（卖出时付的手续费）。持有满 1 年，股票型基金常见 0.25%：100000 × 0.0025 = 250 元。</p>
+<p>一次卖出，场内少花 225 元。</p>
+<p><strong>第三步，加上买卖价差。</strong></p>
+<p>场内 ETF 有买一价和卖一价，中间差一点。假设价差 0.1%，10 万元买卖一趟，约多付 100 元。</p>
+<p>三笔加总：场内 25 + 25 + 100 = 150 元；场外 150 + 250 = 400 元。</p>
+<p>场内省下 250 元，占 10 万元的 0.25%。一次性投 10 万，场内划算。</p>
+<p><strong>第四步，换成每月定投 1000 元，结论反过来。</strong></p>
+<p>场内：1000 × 0.00025 = 0.25 元。券商有最低佣金 5 元。0.25 元不够 5 元，按 5 元收。5 ÷ 1000 = 0.5%。一年投 12 次，手续费 60 元。</p>
+<p>场外：1000 × 0.0015 = 1.5 元，没有最低收费。一年 12 次，手续费 18 元。</p>
+<p>同样 1.2 万元本金，场外省 42 元，相当于本金的 0.35%。场外还能设自动扣款；场内得每月自己打开 App 下单，一年 12 次，时间成本还没算进去。</p>
+<p><strong>第五步，算一笔看不见的账：溢价。</strong></p>
+<p>场内价格由买卖双方报价谈出来，可能高于基金真实净值。高出那一截叫溢价（场内价格比净值贵出来的部分）。</p>
+<p>假设某 ETF 净值 4.000 元，场内被抢到 4.400 元，溢价 10%。你花 10 万元买入，拿到的真实资产只值 100000 ÷ 1.1 = 90909 元。一进场，账面上先少 9091 元，约 9.1%。</p>
+<p>场外申购按当天净值成交，没有这个问题。交多少，就买到多少净值。</p>
+<p>还有一项费用两边一样：管理费和托管费，每天从基金净值里扣，不另收你的钱。2023 年底降费后，宽基指数基金常见管理费 0.15%、托管费 0.05%，一年合计 0.2%。10 万元一年扣 200 元，场内场外都躲不掉。</p>
+<h3>真实世界的历史例子：1993 年的 SPY 和 2020 年的原油基金</h3>
+<p><strong>第一个例子，美国，1993 年。</strong></p>
+<p>1993 年 1 月 29 日，美国第一只 ETF——SPY，跟着标普500指数走，在纽约证券交易所挂牌。推出时初始资产约 650 万美元。在当时的华尔街，这点钱不算什么。</p>
+<p>但它做了一件新事：一只基金，能在盘中像股票一样随时买卖。买它等于一次买下标普500里的 500 家公司，佣金按一笔算。</p>
+<p>到 2023 年，SPY 规模到几千亿美元，成了全球最大的 ETF 之一。这条路走通后，ETF 在全球铺开。中国 2004 年底发行上证 50ETF，2005 年 2 月在上交所上市，首募超过 50 亿元。</p>
+<p>关键在哪？ETF 把“买一篮子股票”压缩成“敲一个代码”。这是它便宜的根本原因。</p>
+<p><strong>第二个例子，中国，2020 年。</strong></p>
+<p>2020 年 3 月到 4 月，新冠疫情冲击全球市场，油价暴跌。国内一批原油 QDII 基金被投资者挤爆。</p>
+<p>问题是，QDII 基金受外汇额度限制。买的人太多，基金公司换不到足够外币，只能暂停场外申购。</p>
+<p>场外买不进去，钱就涌到场内。原来的持有人不肯卖，买家只能加价抢。结果多只原油 QDII 基金场内价格比净值高出 50% 以上，个别时点溢价超过 100%。基金公司连发风险提示，交易所对部分基金实施停牌（暂停交易，想买想卖都动不了）。</p>
+<p>这说明什么？场内价格是谈出来的，不是算出来的。东西没变，净值可能只有 0.5 元，场内能卖到 1 元以上。谁在高溢价时冲进去，等于花 1 元买 0.5 元的资产。后来溢价回落，这批人亏得最重。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“ETF 和 ETF 联接基金是同一个东西，买哪个都一样。”</strong></li>
+</ul>
+<p>底层是同一个指数，交易方式完全不同。ETF 在场内，价格实时跳，有溢价折价，最少买 1 手。联接基金在场外，一天一个净值，10 元起，能定投。</p>
+<p>一次性投 10 万元，场内大约省 250 元。改成每月 1000 元定投，场外一年省 42 元。选哪个，看你怎么投。</p>
+<ul>
+<li><strong>误解二：“场外按净值成交，所以不会亏。”</strong></li>
+</ul>
+<p>净值本身会跌。场外只保证你按净值买卖，不保证净值不下降。</p>
+<p>2020 年 3 月到 4 月，多只原油 QDII 基金净值两个月里跌掉一半以上，从 1 元附近跌到 0.5 元以下。你在场外按净值买，一样亏 50%。净值是“每份基金值多少钱”，不是“保本价”。</p>
+<ul>
+<li><strong>误解三：“场内佣金万分之 2.5，场外申购费 0.15%，那肯定场内永远更便宜。”</strong></li>
+</ul>
+<p>万分之 2.5 是比例，但有 5 元最低收费。小额买入，最低收费会把实际费率顶上去。</p>
+<p>1000 元买一次，场内收 5 元，实际费率 0.5%；场外收 1.5 元，实际费率 0.15%。场外便宜三倍多。</p>
+<p>“万分之 2.5”这个数字，只在单笔 2 万元以上时才成立：20000 × 0.00025 = 5 元，刚好够最低收费。金额越小、次数越多，最低佣金越吃亏。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>场内交易</td><td>在证券交易所挂牌买卖，价格由买卖双方报价谈出来，实时变动，要先开股票账户。</td></tr>
+<tr><td>场外申赎</td><td>不经过交易所，直接向基金公司买和卖，一天一个净值，支付宝和银行 App 都走这条路。</td></tr>
+<tr><td>ETF</td><td>在交易所上市交易的指数基金，份额像股票一样挂牌，买一手 100 份起。</td></tr>
+<tr><td>ETF联接基金</td><td>场外基金，拿你的钱去买对应的 ETF，10 元起买，能自动定投。</td></tr>
+<tr><td>QDII基金</td><td>用人民币买、投资境外市场的基金，受外汇额度限制，额度用完会暂停申购。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜怎么挑一只好指数基金：跟踪误差、基金规模、费率与场内溢价率</h2>
+<p>月底发工资，小陈把 10 万元转到券商账户，想买一只沪深300ETF。手机屏幕上跳出三行数字：场内价格 1.200 元，IOPV参考净值 1.180 元，场内溢价率 1.69%。再点开基金资料，又看到基金规模 2 亿元、每年扣的服务钱 0.60%、跟踪误差 1.5%。朋友说“费率越低越好”，另一个朋友说“规模小的容易清盘”，交易软件却显示这只ETF正在被抢。小陈卡住了：同一只指数基金，到底看哪几个数？买贵了 1.69% 是多付多少钱？规模 2 亿元离清盘有多远？这些问题不解决，10 万元可能第一步就多付一千多元。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>跟踪误差</strong>：指数基金的任务是跟着某个指数走。指数涨 10%，基金只涨 9.7%，中间差 0.3 个百分点，这个偏离就是跟踪误差。它通常按年化算，数字越小，说明基金跟得越紧。跟踪误差来自几处：基金每年扣的服务钱、基金手里留的现金没跟上指数、指数定期调样时买卖成分股、大额资金进出把价格推来推去。这是简化模型，实际还要看统计口径。</li>
+</ol>
+<ol>
+<li><strong>清盘风险</strong>：基金规模太小，或者买的人太少，触发基金合同（基金成立时写好的规则书）里的终止条件，基金管理人把基金资产卖掉，按净值把钱退给基金份额持有人。清盘不是本金归零。它是“基金不办了，钱按某一天的净值退回来”。但你可能被迫在不想卖的时候卖出，还可能承担变现成本（卖出资产时损失的价差和费用）。</li>
+</ol>
+<ol>
+<li><strong>IOPV参考净值</strong>：ETF在交易所盘中交易，交易所会按基金申赎清单和实时价格估一个“参考净值”，通常每 15 秒更新一次，这就是IOPV参考净值。它不是收盘后算出的正式单位净值，只是一把盘中尺子。你拿场内价格和它比，能看出现在买贵了还是买便宜了。</li>
+</ol>
+<ol>
+<li><strong>场内溢价率</strong>：场内交易价格高于IOPV参考净值的百分比。公式是：（场内价格－IOPV）÷IOPV×100%。溢价率 1.69%，意思是你按场内价格买入，比参考净值多付 1.69%。折价就是负溢价，价格低于参考净值。溢价买入不等于基金多赚钱，只等于你买贵了。</li>
+</ol>
+<h3>算一笔账：10 万元买ETF，四个数字怎么咬住你的钱</h3>
+<p>假设小陈看中两只沪深300ETF，都跟踪同一个指数。A基金规模 300 亿元，每年扣的服务钱合计 0.20%，年化跟踪误差 0.5%。B基金规模 2 亿元，每年扣的服务钱合计 0.60%，年化跟踪误差 1.5%。B的场内价格 1.200 元，IOPV参考净值 1.180 元。</p>
+<p><strong>第一步，算每年扣的服务钱差多少。</strong></p>
+<p>A每年扣 0.20%，B每年扣 0.60%，差 0.40%。</p>
+<p>10 万元 × 0.40% = 400 元。</p>
+<p>同样放一年，B比A多扣 400 元。这是费率差，不是全部。</p>
+<p><strong>第二步，算跟踪误差带来的收益差。</strong></p>
+<p>假设沪深300这一年涨 8%。A跟出 7.5%，10 万元赚 7,500 元。B跟出 6.5%，10 万元赚 6,500 元。</p>
+<p>B少赚 1,000 元。把第一步的 400 元和这一步的 1,000 元放一起，B一年大约少 1,400 元。这里把费率差和跟踪误差分开算，是简化模型，实际有重叠。</p>
+<p><strong>第三步，算场内溢价多付多少钱。</strong></p>
+<p>溢价率 =（1.200－1.180）÷1.180×100% = 1.695%。</p>
+<p>小陈花 10 万元按 1.200 元买，买到的参考资产价值是：100,000 ÷ 1.200 × 1.180 = 98,333 元。</p>
+<p>多付：100,000－98,333 = 1,667 元。</p>
+<p>换个算法：10 万元 × 1.695% ÷（1＋1.695%）≈ 1,667 元。</p>
+<p>如果溢价回到 0，价格从 1.200 元回到 1.180 元，跌幅是（1.200－1.180）÷1.200 = 1.667%。10 万元市值变成 98,333 元，账上少 1,667 元。指数没跌，小陈也可能先亏 1.67%。</p>
+<p><strong>第四步，算规模离清盘条件有多远。</strong></p>
+<p>B规模 2 亿元，等于 20,000 万元。常见合同条款和监管规则里，连续 60 个工作日基金资产净值（基金全部资产减去负债后的钱）低于 5,000 万元，或基金份额持有人数量（买这只基金的人头数）不满 200 人，基金管理人要报告并提出解决方案，可能转换运作方式、合并或终止基金合同。</p>
+<p>20,000 万元是 5,000 万元的 4 倍。看起来不近。但如果赎回 1.5 亿元，只剩 5,000 万元；再跌到 4,900 万元，并且连续 60 个工作日，就可能触发。清盘时按净值退钱。假设单位净值 1.00 元，10 万份退 10 万元；扣掉变现成本，可能退 98,000 元。不是 0，但计划被打断。</p>
+<p>四个数字里，费率差 400 元，跟踪误差差 1,000 元，溢价多付 1,667 元，清盘风险影响时间。小陈要先看溢价，再看规模，再看费率，最后看跟踪误差。顺序反了，可能先省 400 元，却在溢价上多付 1,667 元。</p>
+<h3>真实世界的历史例子：日经ETF高溢价与2018年清盘潮</h3>
+<p><strong>例子一：2024 年 1 月，日经225ETF场内溢价率一度超过 20%。</strong></p>
+<p>2024 年 1 月，华夏野村日经225ETF（513520）场内价格明显高于IOPV参考净值，溢价率一度超过 20%。基金管理人连续提示溢价风险，交易所也出现临时停牌（临时停止买卖）。当时日本股市上涨，很多人想买日经ETF，但QDII基金能换的外币有限，套利资金（同一东西两个市场价不一样，低买高卖赚差价的钱）补不上，场内买盘把价格推高。</p>
+<p>用 10 万元算：IOPV 1.00 元，场内价格 1.20 元，溢价率 20%。花 10 万元买入，参考资产价值只有 100,000 ÷ 1.20 = 83,333 元，多付 16,667 元。若溢价回到 0，价格从 1.20 元跌到 1.00 元，跌幅 16.67%。指数没跌，买入者先亏 16.67%。这就是场内溢价率的杀伤力。</p>
+<p><strong>例子二：2018 年，中国公募基金全年清盘 423 只。</strong></p>
+<p>2018 年A股下跌，很多规模很小的基金被赎回，基金资产净值缩水。全年公募基金清盘数量 423 只，创当时新高。清盘不等于钱没了。基金按某一天的净值退钱，但投资者被迫在下跌途中卖出，可能错过后面的反弹，还要重新找基金。对指数基金来说，规模 2 亿元不算大，若连续 60 个工作日基金资产净值低于 5,000 万元，或持有人不满 200 人，就可能进入终止流程。小基金先看规模，不是看名字好不好听。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“费率越低，跟踪误差一定越小。”</strong></li>
+</ul>
+<p>费率是跟踪误差的一个来源，不是全部。A费率 0.20%，跟踪误差 0.5%；B费率 0.10%，但基金手里留了 5% 现金，指数涨 8% 时，现金部分只赚活期利息，B可能跟出 6.8%，跟踪误差反而 1.2%。10 万元一年，B少赚 1,200 元，省下的 100 元费率补不回来。先看跟踪误差，再看费率。</p>
+<ul>
+<li><strong>误解二：“场内溢价高，说明基金好，大家都在抢。”</strong></li>
+</ul>
+<p>溢价高只说明场内买盘急，不代表基金资产多赚。IOPV 1.180 元，价格 1.200 元，溢价 1.69%。你花 10 万元，只买到 98,333 元的参考资产，多付 1,667 元。溢价回到 0，价格跌 1.667%，你账上就少 1,667 元。抢的是价格，不是净值。</p>
+<ul>
+<li><strong>误解三：“基金清盘，本金就全没了。”</strong></li>
+</ul>
+<p>清盘是按净值退钱，不是归零。假设单位净值 1.00 元，10 万份退 10 万元；扣变现成本可能退 98,000 元。真正的损失来自三处：买入时溢价多付、市场下跌、被迫卖出的时点。清盘风险要防，但不用把它当成血本无归。</p>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>跟踪误差</td><td>指数涨多少，基金跟出多少，中间偏离的幅度；数字越小跟得越紧。</td></tr>
+<tr><td>清盘风险</td><td>基金规模太小或买的人太少，触发合同终止，按净值退钱，不是归零。</td></tr>
+<tr><td>IOPV参考净值</td><td>ETF盘中的参考净值，通常每15秒更新，用来判断场内价格贵不贵。</td></tr>
+<tr><td>场内溢价率</td><td>场内价格比IOPV贵出的百分比；溢价买入等于多付钱，回归时会亏。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<p><strong>练习一：算一次场内溢价率。</strong></p>
+<p>打开券商App，搜“沪深300ETF”，点开任意一只。找到两个数字：现价、IOPV参考净值（盘中估算的每份真实价值）。用现价减IOPV，再除以IOPV。结果超过0.5%，说明你在场内买贵了，同样一笔钱少拿份额，改走场外申赎。</p>
+<p><strong>练习二：算一次费率差。</strong></p>
+<p>打开支付宝或基金公司App，搜同一只指数的两只产品：一只ETF，一只ETF联接基金（在银行、支付宝买的那种场外版本）。点“交易规则”，记下管理费与托管费。宽基ETF常见合计0.2%/年（管理费0.15%加托管费0.05%），联接基金常贵一些。拿10万元乘一下，看一年差多少。</p>
+<p><strong>练习三：查规模与跟踪误差。</strong></p>
+<p>同一页面往下翻，找“基金规模”和“跟踪误差”。规模低于5000万元的，清盘风险要打问号。跟踪误差越小，说明基金跟指数跟得越紧。把两只同指数产品的这两个数字并排写进备忘录，下次买之前先看这两栏。</p>
+<h3>间隔复习题（第 10 天）</h3>
+<p><strong>题1（1天前）：</strong> 老王说“中证500就是比沪深300多200家大公司”。这话对不对？中证500怎么挑成分股？</p>
+<p><em>(参考答案：错。沪深300取沪深市场规模最大、成交最活跃的300只；中证500先剔除这300只，再按总市值取前500只，代表中盘股。两者不重叠，中证500不是“更大的500家”。)</em></p>
+<p><strong>题2（3天前）：</strong> 小李月入1.5万元，月支出8000元，信用卡欠2万元，一年利息18%，活期里躺着3000元。他手里这三件事，按顺序该先做哪件？</p>
+<p><em>(参考答案：先还信用卡，18%的利息高过稳健理财的收益，这是最贵的负债。再把应急备用金补到3到6个月支出，即2.4万到4.8万元，放活钱管理。同时配好医疗险、意外险、定期寿险，保费控制在年收入5%到10%。)</em></p>
+<p><strong>题3（7天前）：</strong> 某月PMI为49.2，连续两个月低于50。这个数字说明什么？跟你自己的钱包有什么关系？</p>
+<p><em>(参考答案：荣枯线是50。49.2低于荣枯线，制造业在收缩，订单和用工走弱。收入预期要放保守，应急备用金留足，别借钱加仓。)</em></p>
+<p><strong>题4（今日巩固）：</strong> 某ETF场内现价1.030元，IOPV参考净值1.020元。溢价率是多少？此时场内买入亏在哪？旁边还有一只同指数ETF，跟踪误差2%，规模4000万元，你怎么判断？</p>
+<p><em>(参考答案：溢价率约0.98%，接近1%，等于多付1%的钱，溢价一回落就吃这个亏，改走场外申赎。跟踪误差2%偏大，复制指数不走样度差；规模4000万元低于5000万元清盘红线。两个数字都劝退。)</em></p>
+<h3>明日预告</h3>
+<p>明天拆主动基金：有人替你选股、替你择时，这叫主动基金。管你钱的那位叫基金经理，背后还有一队人跑公司、翻财报，叫投研团队。</p>
+<p>先看两条路。成长风格买增速快的公司，价值风格买便宜的公司。同一笔钱，走法完全不同。</p>
+<p>再算账。买基金到底交了几笔钱？管理费、托管费、销售服务费，每天从基金净值（每份值多少钱）里悄悄扣。申购费、赎回费，买卖时一次收走。A类与C类（同一只基金的两种收费版本）怎么选，取决于你打算拿多久。</p>
+<p>还有三个坑：追年度冠军（去年涨最多的那只）、风格漂移（说好的打法偷偷换了）、规模魔咒（钱太多反而跑不动）。冠军第二年为什么常掉队？基金大了为什么转身难？明天用真实数字算给你看。</p>
+</article>
+<nav class="pager">
+  <a href="day_09.html">← 上一课（第 9 天）</a>
+  <a href="day_11.html">下一课（第 11 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜被动投资哲学：为什么大多数主动选股长期跑不赢指数、巴菲特十年赌局</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜ETF、场外指数基金与ETF联接基金：场内买和支付宝买有什么区别</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜怎么挑一只好指数基金：跟踪误差、基金规模、费率与场内溢价率</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

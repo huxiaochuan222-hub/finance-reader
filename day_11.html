@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 11 天｜主动基金与基金费用全拆解</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_11">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 11 天｜主动基金与基金费用全拆解</h1>
+<div class="meta-strip">
+  <span>📝 约 7,940 字</span>
+  <span>⏱ 预计 23 分钟</span>
+  <span>📑 共 4 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<p>昨天你认清了一件事：指数基金和ETF赚的是市场平均分，费率低，规则透明，不用猜谁聪明。那是普通人的主力武器。</p>
+<p>可一打开基金app，首页推给你的往往不是指数基金。是近一年涨了60%的明星基金，是名字里带“成长”“价值”“精选”的主动产品。页面底下还藏着一排费用：管理费、托管费、销售服务费。买进去，先扣一笔；拿一年，再扣一笔；赎回时，可能还有一笔。</p>
+<p>所以今天要算清三笔账。</p>
+<ul>
+<li><strong>模块一</strong>：主动权益基金（基金经理自己挑股票、不照着指数买的基金）背后到底谁在干活？成长风格（买高增长、估值贵的公司）和价值风格（买便宜、分红稳的公司）差在哪？偏股混合型（股票占大头、但没满仓的基金）又是什么定位？</li>
+<li><strong>模块二</strong>：管理费、托管费、销售服务费、申购费、赎回费，这五笔钱分别进了谁的口袋？A类份额和C类份额（同一只基金的两个收费版本）拿多久该选哪个？惩罚性赎回费（拿没几天就卖，费率翻倍罚你）具体怎么算？</li>
+<li><strong>模块三</strong>：追年度冠军为什么会踩冠军魔咒？均值回归（涨太猛的东西大概率往平均数掉）怎么把收益还回去？风格漂移（说好买价值，转身去追热门股）和规模魔咒（钱太多，小盘股买不进去）又是怎么悄悄吃掉你的钱？</li>
+</ul>
+<p>指数基金教你拿市场平均分。今天这课，教你看清主动基金想拿超额分，得先付多少成本、躲多少坑。</p>
+<hr>
+<h2 id="sec-1">模块一｜主动基金运作：基金经理、投研团队、成长风格与价值风格</h2>
+<p>12月的工资和年终奖先后到账。你打开手机银行，首页推来一只基金：“XX成长先锋混合A，近一年涨45%”。下面一行小字：基金经理某某，从业10年。你点进去，看到“主动权益”“偏股混合型”“成长风格”几个词，像看天书。朋友在旁边说：“这个基金经理很牛，跟着买。”你心里打鼓：这只基金到底谁在管？钱交给谁？涨45%是本事还是运气？明年跌了，谁负责？这些问题，靠“过往业绩”四个字回答不了。今天把主动基金这台机器拆开：谁在开车，车上坐着谁，油门踩多深，以及为什么同一台车，有人开上坡，有人开进沟里。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>主动权益基金</strong>：基金经理自己挑股票、自己决定买多少卖多少的基金。“权益”就是股票。跟它对立的是被动投资——指数基金照着沪深300的名单买，不挑。主动基金背后有一支投研团队：研究员分行业盯公司，消费组看超市货架，医药组跑医院，科技组逛展会；他们读财报、参加业绩说明会、去工厂数货车，写完报告交给基金经理。基金经理拍板买哪只、买多少，交易员负责下单，风控人员盯着仓位不许越线。这些人的工资，都从基金费用里出。所以主动基金比指数基金贵。</li>
+</ol>
+<ol>
+<li><strong>偏股混合型</strong>：这是基金合同里写死的“股票仓位区间”。偏股混合型要求股票占基金资产的比例通常在60%～95%，不同基金合同略有差别。剩下的钱买债券、留现金。这条线的作用是：基金经理看好市场，最多把95%的钱买股票；看空，也得留至少60%在股票里。它决定了这只基金天生跟着股市上下，跌起来躲不掉。你买之前，先看合同里这条线，就知道它有多“抗跌”。</li>
+</ol>
+<ol>
+<li><strong>成长风格</strong>：买“未来长得快”的公司。特征是：现在净利润可能不高，但营业收入增速快，行业空间大。基金经理愿意为“明年的利润”付高价，所以这类股票的市盈率（股价÷每股净利润，衡量贵不贵）常常很高。科技、新能源、创新药是典型战场。代价是：一旦增速不如预期，股价跌得也快。</li>
+</ol>
+<ol>
+<li><strong>价值风格</strong>：买“现在就便宜、能分红”的公司。特征是：市盈率低、市净率低（股价÷每股净资产），现金流稳，每年现金分红。银行、煤炭、高速公路、白酒龙头常在这类名单里。基金经理赚的是“便宜买进、等价格回归”的钱，外加分红。代价是：牛市里常常跑不过成长风格，看着别人涨，自己慢。</li>
+</ol>
+<h3>算一笔账：10万元买主动基金，先扣掉什么，再赌什么</h3>
+<p>场景：2026年12月，你手里有10万元，准备长期投资。柜台上有两只基金：A是主动权益基金（偏股混合型，成长风格），B是沪深300指数基金。</p>
+<p><strong>第一步，算一年固定要交的钱。</strong></p>
+<p>主动基金：管理费1.2% + 托管费0.2% = 1.4%。10万 × 1.4% = 1400元。</p>
+<p>指数基金：管理费0.15% + 托管费0.05% = 0.2%。10万 × 0.2% = 200元。</p>
+<p>一年光持有成本，A比B多1200元。这1200元不管涨跌都要付。</p>
+<p><strong>第二步，算主动基金要“多赚多少”才追平。</strong></p>
+<p>A每年比B多花1.2个百分点（1.4% - 0.2% = 1.2%）。</p>
+<p>假设明年沪深300涨8%，B扣费后到手约7.8%。</p>
+<p>A要追平7.8%，扣费前得赚：7.8% + 1.4% = 9.2%。</p>
+<p>也就是说，A的基金经理必须比指数多赚1.2个百分点，你才不亏。</p>
+<p><strong>第三步，算“跑赢的概率”值多少钱。</strong></p>
+<p>假设10年里，A有6年跑赢指数2个百分点，4年跑输2个百分点。</p>
+<p>平均每年超额 = 6/10 × 2% + 4/10 × (-2%) = 1.2% - 0.8% = 0.4%。</p>
+<p>扣掉1.2%的费率差：0.4% - 1.2% = -0.8%。</p>
+<p>10万元一年少800元，10年单利少8000元，算复利大约少8500元。</p>
+<p>换句话说：选中一只“略高于平均”的主动基金，你还是在给费率打工。</p>
+<p><strong>第四步，算风格带来的波动。</strong></p>
+<p>成长风格：牛市涨60%，熊市跌40%。</p>
+<p>10万 × 1.6 = 16万；16万 × (1 - 40%) = 9.6万。</p>
+<p>一轮牛熊走完，10万变9.6万，亏4000元。</p>
+<p>价值风格：牛市涨30%，熊市跌15%。</p>
+<p>10万 × 1.3 = 13万；13万 × 0.85 = 11.05万，赚1.05万。</p>
+<p><strong>第五步，算“跌完要涨多少才回本”。</strong></p>
+<p>跌40%后，9.6万要回到10万，需要涨：4000 ÷ 96000 = 4.17%。</p>
+<p>但如果是从16万跌到9.6万，要回到16万，需要涨：6.4 ÷ 9.6 = 66.7%。</p>
+<p>通用公式：跌x%，回本需要涨 x ÷ (100 - x)。</p>
+<p>跌20% → 涨25%；跌30% → 涨42.9%；跌40% → 涨66.7%；跌50% → 涨100%。</p>
+<p>这就是成长风格的账单：涨得猛，回本也慢。</p>
+<h3>真实世界的历史例子：一个中国，一个美国</h3>
+<p><strong>中国：2021年的“顶流”基金与风格切换。</strong></p>
+<p>2021年2月18日，沪深300盘中最高约5900点。当时一批重仓白酒、医药、新能源的基金被抢着买，规模冲到几百亿。张坤管理的易方达蓝筹精选，2021年二季度末规模接近900亿元。然后风格掉头：到2022年10月31日，沪深300最低约3500点，跌幅约40%。易方达蓝筹精选2021年全年净值跌了约10%。</p>
+<p>规模大了，调仓变难。监管有“双十规定”：一只基金持有一家公司股票，市值不得超过基金资产的10%；同一家基金公司旗下所有基金合起来，持有一家公司股票不得超过该公司流通股的10%。假设一家公司流通股市值200亿元，10%就是20亿元。基金规模100亿元时，买20亿元就顶到天花板，占基金20%，但受“基金资产10%”限制，最多买10亿元，占基金10%。基金规模涨到900亿元，同一只股票最多还是买20亿元，占基金只剩2.2%。基金经理要么去买更多大公司，要么把股票摊成上百只，研究和调仓都变慢。这就是“规模是业绩的敌人”。</p>
+<p><strong>美国：彼得·林奇与麦哲伦基金。</strong></p>
+<p>1977年，彼得·林奇接手富达麦哲伦基金，资产约1800万美元。1990年他卸任时，基金资产约140亿美元，13年年化收益率29.2%，同期标普500约15%。他靠的就是投研团队加两条腿：一年跑几百家公司，读财报，逛商场数客流。这是主动基金的正面样本。</p>
+<p>但要看清分母：同期美国有几百只基金清盘、合并、换人。我们只记住了彼得·林奇，没记住那些消失的基金。这就是幸存者偏差。主动基金的平均成绩，永远比“冠军故事”难看。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“主动基金有人管，肯定比指数基金稳、赚得多。”</strong></li>
+</ul>
+<p>纠偏：主动基金不保本，偏股混合型股票仓位下限60%，指数跌30%，它也跌。美国SPIVA统计：截至2023年底，过去15年美国约88%的大盘主动基金跑输标普500。有人管，不等于有人兜底。</p>
+<ul>
+<li><strong>误解二：“基金经理名气越大，基金越能赚。”</strong></li>
+</ul>
+<p>纠偏：名气带来申购，申购带来规模，规模拖累业绩。算术：一只100亿的基金买一家流通股市值200亿的公司，按“双十规定”最多买10亿，占基金10%；规模涨到900亿，同一只股票最多还是买20亿，占基金掉到2.2%。对净值的影响从10%掉到2.2%，基金经理只能去买更多大公司，或者把股票摊成上百只。</p>
+<ul>
+<li><strong>误解三：“成长风格涨得快，价值风格太慢，闭眼选成长。”</strong></li>
+</ul>
+<p>纠偏：跌40%要涨66.7%才回本，跌50%要涨100%。按上面的算术，成长风格一轮牛熊10万变9.6万，价值风格10万变11.05万。涨得快不等于赚得多，要看你卖出的那天在哪个位置。风格轮动也没有闹钟：2021到2023这三年，中证红利指数每年都跑赢沪深300。2021年中证红利涨13.4%，沪深300跌5.2%；2022年中证红利跌5.4%，沪深300跌21.6%；2023年中证红利涨0.9%，沪深300跌11.4%。</p>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>主动权益基金</td><td>基金经理自己挑股票、决定买卖的基金，主要钱放股票上，费率比指数基金贵。</td></tr>
+<tr><td>偏股混合型</td><td>基金合同规定股票仓位约60%～95%的混合基金，股市跌起来躲不掉。</td></tr>
+<tr><td>成长风格</td><td>专买增速快、估值高的公司，赌未来利润，涨得猛跌得也狠。</td></tr>
+<tr><td>价值风格</td><td>专买估值低、分红稳的公司，赚便宜价差和分红，牛市常跑输。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜买基金到底交了哪些钱：管理费、托管费、销售服务费、申购费、赎回费，A类与C类怎么选</h2>
+<p>2026 年 11 月，小李发了工资，8000 元。他打开手机银行，挑中一只基金。页面跳出两个版本，名字一模一样，尾巴上一个“A”，一个“C”。</p>
+<p>A 类写着：申购费 0.15%。C 类写着：申购费 0，下面一行小字——销售服务费 0.4%/年。</p>
+<p>他手指悬在屏幕上。哪个便宜？</p>
+<p>这个问题，几乎每个买基金的人都撞上过。更麻烦的是，很多钱你根本看不见。账户里 10 万元，一年后变 10.6 万元，你以为赚了 6%。其实基金每天已经从里面扣走了管理费和托管费，剩下的才计入单位净值。你看到的 6%，是扣完费的数字。</p>
+<p>这个模块把买基金要交的五笔钱拆开算：管理费、托管费、销售服务费、申购费、赎回费。算完你就知道 A 类和 C 类该选哪个。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>管理费</strong>：基金公司替你管钱的工钱。按年收，比例写在合同里，每天从基金资产里扣一点点。2023 年改革后，主动权益基金的管理费上限是每年 1.2%。</li>
+</ol>
+<ol>
+<li><strong>托管费</strong>：托管银行替你看着这笔钱的保管费。银行负责收钱、付钱、核对账目，不让基金公司自己既管钱又管账。一般是每年 0.2%。</li>
+</ol>
+<ol>
+<li><strong>销售服务费</strong>：给卖基金的渠道（银行、第三方平台）的渠道维护钱。只有 C 类份额收，每年 0.2%～0.8% 不等。</li>
+</ol>
+<ol>
+<li><strong>A 类份额与 C 类份额</strong>：同一只基金的两套收费方案。A 类在你买的时候收一次申购费（买入时交的钱），之后不再收销售服务费；C 类买的时候不收申购费，但之后每年收销售服务费。就像同一件衣服，A 款一次性付清，C 款分期付款。</li>
+</ol>
+<ol>
+<li><strong>惩罚性赎回费</strong>：持有时间太短就卖（少于 7 天），要交 1.5% 的赎回费（卖出时交的钱）。这笔钱不进基金公司口袋，全部计入基金资产，留给没卖的人。它是罚你，不是赚你。</li>
+</ol>
+<p>记住一个关键：管理费、托管费、销售服务费，这三笔不单独找你收。它们每天从基金资产里扣，你看到的单位净值已经是扣完的。申购费和赎回费才是一进一出时从你账户里划走的。</p>
+<h3>算一笔账：10 万元买同一只基金，A 类和 C 类差多少</h3>
+<p>小李拿 10 万元，买同一只主动权益基金。两种买法，一步一步算。</p>
+<p><strong>第一步，买入时交的钱。</strong></p>
+<p>A 类申购费标价 1.5%。2026 年第三方平台普遍打 1 折，实际 0.15%。</p>
+<p>100000 × 0.15% = <strong>150 元</strong>。买进去，账户先少 150 元。</p>
+<p>C 类申购费是 0。</p>
+<p>100000 × 0 = <strong>0 元</strong>。10 万元全额进场。</p>
+<p>这一步，C 类赢 150 元。</p>
+<p><strong>第二步，持有一年，每天扣的钱。</strong></p>
+<p>A 类：管理费 1.2% + 托管费 0.2% = 每年 1.4%。</p>
+<p>100000 × 1.4% = <strong>1400 元</strong>。</p>
+<p>C 类：管理费 1.2% + 托管费 0.2% + 销售服务费 0.4% = 每年 1.8%。</p>
+<p>100000 × 1.8% = <strong>1800 元</strong>。</p>
+<p>这一步，A 类赢 400 元。</p>
+<p><strong>第三步，一年总成本。</strong></p>
+<p>A 类：150 + 1400 = <strong>1550 元</strong>。</p>
+<p>C 类：0 + 1800 = <strong>1800 元</strong>。</p>
+<p>A 类便宜 250 元。</p>
+<p><strong>第四步，找平衡点。</strong></p>
+<p>A 类比 C 类多付一次性 150 元，但每年少付 400 元。</p>
+<p>150 ÷ 400 = 0.375 年 = <strong>4.5 个月</strong>。</p>
+<p>拿满 4 个半月，A 类开始占优。拿不满，C 类占优。</p>
+<p><strong>第五步，如果申购费不打折呢？</strong></p>
+<p>有些渠道收原价 1.5%。10 万元就是 1500 元。</p>
+<p>1500 ÷ 400 = <strong>3.75 年</strong>。</p>
+<p>也就是说，按原价买 A 类，要拿满 3 年 9 个月才追平 C 类。所以“买 A 还是买 C”，答案取决于两件事：你的申购费打几折，你打算拿多久。打折打得越狠、拿得越久，越该选 A。</p>
+<p><strong>第六步，惩罚性赎回费有多贵。</strong></p>
+<p>小李买了 C 类 10 万元，第 5 天急着用钱，卖掉。</p>
+<p>100000 × 1.5% = <strong>1500 元</strong>。</p>
+<p>这 1500 元不归基金公司，全部计入基金资产，等于送给了还在持有的人。他一进一出，5 天时间，账户少了 1500 元，是他一年销售服务费 400 元的 3.75 倍。</p>
+<p><strong>第七步，长期看费用的复利影响。</strong></p>
+<p>年费用比例差 0.4%，10 万元拿 10 年，先不算投资收益：</p>
+<p>100000 × (1 - 0.004)¹⁰ ≈ <strong>96084 元</strong>。</p>
+<p>差约 3900 元。加上这 10 年里省下的钱本来还能继续生钱，实际差距更大。费用的可怕之处不在一年，在十年。</p>
+<h3>真实世界的历史例子：两次降费</h3>
+<p><strong>案例一：2023 年中国公募基金费率改革。</strong></p>
+<p>2023 年 7 月 8 日，证监会公布公募基金费率改革工作方案。主动权益类基金的管理费上限，从每年 1.5% 降到 1.2%；托管费从 0.25% 降到 0.2%。按当时的行业规模测算，仅这两项，每年为投资者省下的费用超过 100 亿元。</p>
+<p>用刚才的算术看这笔账：10 万元主动权益基金，改革前管理费 1.5% + 托管费 0.25% = 每年 1.75%，即 1750 元；改革后 1.2% + 0.2% = 每年 1.4%，即 1400 元。一年省 350 元。</p>
+<p>350 元听起来不多。乘以几亿基民、几万亿元规模，就是 100 多亿元。政策的钱，是这么落到个人账户上的。</p>
+<p><strong>案例二：2018 年美国富达的零费率指数基金。</strong></p>
+<p>2018 年 8 月，美国富达投资推出两只管理费为 0 的指数基金，一只跟踪美国全市场，一只跟踪国际市场。管理费直接归零。</p>
+<p>此前，美国指数基金的管理费已经压到 0.03%～0.05% 这个量级。先锋集团 1976 年推出第一只面向散户的指数基金，靠“基金持有人共同拥有管理公司”的结构，把管理费压得远低于当时主动基金的平均水平。到 2026 年，先锋标普 500 指数基金的部分份额，年费用比例是 0.04% 左右。</p>
+<p>把 0.04% 和 1.2% 摆在一起：</p>
+<p>10 万元买先锋那只，一年管理费 40 元。</p>
+<p>10 万元买 1.2% 的主动权益基金，一年管理费 1200 元。</p>
+<p>差 1160 元，接近 30 倍。</p>
+<p>这两个案例说的是同一件事：管理费不是天生固定的常数，它是被竞争一点点压下来的价格。1976 年，指数基金的费用远低于同行，被当成异类；2018 年，美国出现了管理费为 0 的产品；2023 年，中国把主动权益基金的上限从 1.5% 压到 1.2%。费率下行是一条长坡。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“C 类申购费是 0，所以 C 类更便宜。”</strong></li>
+</ul>
+<p>这是只看了买入那一刻。C 类每年多收 0.4% 的销售服务费。10 万元持有 1 年多付 400 元，2 年多付 800 元，3 年多付 1200 元。而 A 类申购费打 1 折只要 150 元。拿满 4 个半月，A 类就反超了。正确判断标准不是“申购费是不是 0”，而是“我打算拿多久”。</p>
+<ul>
+<li><strong>误解二：“基金涨了 10%，我就赚了 10%。”</strong></li>
+</ul>
+<p>基金宣传的收益率，是扣完管理费、托管费、销售服务费之后的数字。这三笔费用每天从基金资产里扣，不进你的账户明细，所以你看不见。你看到的单位净值，已经是费用的结果。换句话说，你从来没“先赚 10% 再交费”，你看到的就是净的。</p>
+<ul>
+<li><strong>误解三：“拿几天就卖，最多亏个手续费，问题不大。”</strong></li>
+</ul>
+<p>少于 7 天赎回，赎回费是 1.5%，10 万元就是 1500 元。而且这笔钱不退还，直接计入基金资产，等于送给其他持有人。股票一天的波动可能也就 1% 上下，你等于一开始就先背了 1.5% 的亏损。基金不是活期存款，短线进出是最贵的用法。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>管理费</td><td>基金公司替你管钱收的工钱，按年计，每天从基金资产里悄悄扣。</td></tr>
+<tr><td>托管费</td><td>托管银行替你看住这笔钱的保管费，按年收，比例通常在 0.2% 上下。</td></tr>
+<tr><td>销售服务费</td><td>给卖基金渠道的维护费，只有 C 类收，按年从基金资产里扣。</td></tr>
+<tr><td>A 类份额与 C 类份额</td><td>同一只基金的两套收费：A 类买入收一次申购费，C 类不收但每年收销售服务费。</td></tr>
+<tr><td>惩罚性赎回费</td><td>持有不满 7 天就卖，收 1.5% 赎回费，且这笔钱全归基金资产。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜主动基金的三大深坑：追年度冠军、风格漂移、规模魔咒</h2>
+<p>12 月的一个晚上，小李刷手机，刷到一张年度基金收益排行榜。排在第一的那只，今年涨了 87%。</p>
+<p>他点开自己的账户。三年前他也追过一次排行榜，那只基金的名字他到现在还记得，账户里的数字也还记得——20 万元投进去，现在剩 15 万元。</p>
+<p>他想不通。排行榜上的数字是真的，基金也是真的，钱也是自己一分一分挣的。为什么到了自己手里，就变成亏的？</p>
+<p>问题出在“什么时候买”和“买了之后它变成了什么”。主动权益基金（基金经理自己挑股票、不照着指数买的基金）里有三个坑，新手几乎都会踩一个。三个坑都有名字：冠军魔咒、风格漂移、规模魔咒。还有一个规律在背后推着它们：均值回归。</p>
+<p>这些都不神秘。拿张纸，用加减乘除就能算出来。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>冠军魔咒</strong>：年度收益排行榜第一名的那只基金，接下来一两年常常跑不动，甚至跌得比同类还多。像班里某次月考考第一的学生，期末考常常不是他。排行榜奖励的是过去，你买到的是以后。</li>
+</ol>
+<ol>
+<li><strong>均值回归</strong>：特别好和特别差的年份，都会被时间拉回到“平均水平”附近。像一根弹簧，拉得越长，回弹的力越大。一家公司连续三年利润翻倍，第四年很难再翻倍，因为基数变大了。</li>
+</ol>
+<ol>
+<li><strong>风格漂移</strong>：基金合同上写的是买消费股，基金经理实际买了新能源。名字没变，里面的东西换了。你以为是防守，拿到手是进攻。</li>
+</ol>
+<ol>
+<li><strong>规模魔咒</strong>：钱太多反而不好管。小基金能钻的小门，大基金钻不进去。一只基金从 2 亿元涨到 500 亿元，能买的股票从几百只缩到几十只。</li>
+</ol>
+<h3>算一笔账：小李的 20 万元，三年后剩下多少</h3>
+<p><strong>第一步：先算他 2020 年那笔钱的去向。</strong></p>
+<p>2020 年初，小李拿 10 万元买了一只医药主题基金。这一年它涨了 99%。</p>
+<p>年底账户：10 万 × 1.99 = <strong>19.9 万元</strong>。</p>
+<p><strong>第二步：算他追进去的那一下。</strong></p>
+<p>2021 年 1 月，年度排行榜出来，这只基金排在最前面。小李又投 10 万元。</p>
+<p>账户里一共：19.9 + 10 = <strong>29.9 万元</strong>。总投入 20 万元。</p>
+<p><strong>第三步：算后面三年。</strong></p>
+<p>2021 年跌 15%：29.9 × 0.85 = 25.4 万元</p>
+<p>2022 年跌 24%：25.4 × 0.76 = 19.3 万元</p>
+<p>2023 年跌 22%：19.3 × 0.78 = 15.1 万元</p>
+<p>投入 20 万元，剩 15.1 万元。亏 4.9 万元，-24.5%。</p>
+<p><strong>第四步：算不追的那笔账。</strong></p>
+<p>如果 2021 年初他没有加那 10 万元：</p>
+<p>19.9 × 0.85 × 0.76 × 0.78 = 19.9 × 0.504 = <strong>10.03 万元</strong>。</p>
+<p>10 万元进去，10 万元出来，回到原点。</p>
+<p><strong>第五步：看清差在哪。</strong></p>
+<p>同一只基金，同样三年，先买的人不赚不亏，后追的人亏 4.9 万元。亏的钱不在基金里，在“什么时候把钱放进去”里。19.9 万元是涨完之后才看见的数字，10 万元是他看见数字之后才投的钱。大钱进在了高位。</p>
+<p><strong>第六步：算均值回归这道算术。</strong></p>
+<p>一只基金从 1 元涨到 1.5 元，涨 50%。要回到 1 元，跌多少？</p>
+<p>1.5 × (1 - x) = 1，x = 33.3%。</p>
+<p>涨 100%（1 元到 2 元），跌 50% 回原点。</p>
+<p>涨 200%（1 元到 3 元），跌 66.7% 回原点。</p>
+<p>涨幅越大，回吐需要的跌幅比例越小。这是数学，跟基金经理人品德无关。</p>
+<p>再看运气的算术。1000 个人各扔 10 次硬币，猜正反。连对 10 次的概率是 1/1024，1000 个人里大约出 1 个。第二年再扔 10 次，这 1000 个人里还能连对 10 次的，还是大约 1 个，但多半不是同一个人。</p>
+<p>冠军榜里，有一部分是这么扔出来的。</p>
+<p><strong>第七步：算规模魔咒这道算术。</strong></p>
+<p>小基金 2 亿元，买 20 只股票，每只 1000 万元。</p>
+<p>大基金 500 亿元，买 20 只，每只 25 亿元。</p>
+<p>某只小盘股一天成交 2000 万元。</p>
+<p>大基金想买 25 亿元：25 亿 ÷ 2000 万 = 125 天。它要买下一只股票 125 天的全部成交量，买不进，也卖不出。</p>
+<p>小基金想买 1000 万元：1000 万 ÷ 2000 万 = 半天。几天就建完仓。</p>
+<p>再看管理费，按 1.2% 算：</p>
+<p>2 亿 × 1.2% = 240 万元/年</p>
+<p>500 亿 × 1.2% = 6 亿元/年</p>
+<p>差 250 倍。管理人的收入跟着规模走，不跟着收益走。这是制度事实，不是谁坏。</p>
+<p><strong>第八步：算风格漂移这道算术。</strong></p>
+<p>小李拿 20 万元，10 万元买“消费主题”基金，10 万元买中长债基金。他要的是稳。</p>
+<p>年底翻季报（基金每三个月公布一次的成绩单和持仓清单），那只消费基金的前十大持仓里有 4 只是新能源股票，占基金资产 40%。</p>
+<p>那一年新能源跌 40%。</p>
+<p>消费基金亏：10 万 × 40% × 40% = 1.6 万元。</p>
+<p>20 万元的总盘子亏 1.6 万元，-8%。</p>
+<p>他以为自己只承担了消费股的风险，实际承担了新能源的风险。这种落差就叫风格漂移。</p>
+<h3>真实世界的历史例子：一半靠业绩，一半靠运气</h3>
+<p><strong>例子一：中国，2020—2023 年，一只医药主题基金</strong></p>
+<p>2020 年，中欧医疗健康 A 全年收益约 99%，在同类基金里排在最前面。基金经理葛兰被市场叫作“医药女神”。</p>
+<p>钱涌进来。这只基金 2020 年初规模不到 50 亿元，2021 年年中冲到 500 亿元以上。一年半，规模涨了 10 倍。</p>
+<p>之后的三年：2021 年、2022 年、2023 年连跌，累计跌幅超过四成。买在高点的人，到今天还没回本。</p>
+<p>用刚学的词解释：<strong>冠军魔咒</strong>——排行榜把最多的钱，吸引到最热的那一刻。<strong>规模魔咒</strong>——500 亿元的盘子，只能买大股票；跌的时候大家一起卖，排队都排不上。</p>
+<p><strong>例子二：英国，2019 年，Woodford 股票收益基金</strong></p>
+<p>Neil Woodford 是英国最有名的选股人之一。2014 年他离开老东家，成立自己的基金。钱很快进来，2017 年规模到过 100 亿英镑左右。</p>
+<p>第一个问题：<strong>风格漂移</strong>。基金名字叫“股票收益基金”，合同允许买一部分未上市公司（股票没在交易所挂牌，想卖找不到市场）的股份。他把这类不好卖的资产买到了接近 10% 的上限；还把一部分上市小盘股转到爱尔兰挂牌，绕开规则。</p>
+<p>第二个问题：<strong>规模魔咒</strong>。100 亿英镑的盘子，英国小盘股市场没那么深。买的时候推高价格，卖的时候找不到对手。</p>
+<p>2019 年 6 月，基金暂停赎回（赎回就是把钱拿回来；暂停赎回就是门锁上，谁都拿不出来）。10 月，基金清盘。约 30 万持有人被锁在里面，钱分批退，退回来的比投进去的少一大截。</p>
+<p>一个管理人能力不差，规模一大、风格一漂，照样翻船。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“今年排第一的基金，明年大概率还在前排。”</strong></li>
+</ul>
+<p>排行榜是回头的照片，不是前头的路。算术上：一只基金涨 99% 之后再涨 99%，需要市场再翻一倍，而它 500 亿元的盘子已经买不进能翻倍的小公司。前面那只医药基金，2021 年之后三年跌了四成以上。历史上连续两年拿第一的主动权益基金，极少。</p>
+<ul>
+<li><strong>误解二：“跌得多了自然会涨回来，均值回归是保底。”</strong></li>
+</ul>
+<p>均值回归拉回的是基金的“长期平均水平”，不是你的成本价。从 1 元跌到 0.5 元是 -50%；从 0.5 元涨回 1 元要 +100%。如果这只基金长期年化只有 8%，用 72 法则算：72 ÷ 8 = 9 年，才可能从 0.5 元爬回 1 元。你在高点买，均值回归只保证基金回到平均，不保证你回本。</p>
+<ul>
+<li><strong>误解三：“基金名字写着‘消费’，买的就一定是消费股。”</strong></li>
+</ul>
+<p>名字是宣传，合同和季报才是证据。翻两个地方：一是基金合同里的投资比例约定，二是最新季报的前十大持仓。前面算过，40% 的漂移能让一个“稳健组合”一年多亏 8%。漂移的基金在涨的时候很好看，跌的时候你才知道自己拿的是什么。</p>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>冠军魔咒</td><td>年度排第一的基金，接下来一两年常常跑不动，因为排行榜把最多的钱吸引到最热的那一天。</td></tr>
+<tr><td>均值回归</td><td>特别好和特别差的年份都会被时间拉回平均水平，但拉回的是基金的均值，不是你的成本价。</td></tr>
+<tr><td>风格漂移</td><td>合同写买消费，实际买新能源；名字没变，里面的东西换了，你拿到的风险也跟着换了。</td></tr>
+<tr><td>规模魔咒</td><td>钱太多反而难管，大基金买不进小公司、跌的时候也卖不掉，管理费却跟着规模一路涨。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<p><strong>练习一：找出 A 类份额和 C 类份额的费率差</strong></p>
+<p>打开支付宝或微信理财通，搜任意一只你见过的主动权益基金。在基金详情页找到“买入规则”和“卖出规则”，把两种份额的费率记下来：</p>
+<ul>
+<li>A 类：买入时收多少申购费？持有多久，赎回费降到 0？</li>
+<li>C 类：每年收多少销售服务费？持有 7 天内赎回，惩罚性赎回费是多少？</li>
+</ul>
+<p>算一笔账：假设你投 1 万元，持有 2 年。A 类按申购费打折后 0.15% 算，一次性支出 15 元；C 类按销售服务费每年 0.4% 算，两年约 80 元。差别就在这里。这笔账算完，你就明白为什么短期进出用 C 类，长期不动用 A 类。</p>
+<p><strong>练习二：验证冠军魔咒</strong></p>
+<p>打开天天基金或蚂蚁财富的基金排行，把时间切换到“近 1 年”，记下排名前 5 的主动权益基金名字。然后逐一点开，看它们“近 3 年”的排名位置。</p>
+<p>你会看到一个重复出现的现象：去年排在前面的，今年多数掉到中游甚至后段。把这几只基金的名字和两个年份的排名抄在备忘录里。这不是巧合，是均值回归在起作用。</p>
+<p><strong>练习三：查一只基金的规模变化</strong></p>
+<p>任选一只近 1 年收益排前列的主动权益基金，在详情页找到“基金规模”一栏，看它过去 4 个季度的数据。多数情况是：业绩冲高，规模跟着暴涨。</p>
+<p>再看它的股票仓位和持仓集中度。规模从 20 亿涨到 200 亿，基金经理还能不能买到原来的中小盘股票？答案写在季报的持仓变化里。规模魔咒不是玄学，是算术。</p>
+<hr>
+<h3>间隔复习题（第 11 天）</h3>
+<p><strong>题 1（1 天前 · 第 10 天）：</strong></p>
+<p>小王买了一只沪深 300 指数基金，费率 0.5%，另一只同类指数基金费率 0.15%，两者跟踪误差都在 2% 以内。持有 10 年，仅费率差就吃掉多少收益？这说明了被动投资的什么特点？</p>
+<p><em>(参考答案：每年差 0.35%，10 年累计约 3.5% 的本金损耗，加上复利影响更大。被动投资的核心是把成本压到最低，费率是少数你能提前确定的变量。)</em></p>
+<p><strong>题 2（3 天前 · 第 8 天）：</strong></p>
+<p>你在A股主板买入一只股票，当天上午 10 点成交，最早什么时候能卖出？如果这只股票当天涨停，你的买入委托还能成交吗？</p>
+<p><em>(参考答案：T+1 制度，最早次日卖出。涨停时买单排队，能否成交取决于排队位置和是否有卖单，不保证成交。)</em></p>
+<p><strong>题 3（7 天前 · 第 4 天）：</strong></p>
+<p>某货币基金七日年化收益率 1.8%，万份收益 0.49 元。你放 5 万元进去，一天大概赚多少？这个产品属于哪个风险等级？</p>
+<p><em>(参考答案：5 万份 × 0.49 元 = 2.45 元/天。货币基金通常为 R1 低风险。)</em></p>
+<p><strong>题 4（今日巩固 · 第 11 天）：</strong></p>
+<p>小李看到某主动权益基金去年收益 80%，排名第一，于是重仓买入。一年后该基金收益 -15%，排名掉到后 30%。请用今天学到的两个概念解释这件事，并说明他忽视了哪项费用。</p>
+<p><em>(参考答案：冠军魔咒——单年冠军常靠押注某一风格，风格切换后回撤大；均值回归——极端高收益难持续。他忽视的是 C 类份额的销售服务费，或短期持有产生的惩罚性赎回费。)</em></p>
+<hr>
+<h3>明日预告</h3>
+<p>明天进入实操课。你手里那只基金，详情页上密密麻麻的数字，其实只有四个真正要看的。</p>
+<p>第一个悬念：单位净值和累计净值差在哪？为什么有的基金净值 1 元，有的 5 元，贵的就一定好吗？复权净值又是什么，为什么它才是你真实收益的答案？</p>
+<p>第二个悬念：年化收益、最大回撤、年化波动率、夏普比率——这四个指标凑在一起，能拼出一只基金的性格。收益高但回撤 50% 的基金，你敢拿住吗？夏普比率低说明什么？</p>
+<p>第三个悬念：季报里的前十大重仓股，暴露了基金经理的真实想法。行业集中度超过 60% 意味着什么？股票仓位从 85% 降到 60%，是看空还是被迫？还有那篇基金经理小作文，哪些话是套话，哪些话藏着调仓信号？</p>
+<p>明天，把一只基金从里到外看透。</p>
+</article>
+<nav class="pager">
+  <a href="day_10.html">← 上一课（第 10 天）</a>
+  <a href="glossary.html">去复习金融词典 →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜主动基金运作：基金经理、投研团队、成长风格与价值风格</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜买基金到底交了哪些钱：管理费、托管费、销售服务费、申购费、赎回费，A类与C类怎么选</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜主动基金的三大深坑：追年度冠军、风格漂移、规模魔咒</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

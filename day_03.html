@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 3 天｜看懂宏观经济大盘：GDP、经济周期与常见指标</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_03">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 3 天｜看懂宏观经济大盘：GDP、经济周期与常见指标</h1>
+<div class="meta-strip">
+  <span>📝 约 9,922 字</span>
+  <span>⏱ 预计 28 分钟</span>
+  <span>📑 共 4 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<p>前两天我们顺着自己手里的钱往外看：第 1 天算清了<strong>通货膨胀</strong>怎么悄悄吃掉<strong>购买力</strong>、<strong>复利</strong>怎么让<strong>本金</strong>滚大、高收益背后一定藏着<strong>波动</strong>和<strong>回撤</strong>；第 2 天摸清了银行靠<strong>存贷利差</strong>生存、<strong>央行</strong>靠<strong>基础货币</strong>和<strong>货币乘数</strong>调节市场上的钱，以及<strong>无风险利率</strong>怎么像一根大锚一样牵动房贷 <strong>LPR</strong> 和资产价格的<strong>估值跷跷板</strong>。</p>
+<p>今天我们再把镜头往上拉高一层，看一看包住所有银行、企业和打工人饭碗的那个“大盘子”——<strong>国家宏观经济</strong>。为什么电视新闻里播的“上半年 <strong>GDP</strong> 增长 5%”“本月 <strong>PMI</strong> 回到 50.3%”“央行公布<strong>社会融资规模</strong>”听起来离普通人十万八千里，实际上却直接决定今年公司发不发年终奖、跳槽好不好找工作、<strong>央行</strong>接下来会不会继续<strong>降准</strong>和<strong>降息</strong>？今天三个模块把这套宏观说明书彻底拆成大白话：</p>
+<ul>
+<li><strong>模块一</strong>：GDP 与经济增长——130 多万亿的 <strong>GDP</strong> 到底怎么算出来的，“三驾马车”谁在出力，涨了 5% 里有没有物价水分？</li>
+<li><strong>模块二</strong>：经济周期——为什么好日子和紧日子总是轮流转，经济太冷或太热时，国家的“左手”和“右手”怎么出手拉一把？</li>
+<li><strong>模块三</strong>：读懂宏观新闻——5 分钟看懂每个月刷屏的 <strong>PMI</strong>、失业率、<strong>社会融资规模</strong>，还有听起来像暗号的 <strong>M1 与 M2</strong>。</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜GDP与经济增长：GDP怎么算、三驾马车、增速意味着什么</h2>
+<p>每到季度末或年初，手机弹窗总会推一条重磅新闻：“国家统计局公布，全年国内生产总值（<strong>GDP</strong>）同比增长 5.0%。”评论区里却常常吵成两派：有人说既然涨了 5%，经济挺红火；也有人纳闷：“怎么我身边开餐馆的朋友觉得生意难做，我自己的工资也没涨 5% 呢？”</p>
+<p>要解开这个温差，先得搞明白：<strong>GDP 到底在算什么、哪些事算进去了、哪些事压根不算，以及账面数字涨了和真实东西变多了之间隔着什么。</strong></p>
+<h3>先用大白话认清五个新词</h3>
+<ol>
+<li><strong>GDP</strong>：中文全称叫“国内生产总值”，大白话就是<strong>一个国家（或地区）在一年或一个季度里，所有人和企业新生产出来的全部最终商品和服务的市场总价钱</strong>。注意两个核心词：<strong>“新生产”</strong>（二手房过户、二手车倒手不算新造出来的东西，只有中介费算新提供的服务）和<strong>“最终”</strong>（面粉厂卖给面包店的面粉不单独重复算，只算最后卖给顾客的那只面包，免得一袋面粉算两遍）。</li>
+<li><strong>消费</strong>：老百姓掏腰包买吃穿住用、看电影、旅游、请家政，加上政府维持日常运转买办公用品和公共服务的花销（统计局正式名叫“最终消费支出”）。这是拉动经济增长的第一驾马车。</li>
+<li><strong>投资</strong>：注意！宏观经济新闻里说的<strong>投资</strong>，和我们个人“买理财、炒房子”完全不是一回事！在 GDP 账本里，<strong>投资</strong>特指<strong>为了将来能生产更多东西而新建厂房、买机器设备、修高铁桥梁、盖新住宅楼，以及仓库里新增加的存货</strong>（正式名叫“资本形成总额”）。你花 100 万买别人手里的老房子或买理财产品，只是钱和旧资产换了个主人，没有新盖一间房、新造一台车床，所以不计入 GDP 里的投资。</li>
+<li><strong>净出口</strong>：一年里卖给外国人的商品和服务总额（出口），减去向外国人买进来的商品和服务总额（进口），剩下来的顺差净额。它是拉动经济的第三驾马车——外国人掏钱买走“中国制造”，等于帮国内工厂和工人创造了订单和收入。</li>
+<li><strong>名义GDP与实际GDP</strong>：和第 1 天学过的<strong>名义收益</strong>、<strong>实际收益</strong>是同一个道理——<strong>名义 GDP</strong> 是直接按当年的市场卖价算出来的总金额，里面混着东西变贵或变便宜的价格因素；<strong>实际 GDP</strong> 则是选定某一年当固定标尺（去掉物价涨跌的水分后），纯粹衡量今年生产出来的商品和服务<strong>数量</strong>比去年真正多了多少。新闻里报道的“GDP 增长 5.0%”，指的永远是剔除物价变化后的<strong>实际 GDP</strong> 增速。</li>
+</ol>
+<h3>算一笔账：一座“桃源小镇”今年的 GDP 怎么一笔笔算出来？</h3>
+<p>为了不晕在几百万亿的天文数字里，我们把整个国家缩小成一座只有 4 户商家的“桃源小镇”，算一算小镇 2025 年和 2026 年的 <strong>GDP</strong>。</p>
+<p><strong>第一步：先避开“重复算账”的坑（为什么只算最终产品）</strong></p>
+<p>2025 年，镇上的农户老张种小麦卖给面粉厂，收了 <strong>10 万元</strong>；面粉厂磨成面粉卖给面包房，收了 <strong>18 万元</strong>；面包房烤成香喷喷的面包，全部卖给镇上居民当早餐，一共收了 <strong>30 万元</strong>。</p>
+<p>请问这一条链条创造了多少 GDP？</p>
+<ul>
+<li>如果把三家营业额硬加起来：10 + 18 + 30 = 58 万元，那就大错特错了——老张那 10 万小麦被算了三次！</li>
+<li>正确的算法只有两种，算出来分毫不差：要么直接看终端消费者买最终产品花了多少钱（面包 <strong>30 万元</strong>）；要么把每一环“新加进去的价值”加起来（老张从土里种出 10 万 + 面粉厂加工增值 8 万 + 面包房烘焙增值 12 万 = <strong>30 万元</strong>）。这就是 GDP 只算“最终商品和服务”的原因。</li>
+</ul>
+<p><strong>第二步：用“三驾马车”把全镇一年的 GDP 拼完整</strong></p>
+<p>除了吃掉 30 万元面包，2025 年桃源小镇还发生了下面几件事：</p>
+<ol>
+<li><strong>看消费</strong>：镇上居民除了花 30 万买面包，还花了 <strong>50 万元</strong>理发、看病、买新衣服；镇公所花了 <strong>20 万元</strong>请保洁队扫街照明。全镇<strong>消费</strong>合计 = 30 + 50 + 20 = <strong>100 万元</strong>。</li>
+<li><strong>看投资</strong>：面包房老板觉得生意好，花 <strong>30 万元</strong>新盖了一间烘焙车间、新买了一台大烤箱；镇上开发商新盖了一栋小洋楼卖了 <strong>20 万元</strong>。全镇<strong>投资</strong>合计 = 30 + 20 = <strong>50 万元</strong>。（同一时间，居民小李把自家十年前盖的旧房以 40 万元卖给小王，这属于二手存量换手，记 <strong>0 元</strong>；不过房产中介帮他俩跑腿收了 <strong>1 万元</strong>服务费，这笔当年新提供的劳动计入上面的服务消费，假设已含在 50 万里。）</li>
+<li><strong>看净出口</strong>：镇上竹编厂把竹篮卖到隔壁县城，赚回 <strong>35 万元</strong>（出口）；同时镇上居民从外地买进咖啡豆和手机花了 <strong>25 万元</strong>（进口）。全镇<strong>净出口</strong> = 35 − 25 = <strong>10 万元</strong>。</li>
+</ol>
+<p>把三驾马车加在一起，桃源小镇 2025 年的 <strong>GDP</strong> 就出来了：</p>
+<p><strong>GDP = 消费（100 万）+ 投资（50 万）+ 净出口（10 万）= 160 万元</strong>。</p>
+<p><strong>第三步：算清“名义 GDP”和“实际 GDP”的差距</strong></p>
+<p>到了 2026 年，假设镇上遭遇温和的<strong>通货膨胀</strong>，所有商品和服务的单价普遍上涨了 <strong>10%</strong>，而全镇实际烤出来的面包个数、理发的次数、新盖厂房的面积、卖出去的竹篮数量，只比 2025 年多了 <strong>5%</strong>。我们来对比两个数字：</p>
+<ul>
+<li><strong>2026 年实际 GDP</strong>（固定按 2025 年的老价格算产量）：160 万元 × (1 + 5%) = <strong>168 万元</strong>。真实的经济增长率 = (168 − 160) ÷ 160 = <strong>+5.0%</strong>。</li>
+<li><strong>2026 年名义 GDP</strong>（按 2026 年涨价 10% 后的新价格结账）：168 万元 × (1 + 10%) = <strong>184.8 万元</strong>。账面上的<strong>名义 GDP</strong> 增长率 = (184.8 − 160) ÷ 160 = <strong>+15.5%</strong>！</li>
+</ul>
+<p>反过来想一种更微妙的情况（恰恰是这两年国内遇到的真实体感）：假如 2026 年大家生产的东西数量实打实多了 <strong>5%</strong>（<strong>实际 GDP</strong> 变成 <strong>168 万元</strong>），但因为商场搞促销打折，全镇商品出厂和零售平均价格反而跌了 <strong>1%</strong>（轻微<strong>通货紧缩</strong>压力），那么按当年收银台实收金额算出来的<strong>名义 GDP</strong> 只有：</p>
+<p>168 万元 × (1 − 1%) = <strong>166.32 万元</strong>，<strong>名义 GDP</strong> 增速只有 (166.32 − 160) ÷ 160 = <strong>+3.95%</strong>！</p>
+<p>这就是为什么当物价偏低、各行各业打价格战时，统计局公布的<strong>实际 GDP</strong> 增长了 5%（东西确实多造了 5%），但企业老板看着自家收银机里的流水（跟<strong>名义 GDP</strong> 挂钩），却觉得钱没那么好赚——因为量涨了、价跌了，摊薄了账面收入！</p>
+<h3>真实世界的历史例子：中美两份截然相反的 GDP 账单</h3>
+<p><strong>例子一：2024 年中国 GDP 突破 134.9 万亿元——“实际增速高于名义增速”</strong></p>
+<p>翻开国家统计局公布的 2024 年国民经济统计公报，中国全年 <strong>GDP</strong> 达到 <strong>134.91 万亿元</strong>，按不变价格计算的<strong>实际 GDP</strong> 同比增长 <strong>5.0%</strong>。</p>
+<p>再把三驾马车的贡献拆开看，5.0% 的增长是由谁拉动的：</p>
+<ul>
+<li><strong>消费</strong>拉动经济增长 <strong>2.2 个百分点</strong>（贡献率 44.5%，依然是第一主力）；</li>
+<li><strong>投资</strong>拉动经济增长 <strong>1.3 个百分点</strong>（贡献率 25.2%）；</li>
+<li><strong>净出口</strong>拉动经济增长 <strong>1.5 个百分点</strong>（贡献率 30.3%，2024 年中国电动汽车、锂电池、家电机械出口非常猛，外贸顺差立了大功）。</li>
+</ul>
+<p>三项相加：2.2% + 1.3% + 1.5% = <strong>5.0%</strong>。</p>
+<p>更关键的细节在价格：由于 2024 年全国 <strong>CPI</strong> 全年仅微涨 <strong>0.2%</strong>，而工厂出厂的工业品价格有所回落，按当年现价算出来的 2024 年<strong>名义 GDP</strong> 同比增速约为 <strong>4.2%</strong>，比 <strong>5.0%</strong> 的实际增速低了约 0.8 个百分点。看懂这 0.8 个百分点的差值，你就彻底明白了为什么“产量很热闹、利润却偏薄”。</p>
+<p><strong>例子二：2022 年美国高通胀期——“名义暴涨 9.2%，实际只涨约 2%”</strong></p>
+<p>把目光移到大洋彼岸的 2022 年。那一年美国遭遇 40 年罕见的<strong>通货膨胀</strong>，全年消费物价大涨约 8%。看当年美国的账单：美国 2022 年<strong>名义 GDP</strong> 从约 23.6 万亿美元猛跳到约 <strong>25.7 万亿美元</strong>，账面同比暴涨 <strong>9.2%</strong>，单看名义数字仿佛重回黄金年代。</p>
+<p>但美国经济分析局把高物价水分挤干后，按不变价格算出的 2022 年美国<strong>实际 GDP</strong> 增速初值只有 <strong>1.9%</strong>（后续年度修订后约 <strong>2.5%</strong>）。换句话说，那 9.2% 的账面膨胀里，超过七成全是汉堡、汽油、房租涨价涨出来的数字泡沫，真正多生产出来的商品和服务只有两成多。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“GDP 增长 5%，等于每个人的工资和存款也应该平均涨 5%。”</strong></li>
+</ul>
+<p>错。GDP 衡量的是全社会新创造的蛋糕总量，切分这块蛋糕的还有政府税收、企业留存利润（拿去还银行<strong>利息</strong>、买新机器折旧）以及劳动者报酬；而且行业冷热不均——假设出口造船和新能源车涨了 20%，餐饮装修跌了 5%，平均下来总盘子涨 5%，身处不同行业的人体感自然天差地别。</p>
+<ul>
+<li><strong>误解二：“大家都在炒房、倒卖二手茅台，GDP 肯定蹭蹭往上涨。”</strong></li>
+</ul>
+<p>恰恰相反。旧房子、老茅台在十个人手里转手十次，价格炒高一倍，除了交易环节产生的少量中介费和税费服务，旧货本身一分钱也不计入当年 <strong>GDP</strong>。只有新打地基盖楼、酒厂今年新酿出酒，才创造 GDP。</p>
+<ul>
+<li><strong>误解三：“进口是减项，那一个国家什么都不进口，GDP 岂不是更高？”</strong></li>
+</ul>
+<p>这是最经典的会计错觉！之所以下公式时要在“净出口”里把进口减掉，是因为前面算“消费”和“投资”时，已经把老百姓买的进口苹果手机、工厂买的进口机床算进去了（比如你花 8,000 元买一台进口手机，<strong>消费</strong>先加了 8,000 元，但这台手机不是国内造的，所以在<strong>净出口</strong>里减去 8,000 元进口，一加一减正好归零）。不进口并不会凭空变出国内产量。</p>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>GDP</td><td>一个国家或地区在一定时期内新生产出来的全部最终商品和服务的市场总价值</td></tr>
+<tr><td>消费</td><td>居民日常吃穿住行娱乐及政府公共服务买单的花销，拉动经济的头号马车</td></tr>
+<tr><td>投资</td><td>企业建厂买设备、国家修路架桥、新建住房及新增存货（不含个人买理财炒旧房）</td></tr>
+<tr><td>净出口</td><td>卖给外国的商品服务总额减去向外国买进的总额，代表外贸净赚回的订单需求</td></tr>
+<tr><td>名义GDP与实际GDP</td><td>名义GDP按当年现价算（含物价涨跌水分），实际GDP剔除物价变化只算真实产量增长</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜经济周期：繁荣、过热、衰退、复苏</h2>
+<p>你可能早就发现了一个规律：没有哪门生意能永远排长队，也没有哪个冬天会一直冷到底。前几年某类产品火得一塌糊涂，老板们排队向银行借钱扩建新厂；过了两年突然满大街打五折清仓，工厂裁员停产；再熬过一阵子，倒闭了一批老厂后，活下来的企业订单居然又慢慢回暖了。</p>
+<p>这种全社会经济活动像四季更替一样“冷一阵、热一阵、再冷一阵”的波浪式摆动，在金融里就叫<strong>经济周期</strong>。看懂你眼下站在四季里的哪一季，比盲目努力重要十倍。</p>
+<h3>先用大白话认清五个新词</h3>
+<ol>
+<li><strong>经济周期</strong>：经济不会沿着一条笔直的斜线匀速往上走，而是在<strong>复苏、繁荣、过热（滞胀/见顶）、衰退</strong>四个阶段之间波浪式循环起伏的客观规律。</li>
+<li><strong>产能过剩</strong>：以前行情好时各家工厂一窝蜂买机器建生产线，结果造出来的东西远远超过了老百姓和海外市场能买得起、用得掉的总量，导致机器闲置、商品积压、大家被迫亏本打价格战。</li>
+<li><strong>逆周期调节</strong>：政府和<strong>央行</strong>当经济的“空调恒温器”——当经济太冷（衰退）时主动踩油门升温，当经济太烫（过热、恶性<strong>通货膨胀</strong>）时主动踩刹车降温，尽量削平大起大落的剧烈<strong>波动</strong>。</li>
+<li><strong>财政政策</strong>：国家的<strong>“钱袋子动作”</strong>，由政府财政部门掌管，核心就两招：<strong>怎么收税</strong>（减税还是加税）和<strong>政府自己怎么花钱</strong>（多发补贴、多修地铁水利，还是缩减开支）。</li>
+<li><strong>货币政策</strong>：国家的<strong>“水龙头动作”</strong>，由第 2 天认识的<strong>央行</strong>掌管，核心也是两招：<strong>控制市场上钱的多少</strong>（比如<strong>降准</strong>或提高准备金、投放或回收<strong>基础货币</strong>）和<strong>调节借钱的贵贱</strong>（<strong>降息</strong>或加息，引导 <strong>LPR</strong> 和全社会<strong>融资成本</strong>上下移动）。</li>
+</ol>
+<h3>算一笔账：一碗小龙虾背后的四季轮回与“左右手”救场</h3>
+<p>我们用一座城市里的“夜宵小龙虾行业”做缩影，带具体数字走完一轮完整的<strong>经济周期</strong>，顺便看清<strong>财政政策</strong>和<strong>货币政策</strong>怎么配合出手。</p>
+<p><strong>第一幕：复苏期（春暖花开）</strong></p>
+<p>年初经济刚从低谷缓过来，银行贷款<strong>利率</strong>只有 <strong>3.0%</strong>，街边铺面房租便宜。镇上只有 <strong>10 家</strong>龙虾馆，每家每天能卖出 <strong>100 斤</strong>小龙虾，全城每天总需求 <strong>1,000 斤</strong>，每斤卖 <strong>50 元</strong>、成本 <strong>35 元</strong>，每家店每天稳赚 1,500 元。店员开始拿到加班费，敢去隔壁商场买新衣服了——一个人的<strong>消费</strong>变成另一个人的收入，全城经济暖起来。</p>
+<p><strong>第二幕：繁荣走向过热（烈日灼人）</strong></p>
+<p>看到开龙虾馆一年能赚几十万，亲戚朋友全眼红了！大家纷纷找银行贷款开新店，上游养殖户也借钱包鱼塘。短短一年，全城龙虾馆猛增到 <strong>30 家</strong>，按设备能力每天能炒出 <strong>3,000 斤</strong>小龙虾！</p>
+<p>紧接着过热信号全亮了：</p>
+<ul>
+<li>熟练厨师不够抢，月薪从 6,000 元哄抬到 12,000 元；铺面房租翻倍；活虾批发价被抢高到 55 元，菜单售价涨到 <strong>80 元/斤</strong>。</li>
+<li>全城其他行业也一样火热，物价飞涨，<strong>CPI</strong> 同比冲到 <strong>6%</strong> 以上——典型的“经济过热 + 高<strong>通货膨胀</strong>”。</li>
+</ul>
+<p>这时候国家启动<strong>逆周期调节</strong>踩刹车：<strong>央行</strong>收紧<strong>货币政策</strong>，把贷款利率从 3.0% 提高到 <strong>5.5%</strong>，<strong>融资成本</strong>大涨，借钱扩店变得很不划算；政府同步收紧<strong>财政政策</strong>，减少不必要的工程开支，给过烫的需求泼冷水。</p>
+<p><strong>第三幕：衰退期与产能过剩（寒冬降临）</strong></p>
+<p>80 元一斤太贵，食客们嫌贵不吃了，全城每天真实需求掉回 <strong>1,200 斤</strong>；可街上却杵着能做 <strong>3,000 斤</strong>生意的 30 家店和满塘卖不掉的虾！</p>
+<p>算一笔残酷的账：<strong>3,000 斤的生产能力 − 1,200 斤的真实需求 = 每天 1,800 斤的产能过剩</strong>（闲置率高达 <strong>60%</strong>）！</p>
+<p>为了交房租、还 <strong>5.5%</strong> 的高额银行贷款<strong>利息</strong>，30 家店被迫疯狂打价格战：你卖 45 元，我就敢卖 35 元亏本清库存。全城物价往下掉（出现<strong>通货紧缩</strong>苗头），亏损严重的店开始关门裁员；被裁的厨师和服务员不敢花钱，连带着商场衣服也卖不动了——全城滑入<strong>衰退期</strong>。</p>
+<p><strong>第四幕：逆周期调节托底，重新走向复苏（冬去春来）</strong></p>
+<p>如果任由大家都不花钱、企业连锁倒闭，经济会摔得很惨。于是“空调恒温器”反过来吹暖风：</p>
+<ol>
+<li><strong>右手拧水龙头（宽松货币政策）</strong>：<strong>央行</strong>宣布<strong>降准</strong>释放可贷资金，同时<strong>降息</strong>把贷款利率从 5.5% 一路降回 <strong>3.0%</strong>。活下来的 15 家健康门店每年少交近一半利息，喘过一口气。</li>
+<li><strong>左手掏钱袋子（积极财政政策）</strong>：光让银行降息还不够——万一老百姓心里没底，就算贷款利息再低也不敢借钱吃龙虾怎么办？这时候<strong>财政政策</strong>直接下场花钱：政府一方面给小微餐馆免税，另一方面直接从财政掏出 <strong>500 万元</strong>修夜市步行街（创造建筑工人就业和工资），再给全城居民发放 <strong>100 万元</strong>餐饮消费券！</li>
+</ol>
+<p>拿到工资的建筑工人和领到消费券的市民重新坐满夜宵摊，全城需求回升到 <strong>1,500 斤/天</strong>，而门店经过优胜劣汰正好剩 <strong>15 家</strong>（产能 1,500 斤），<strong>产能过剩</strong>出清完毕，价格和利润恢复正常，新一轮<strong>复苏</strong>正式开启！</p>
+<p>发现了没有？<strong>货币政策</strong>像是“把槽里的水放满、降低喝水门槛”，但它不能强按着马头喝水；当企业和居民都不敢借钱时，往往需要<strong>财政政策</strong>直接当第一个掏钱下订单的买家，两只手配合才能把经济从泥潭里拽出来。</p>
+<h3>真实世界的历史例子：两次教科书级的“逆周期大救援”与后遗症</h3>
+<p><strong>例子一：2008 年全球金融海啸与中国“四万亿”一揽子刺激</strong></p>
+<p>2008 年 9 月美国雷曼兄弟银行倒闭引发全球金融危机，欧美买家纷纷砍单，中国出口增速在 2008 年底由正转负，东南沿海大批外贸工厂面临停工，国内 GDP 季度增速从 2007 年的 <strong>14% 以上</strong>一路急跌到 2009 年一季度的 <strong>6.4%</strong>。</p>
+<p>为了稳住就业大盘，2008 年 11 月国家果断祭出超强力度的<strong>逆周期调节</strong>：</p>
+<ul>
+<li><strong>财政政策端</strong>：推出总规模约 <strong>4 万亿元</strong>的两年投资计划（相当于当年全国 GDP 的约 13%），大举建设京沪高铁等铁路网、电网、灾后重建、农村基础设施，并推出“家电下乡”“汽车购置税减半”补贴<strong>消费</strong>。</li>
+<li><strong>货币政策端</strong>：<strong>央行</strong>在 2008 年 9 月至 12 月短短三个多月里，连续 <strong>4 次降准</strong>、<strong>5 次降息</strong>，一年期贷款基准利率从 <strong>7.47%</strong> 猛降到 <strong>5.31%</strong>。</li>
+</ul>
+<p>效果立竿见影：2009 年全年中国<strong>实际 GDP</strong> 增速迅速反弹至 <strong>9.4%</strong>，2010 年冲上 <strong>10.6%</strong>，在全球大国里第一个强势复苏。但猛药也有副作用：大量信贷涌入重工业，钢铁、水泥、平板玻璃、电解铝等行业短短两三年新建了太多厂房，在 2012–2015 年遭遇了严重的<strong>产能过剩</strong>，螺纹钢一度卖出了“白菜价”，直到 2016 年起国家大力推进“供给侧去产能”淘汰落后老厂，工业利润才重新修复。</p>
+<p><strong>例子二：2020–2023 年美国疫情周期的“冰火两重天”</strong></p>
+<p>2020 年 3–4 月新冠疫情封锁全美，餐厅航司停摆，美国失业率从 <strong>3.5%</strong> 一个月暴涨到 <strong>14.8%</strong>，二季度经济瞬间陷入深度衰退。</p>
+<p>美国随后打出了史上最猛的“双宽”组合拳：<strong>货币政策</strong>上，美联储几天内把利率直接降到 <strong>0%～0.25%</strong>，并扩印数万亿美元<strong>基础货币</strong>；<strong>财政政策</strong>上，美国政府先后通过多轮法案，直接往普通家庭银行卡里发了三轮现金支票（单人累计最高可领 3,200 美元），总额超过 <strong>5 万亿美元</strong>。</p>
+<p>结果油门踩得太猛：居民兜里全是现钱、疯狂网购换房，而疫情下港口工厂人手不足，经济在 2021 年跳过温和复苏直接撞进严重<strong>过热</strong>。到 2022 年 6 月，美国 <strong>CPI</strong> 同比飙到 <strong>9.1%</strong>，逼得美联储在 2022 年 3 月至 2023 年 7 月反过来连续 <strong>11 次加息</strong>，把利率硬拉到 <strong>5.25%～5.50%</strong> 来强行降温。短短三年，把“衰退 → 刺激复苏 → 过热通胀 → 紧缩降温”演得淋漓尽致。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“经济衰退就是所有东西都亏钱，经济繁荣就是随便买什么都赚钱。”</strong></li>
+</ul>
+<p>错。在过热末尾，虽然街面上生意极度红火，但因为<strong>央行</strong>即将加息踩刹车，按照第 2 天学的<strong>估值跷跷板</strong>，资产价格反而常常在最热闹的时候见顶大跌；反倒是在衰退末期、复苏初期，虽然大家体感还很冷，但<strong>利率</strong>最低、<strong>流动性</strong>最宽裕，往往孕育着下一轮机会。</p>
+<ul>
+<li><strong>误解二：“既然逆周期调节这么管用，国家一遇到不景气就无限发钱修路不就行了？”</strong></li>
+</ul>
+<p>天下没有白吃的午餐。<strong>货币政策</strong>放水过猛会酿成恶性<strong>通货膨胀</strong>，洗劫老百姓存款的<strong>购买力</strong>；<strong>财政政策</strong>借钱太多（政府也要发欠条付<strong>利息</strong>）会透支未来的税收空间，还容易造成低效重复建设和<strong>产能过剩</strong>。所以好政策讲究“精准适度”，而不是无限大水漫灌。</p>
+<ul>
+<li><strong>误解三：“减税发消费券归央行管，降准降息归财政部管。”</strong></li>
+</ul>
+<p>千万别张冠李戴！记住口诀：<strong>财政管“收税和政府花钱”（财政部），央行管“印钱和调利率”（中国人民银行）</strong>。一个是政府的账房，一个是银行的总闸门，各司其职、协同配合。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>经济周期</td><td>宏观经济在复苏、繁荣、过热、衰退四个阶段之间交替起伏的循环规律</td></tr>
+<tr><td>产能过剩</td><td>工厂建得太多，造出来的商品总量远超市场真实购买需求，引发积压和价格战</td></tr>
+<tr><td>逆周期调节</td><td>经济太冷时政府和央行踩油门托底、经济太热时踩刹车降温的反向平衡操作</td></tr>
+<tr><td>财政政策</td><td>政府通过调整税收高低和政府花钱多少（修基建、发补贴等）来影响经济的手段</td></tr>
+<tr><td>货币政策</td><td>央行通过调节市场资金松紧（如降准）和借钱利率高低（如降息）来影响经济的手段</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜读懂宏观新闻：PMI、失业率、社融这几个常见数字</h2>
+<p>弄懂了 <strong>GDP</strong> 和<strong>经济周期</strong>，还有一个很现实的麻烦：<strong>GDP</strong> 每三个月（一个季度）才公布一次，等你在 4 月中旬看到一季度 GDP 数据时，春天都快过完了。那在平时每个月里，投资人和企业老板怎么提前摸出经济是在回暖还是在降温？</p>
+<p>他们盯的就是每个月按时出炉的四张“高频体检化验单”：<strong>PMI、城镇调查失业率、社会融资规模、M1 与 M2</strong>。以前看到这串字母和简称就想划走，今天花 10 分钟把它们彻底变成你的看盘常识。</p>
+<h3>先用大白话认清五个新词</h3>
+<ol>
+<li><strong>环比</strong>：第 1 天我们学过<strong>同比</strong>（今年 10 月跟去年 10 月比）；<strong>环比</strong>则是<strong>跟紧挨着的上一个统计周期比</strong>（比如今年 10 月跟今年 9 月比，或者今年三季度跟今年二季度比）。<strong>环比</strong>最灵敏，能第一时间抓到“这个月有没有比上个月好转”；缺点是容易受春节、国庆放假等季节因素干扰，所以看新闻时常常要“同比、环比一起看”。</li>
+<li><strong>PMI</strong>：中文叫“采购经理指数”。工厂要多造货，第一步一定是采购部经理先去买钢材、塑料、芯片等原材料！统计局每个月底找全国几千家大中型企业的采购经理发一份快问快答问卷：“你们厂这个月的新订单、生产量、雇工人数，跟上个月比（注意是<strong>环比</strong>！）是变多了、没变、还是变少了？”把回答汇总算出的一个 0%～100% 之间的温度数，就是 <strong>PMI</strong>，每月最后一天或月初第一天公布，是所有宏观数据里跑在最前头的“报春鸟”。</li>
+<li><strong>荣枯线</strong>：专属于 <strong>PMI</strong> 的 <strong>50% 分水岭</strong>。当 PMI <strong>高于 50%</strong>（比如 50.5%、52%），说明回答“这个月比上个月好”的企业比回答“变差”的多，行业整体在扩张回暖（荣）；当 PMI <strong>低于 50%</strong>（比如 49.0%），说明觉得比上个月收缩的企业占了多数（枯）。</li>
+<li><strong>社会融资规模</strong>（简称“社融”）：大白话就是<strong>全社会的实体经济（干实业的企业和买房消费的普通居民，不含纯金融机构之间倒手）在一定时期内从整个金融体系一共借到了多少新钱、筹到了多少资金</strong>。里面既包括大家最熟悉的银行人民币贷款，也包括政府打欠条借钱（即第 5 天要学的国债和地方政府债）、企业自己发欠条借钱、以及去股市发新股筹钱等。它是观察全社会“借钱搞建设、买房扩产”热情有多高的总水量表。</li>
+<li><strong>M1与M2</strong>：<strong>央行</strong>每月用来衡量全社会“账上趴着多少钱”的两把尺子——</li>
+</ol>
+<ul>
+<li><strong>M1（狭义货币，代表“随时准备花出去的活钱”）</strong>：包含市面上流通的现金，加上企业账户里的<strong>活期存款</strong>（注：中国央行自 2025 年 1 月起升级了统计口径，把老百姓个人的<strong>活期存款</strong>以及微信零钱、支付宝余额这类支付机构备付金也一并算进了新口径 M1）。钱放在活期里利息极低，之所以不存定期，就是因为企业随时准备拿它发工资、进原料，居民随时准备拿它消费。</li>
+<li><strong>M2（广义货币，代表“全社会活钱 + 定期死钱的总池子”）</strong>：等于 <strong>M1</strong> 再加上企业和居民的<strong>定期存款</strong>、储蓄存款等暂时锁起来不急着花的钱。</li>
+</ul>
+<p>顺带补齐新闻里常和它们一起出现的<strong>城镇调查失业率</strong>：统计局每个月派调查员抽样入户询问城镇劳动力，在“有工作能力、正在积极找工作却没找到工作的人”占全部城镇就业加失业人口的百分比（注意：在校大学生、退休老人、全职顾家不想找工作的人不算在分母和分子里）。平时中国城镇调查失业率大多在 <strong>5.0%～5.5%</strong> 之间微幅摆动，一旦明显升高，往往触发更积极的<strong>逆周期调节</strong>。</p>
+<h3>算一笔账：亲手算出一次 PMI，再看懂 M1 和 M2 的“冷热温差”</h3>
+<p>光背定义容易忘，我们动手算两道题，把里面的门道摸透。</p>
+<p><strong>第一笔账：100 位采购经理投票，怎么算出 PMI 和荣枯线？</strong></p>
+<p>假设统计局调查了 <strong>100 家</strong>玩具厂和机械厂的采购经理，问他们：“11 月的新订单跟 10 月比（<strong>环比</strong>）怎么样？”投票结果如下：</p>
+<ul>
+<li>有 <strong>36 家</strong>回答：“订单变多了！”</li>
+<li>有 <strong>50 家</strong>回答：“跟上个月差不多，持平。”</li>
+<li>有 <strong>14 家</strong>回答：“订单变少了。”</li>
+</ul>
+<p>国际通用的扩散指数公式特别好记：<strong>PMI 单项得分 = 选“变多”的比例 + 选“持平”的比例 × 0.5</strong>。</p>
+<p>代入一算：36% + (50% × 0.5) = 36% + 25% = <strong>61%（过热扩张）</strong>！</p>
+<p>假如换一个月，选“变多”的只有 <strong>20 家</strong>，选“持平”的有 <strong>56 家</strong>，选“变少”的有 <strong>24 家</strong>：</p>
+<p>得分 = 20% + (56% × 0.5) = 20% + 28% = <strong>48%</strong> —— 因为选变少（24 家）比选变多（20 家）多了 4 家，算出来的数字立刻掉到了 <strong>50% 荣枯线</strong>以下！只要“变多”和“变少”的家数完全相等（比如各 20 家、60 家持平），20% + 30% 就分毫不差等于 <strong>50%</strong>。这就是为什么 50% 天然是<strong>荣枯线</strong>！</p>
+<p><strong>第二笔账：同样有 1,000 万存款，M1 和 M2 怎么暴露老板的真实心思？</strong></p>
+<p>假设工业园里有 10 家家具厂，账上合计躺着 <strong>1,000 万元</strong>银行存款（全部计入 <strong>M2</strong> 总池子）：</p>
+<ul>
+<li><strong>情景 A（生意红火期）</strong>：老板们看订单排满，准备下周就买木材招工人，于是把 <strong>700 万元</strong>放在随时能划走的<strong>活期存款</strong>里，只留 <strong>300 万元</strong>存一年期<strong>定期存款</strong>。此时园区里：<strong>M1 = 700 万，M2 = 1,000 万</strong>，活钱占比高达 <strong>70%</strong>，钱在飞速流转创造 <strong>GDP</strong>。</li>
+<li><strong>情景 B（观望保守期）</strong>：半年后<strong>央行</strong>降息放水，园区总存款（<strong>M2</strong>）增加到了 <strong>1,100 万元</strong>（同比涨了 <strong>+10%</strong>）；但老板们觉得家具不好卖，不敢进货扩建，留着活期利息才 0.1% 太亏，干脆把大量活期转成了 <strong>定期存款</strong>！现在账上只留 <strong>400 万元</strong>活期发基本工资，其余 <strong>700 万元</strong>全锁进了定期。</li>
+</ul>
+<p>你算一算发生了什么神奇的事：</p>
+<p><strong>M2</strong> 从 1,000 万涨到 1,100 万（<strong>同比 +10%</strong>），看起来池子里的水变多了；但代表活钱的 <strong>M1</strong> 却从 700 万掉到了 400 万（<strong>同比暴跌 −42.9%</strong>）！</p>
+<p>财经新闻里常说的<strong>“M1 与 M2 剪刀差扩大”</strong>或者<strong>“资金空转/存款定期化”</strong>，脱掉马甲就是这么简单的一笔账：<strong>M2 高说明社会上并不缺钱（流动性总量够），但 M1 低说明大家宁可吃微薄的定期利息也不愿拿钱出来做生意和买大件！</strong> 反过来，哪天你看到 <strong>M1</strong> 同比增速开始掉头向上追赶 <strong>M2</strong>，就说明企业和居民重新把定期取出来干活花钱了，经济活力正在真正在线苏醒。</p>
+<h3>真实世界的历史例子：读懂两次轰动市场的宏观数据</h3>
+<p><strong>例子一：2020 年 2–3 月中国制造业 PMI 从 35.7% 跳回 52.0% 的“环比秘密”</strong></p>
+<p>2020 年 2 月底，国家统计局公布 2 月中国制造业 <strong>PMI</strong> 仅为 <strong>35.7%</strong>，创下有统计以来的历史最低值——当时全国居家防疫，绝大部分工厂跟 1 月相比处于停工状态。</p>
+<p>到了 2020 年 3 月 31 日，3 月制造业 <strong>PMI</strong> 一公布，直接跳升到了 <strong>52.0%</strong>，重回 <strong>50% 荣枯线</strong>上方！当时很多刚接触财经的读者一脸懵：“我路过工业区看到不少工厂才恢复了七八成产能，还没完全回到去年底的热闹劲儿，怎么 PMI 已经超过 50% 算扩张了？”</p>
+<p>国家统计局当天专门发文科普了核心原因：<strong>PMI 是一个环比指标，比的是 3 月和 2 月！</strong> 哪怕一家工厂去年底每天产 100 台机器，2 月停工产 0 台，3 月复工每天产 70 台——虽然 70 台跟去年底（<strong>同比</strong>）比还少了 30%，但跟 2 月的 0 台（<strong>环比</strong>）比却是实打实的大幅改善！超过一半的企业 3 月比 2 月开工多，PMI 自然跃上 52.0%。弄懂这一课，以后看 PMI 再也不会把“比上个月好转”误读成“已经创出历史最高产量”。</p>
+<p><strong>例子二：2024 年中国 M2 站上 300 万亿元与 2025 年 M1 统计口径升级</strong></p>
+<p>2024 年 3 月末，<strong>央行</strong>公布的金融统计数据显示，中国广义货币 <strong>M2</strong> 余额历史性突破 <strong>300 万亿元</strong>大关（同比增长 <strong>8.3%</strong>），全年<strong>社会融资规模</strong>增量也超过 <strong>32 万亿元</strong>。但整个 2024 年中，旧统计口径下的 <strong>M1</strong> 同比增速却连续几个月出现负值（一度低至 −7% 左右），引发市场热议。</p>
+<p>里面既有刚算过的“企业和居民把活期转成<strong>定期存款</strong>（以及挪去买第 4 天要学的理财产品）”的真实行为变化，也有老统计规则跟不上时代的原因——几十年前老百姓发工资领现金，现金算在旧 M1 里；而今天大家工资一发下来全放在个人银行卡活期和微信零钱、支付宝余额里随时扫码买菜，旧规则却只算企业活期、不算个人活期和微信支付宝零钱！</p>
+<p>为此，中国<strong>央行</strong>正式宣布自 <strong>2025 年 1 月</strong>起启用修订后的新 <strong>M1</strong> 口径，把<strong>个人活期存款</strong>和<strong>非银行支付机构客户备付金</strong>（微信零钱、支付宝余额等）一并纳入 <strong>M1</strong>。修订后，M1 更贴切地反映了今天移动支付时代全社会真正的“即时购买活钱”。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“M2 都超过 300 万亿、比 GDP（130 多万亿）高两倍多了，肯定是钱印太多马上要大通胀！”</strong></li>
+</ul>
+<p>别把“存量池子”和“一年流水”混为一谈！<strong>GDP</strong> 是“今年一年新赚的流水”，而 <strong>M2</strong> 是几十年来全社会攒下来的“历年存款总余额”。就像一个勤俭持家的家庭，夫妻俩一年工资收入（好比 GDP）是 20 万元，但家里存折上攒了十年的总存款（好比 M2）有 50 万元，这在爱储蓄、企业融资主要靠银行存贷款（而不是直接去股市发股）的中国非常正常。只要钱大头锁在<strong>定期存款</strong>里慢慢转，物价（<strong>CPI</strong>）甚至可能很温和。</p>
+<ul>
+<li><strong>误解二：“社融某个月比上个月少了一半，说明经济突然垮了！”</strong></li>
+</ul>
+<p>看<strong>社会融资规模</strong>千万注意季节性！银行习惯在每年 <strong>1 月（开门红）</strong>、3 月、6 月集中冲贷款业绩，到了 2 月（春节）、4 月、7 月、10 月天然是信贷小月，<strong>环比</strong>大跌三五成是每年雷打不动的常态。所以看<strong>社融</strong>高低，核心要看<strong>同比</strong>（今年 4 月跟去年 4 月比是多借了还是少借了），看 <strong>PMI</strong> 才主要看它跟 50% <strong>荣枯线</strong>的<strong>环比</strong>位置。</p>
+<ul>
+<li><strong>误解三：“PMI 51% 比 PMI 53% 低，说明经济在萎缩。”</strong></li>
+</ul>
+<p>错！只要还在 <strong>50% 荣枯线</strong>上方，53% 变成 51% 意思是<strong>“还在继续扩张变好，只是扩张的步伐比上个月稍微慢了一点点”</strong>；只有跌破 50%，才叫整体比上个月收缩。</p>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>环比</td><td>跟紧挨着的上一个月或上一季度比，能最灵敏地捕捉短期冷暖拐点</td></tr>
+<tr><td>PMI</td><td>采购经理指数，每月调查企业订单生产比上月变好还是变差的经济先行温度计</td></tr>
+<tr><td>荣枯线</td><td>PMI 的 50% 分界线，高于 50% 代表整体环比扩张，低于 50% 代表整体环比收缩</td></tr>
+<tr><td>社会融资规模</td><td>实体经济（企业和居民）一定时期内从金融体系借到和筹到的新增资金总额</td></tr>
+<tr><td>M1与M2</td><td>M1 是随时准备花掉的现金与活期活钱；M2 是 M1 加上定期存款等全社会货币总池子</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<ol>
+<li><strong>查一次真实的 PMI 温度</strong>：打开手机浏览器搜索“国家统计局 采购经理指数”，点进最新一个月的统计局官方解读页，看一眼当月<strong>制造业 PMI</strong> 在 <strong>50% 荣枯线</strong>上方还是下方，再顺手瞄一眼里面的“新订单指数”。</li>
+<li><strong>对号入座你的 M1 与 M2</strong>：盘点一下你今天自己名下的钱——放在微信零钱、支付宝余额和银行卡<strong>活期存款</strong>里的钱（现在都属于新口径 <strong>M1</strong>）有多少？锁在银行<strong>定期存款</strong>里的钱（只算进 <strong>M2</strong>）又有多少？感受一下你自己的“活钱占比”。</li>
+<li><strong>社融同比小核验</strong>：浏览器搜索“中国人民银行 社会融资规模存量 增量”，打开央行官网最新一期的金融统计数据报告，看一眼里面写的是跟上月比还是<strong>同比</strong>多增/少增，验证今天学到的看数方法。</li>
+</ol>
+<h3>间隔复习题（第 3 天）</h3>
+<blockquote>
+<p>说明：间隔复习严格按 <strong>1 天前、3 天前、7 天前</strong> 抽取考点。今天是第 3 天，抽取 <strong>1 天前（第 2 天）</strong> 核心考点并串联第 1 天基础与今日新词（明天第 4 天起将正式开启“3 天前”跨周期抽查）：</p>
+</blockquote>
+<ol>
+<li><strong>【1 天前 · 货币乘数与货币政策】</strong> 假设法定<strong>存款准备金</strong>比例为 <strong>8%</strong>，<strong>央行</strong>投放 <strong>500 亿元基础货币</strong>，理论上银行体系最多能派生出多少亿元存款？如果经济进入衰退期，央行实施宽松<strong>货币政策</strong>，通常会怎样调整准备金比例和基准<strong>利率</strong>？</li>
+<li><strong>【1 天前 · LPR 与估值跷跷板】</strong> 当市场上几乎零违约风险的基准收益率——<strong>无风险利率</strong>大幅上升时，按照<strong>估值跷跷板</strong>规律，原本每年固定赚 10 万元的商铺或奶茶店，大家愿意为它出的合理买价会变贵还是变便宜？</li>
+<li><strong>【第 1 天联动 + 今日 · 名义与实际】</strong> 某国今年按收银台现价算出的<strong>名义 GDP</strong> 增长了 <strong>8%</strong>，但当年物价飞涨（整体物价水平上涨了 <strong>6%</strong>）。请问该国今年真正多生产出商品和服务的<strong>实际 GDP</strong> 增速大约接近多少？</li>
+<li><strong>【今日巩固 · PMI 环比陷阱】</strong> 某行业 4 月份制造业 <strong>PMI</strong> 从 3 月的 <strong>47.0%</strong> 回升到了 <strong>49.2%</strong>；到了 5 月份进一步升到了 <strong>50.8%</strong>。请问 4 月份和 5 月份该行业分别处于扩张还是收缩状态？</li>
+</ol>
+<p><em>(参考答案：1. 理论最大货币乘数 = 1 ÷ 8% = 12.5 倍，最多派生 500 × 12.5 = 6,250 亿元存款；衰退期央行通常会<strong>降准</strong>、<strong>降息</strong>以降低全社会<strong>融资成本</strong>；2. 变便宜，无风险利率翘高会把风险资产合理估值往下压；3. 实际 GDP 增速约等于 8% − 6% ≈ 2% 左右，账面增长大头来自通货膨胀涨价；4. 4 月份 49.2% 仍低于 50% <strong>荣枯线</strong>，说明整体仍在环比收缩只是收缩幅度收窄；5 月份 50.8% 站上荣枯线，正式转为环比扩张。)</em></p>
+<h3>明日预告</h3>
+<p>前三天我们打通了钱的规律、银行利率和宏观大盘。从明天（第 4 天）开始，我们正式拿起普通人触手可及的<strong>第一件实战理财工具</strong>！</p>
+<p><strong>第 4 天｜第一件理财工具：基金、余额宝与银行理财</strong></p>
+<ul>
+<li><strong>模块一</strong>：基金是什么——把钱交给<strong>基金管理人</strong>，万一基金公司倒闭跑路了，你的钱会被卷走吗？（揭秘<strong>托管银行</strong>隔离制度与<strong>单位净值</strong>算法）</li>
+<li><strong>模块二</strong>：货币基金——每天都在用的余额宝、零钱通到底拿你的钱去买什么了？<strong>七日年化收益率</strong>和<strong>万份收益</strong>哪个才代表今天真正揣进兜里的钱？</li>
+<li><strong>模块三</strong>：银行理财 vs 公募基金——<strong>打破刚兑</strong>实行<strong>净值化</strong>之后，为什么连银行卖的 R2 稳健理财也会阶段性<strong>破净</strong>亏本金？风险等级 <strong>R1–R5</strong> 怎么一眼对上自己的<strong>风险承受能力</strong>？</li>
+</ul>
+</article>
+<nav class="pager">
+  <a href="day_02.html">← 上一课（第 2 天）</a>
+  <a href="day_04.html">下一课（第 4 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜GDP与经济增长：GDP怎么算、三驾马车、增速意味着什么</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜经济周期：繁荣、过热、衰退、复苏</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜读懂宏观新闻：PMI、失业率、社融这几个常见数字</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>
