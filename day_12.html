@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 12 天｜实操课：手把手看懂一只基金的详情页与季报</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_12">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 12 天｜实操课：手把手看懂一只基金的详情页与季报</h1>
+<div class="meta-strip">
+  <span>📝 约 9,279 字</span>
+  <span>⏱ 预计 27 分钟</span>
+  <span>📑 共 5 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<blockquote>
+<p><strong>今日导读</strong>：今天是周日，除了正课的三个模块，文末附有一份<strong>本周市场动态与延伸阅读周报</strong>，严格只用我们已经学过的词来拆解最近一周的真实市场波动。</p>
+</blockquote>
+<p>昨天你拆开了主动基金的费用。申购费、赎回费、管理费、托管费，一层层扒下来，你知道了钱在哪儿被扣走。但费用只回答“成本多少”，没回答“这只基金到底买了什么、赚得稳不稳”。</p>
+<p>打开任何一只基金的详情页，满屏都是数字。单位净值 1.38、累计净值 3.02、近三年年化 11.6%、最大回撤 -32%。它们各说各的，你却不知道哪个该信。今天的任务，就是把这些数字挨个问一遍：你从哪儿来，你在替谁说话。</p>
+<ul>
+<li><strong>模块一</strong>：把详情页每一栏拆开。单位净值和累计净值差在哪，复权单位净值为什么才是你真正拿到手的收益，成立年限、任职回报、业绩比较基准各自在提示什么。</li>
+<li><strong>模块二</strong>：用四个指标给基金做体检。年化收益看着漂亮，最大回撤告诉你最难受的时候亏多少，年化波动率量它的心跳有多乱，夏普比率把收益和波动放在一起算性价比。</li>
+<li><strong>模块三</strong>：翻到季报那一页。前十大重仓股占了多大比重，行业集中度是不是押在一个赛道上，股票仓位是八成还是六成，基金经理那段小作文该信几分。</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜基金详情页逐项拆解：单位净值、累计净值、复权净值、成立年限</h2>
+<p>发工资那天晚上，你打开手机银行，点进一只基金。页面上排着一串数字：单位净值 1.2340，累计净值 3.4560，复权单位净值 4.7890。再往下：任职回报 68.20%。业绩比较基准一栏写着两条指数按比例相加。</p>
+<p>你学过单位净值：一份基金现在值多少钱。另外几个数字呢？</p>
+<p>同一只基金，为什么有四个“净值”和“回报”？单位净值 1.2，累计净值 3.4，页面写错了吗？你卖出时按哪个价格成交？分红拿到的钱，算不算收益？</p>
+<p>这些问题不弄懂，基金页面就像一张看不懂的体检单。今天用 10 万元、一次现金分红，把这几个数字的来路算清楚。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>累计净值</strong>：单位净值加上基金成立以来每份累计分红。它把分出去的钱加回来，记录基金从成立到今天一共赚过多少。它不是你现在卖一份能拿到的钱。</li>
+</ol>
+<ol>
+<li><strong>复权单位净值</strong>：假设每次现金分红都立刻按当天净值再买入基金份额，最后一份基金值多少钱。它把“分红再投资”的复利算进去。看长期真实收益，复权净值更贴近持有人的体验。</li>
+</ol>
+<ol>
+<li><strong>任职回报</strong>：某位基金经理从上任到离任，或到当前，这只基金涨了多少。它只算这个人的任期，不把上任前的涨幅算进去。基金经理（替基金买卖股票和债券的负责人）。</li>
+</ol>
+<ol>
+<li><strong>业绩比较基准</strong>：基金合同里写好的“及格线”。基金合同（基金成立时写清楚规则的法律文件）。常见写法是几条指数收益率按比例相加。基金跑赢它，说明完成了合同里的基本任务；跑输它，说明这段时间不如这条线。它是尺子，不是收益承诺。这是简化模型。</li>
+</ol>
+<h3>算一笔账：10万元、一次分红，四个数字怎么分叉</h3>
+<p><strong>第一步，买入。</strong> 2026 年 1 月，你拿出 10 万元买一只基金。当天单位净值 1.0000 元。10 万元 ÷ 1.0000 元 = 10 万份。你持有 10 万份基金份额。</p>
+<p><strong>第二步，第一年末上涨。</strong> 单位净值从 1.0000 元涨到 1.2000 元。你的账户市值 = 10 万份 × 1.2000 元 = 12 万元。账面赚 2 万元。</p>
+<p><strong>第三步，现金分红与除息。</strong> 基金每份现金分红 0.10 元。你持有 10 万份，拿到现金 = 10 万份 × 0.10 元 = 1 万元。分红要从单位净值里扣掉，这叫除息。除息后单位净值 = 1.2000 元 - 0.1000 元 = 1.1000 元。</p>
+<p>此时累计净值 = 单位净值 1.1000 元 + 累计每份分红 0.1000 元 = 1.2000 元。你的总资产 = 10 万份 × 1.1000 元 + 现金 1 万元 = 11 万元 + 1 万元 = 12 万元。一分没少。</p>
+<p><strong>第四步，分红再投资。</strong> 你把 1 万元现金分红按除息后净值 1.1000 元再买入。新增份额 = 1 万元 ÷ 1.1000 元 = 9090.91 份。总份额 = 100000 份 + 9090.91 份 = 109090.91 份。总资产 = 109090.91 份 × 1.1000 元 = 12 万元。</p>
+<p><strong>第五步，第二年末继续涨。</strong> 单位净值从 1.1000 元涨到 1.3200 元，涨幅 20%。</p>
+<p>拿现金分红不再投的人：总资产 = 10 万份 × 1.3200 元 + 1 万元现金 = 13.2 万元 + 1 万元 = 14.2 万元。</p>
+<p>把分红再投资的人：总资产 = 109090.91 份 × 1.3200 元 = 14.4 万元。两者相差 2000 元。</p>
+<p>此时累计净值 = 1.3200 元 + 0.1000 元 = 1.4200 元。用累计净值算总回报 =（1.4200 - 1.0000）÷ 1.0000 = 42%。</p>
+<p>复权单位净值 = 14.4 万元 ÷ 10 万份 = 1.4400 元。用复权净值算总回报 =（1.4400 - 1.0000）÷ 1.0000 = 44%。多出的 2 个百分点，来自 1 万元分红再投资后多赚的 2000 元。</p>
+<p><strong>第六步，看业绩比较基准。</strong> 假设基金合同写：沪深300指数收益率 × 80% + 债券指数收益率 × 20%。债券指数（跟踪一篮子债券价格的指数）。某年沪深300跌 10%，债券指数涨 3%。基准收益 = 80% ×（-10%）+ 20% × 3% = -8% + 0.6% = -7.4%。基金实际跌 5%，跑赢基准 2.4 个百分点。</p>
+<p><strong>第七步，看任职回报。</strong> 基金经理上任时复权净值 1.0000 元，三年后 1.6000 元。任职回报 =（1.6000 - 1.0000）÷ 1.0000 = 60%。年化收益率 =（1.6）^(1/3) - 1 ≈ 16.96%。</p>
+<h3>真实世界的历史例子：王亚伟的约12倍与麦哲伦的约27倍</h3>
+<p>第一个例子在中国。华夏大盘精选混合（000011）2004 年 8 月成立。王亚伟 2005 年 12 月 31 日接手，2012 年 5 月 4 日离任。公开资料常见的口径：任职回报约 1198.91%，也就是约 12 倍；年化约 49.8%。</p>
+<p>这段时间基金多次现金分红。分红当天，单位净值下调。累计净值把每份分红加回来，所以单位净值看起来低，累计净值保留历史记录。持有人若把分红再投资，实际收益看复权净值。页面上的任职回报通常按复权口径算，约 12 倍。只看单位净值，会漏掉分红再投资的那一段。</p>
+<p>第二个例子在美国。彼得·林奇 1977 年接管富达麦哲伦基金，1990 年离任。13 年任职回报约 2700%，约 27 倍，年化约 29.2%。基金资产从约 2000 万美元增长到约 140 亿美元。</p>
+<p>麦哲伦基金也多次分红。单位净值被分红压低，复权净值把分红再买入。27 倍是复权口径下的任期成绩。拿它当尺子看，任职回报只属于那 13 年，也只属于那位基金经理的任期。后来的持有人，拿到的是后来的净值变化。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“累计净值就是我能拿到的钱。”</strong> 累计净值是历史记录，卖出价看单位净值。上面的例子里，第二年末单位净值 1.3200 元，累计净值 1.4200 元。你卖一份按 1.3200 元成交，不是 1.4200 元。另外 0.1000 元已经作为现金分红给过你。累计净值高，说明历史分红多或历史赚得多，不表示现在一份能卖那么多钱。</li>
+</ul>
+<ul>
+<li><strong>误解二：“复权净值高，说明基金现在贵，不能买。”</strong> 复权净值是历史收益的温度计，不是报价。例子里复权净值 1.4400 元，你实际买入按单位净值 1.3200 元。复权净值 1.4400 元来自“分红再投资”的假设。基金贵不贵，看它持有的资产、管理费、托管费和风险，不看净值数字大小。</li>
+</ul>
+<ul>
+<li><strong>误解三：“任职回报高，我买入后也能赚这么多。”</strong> 任职回报只算某位基金经理的任期。王亚伟 2012 年离任，后来的持有人不享受他的任职回报。还要拿业绩比较基准对照：若任职回报 60%，同期基准涨 80%，其实跑输基准 20 个百分点。任职回报是过去的任期成绩，不是你未来的收益。</li>
+</ul>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>累计净值</td><td>单位净值加上成立以来每份累计分红，记录历史总成绩，卖出仍按单位净值。</td></tr>
+<tr><td>复权单位净值</td><td>假设每次分红都按当天净值再买入份额，算出的净值，看长期真实收益。</td></tr>
+<tr><td>任职回报</td><td>某位基金经理任期内基金涨跌多少，只算他任内，离任后与他无关。</td></tr>
+<tr><td>业绩比较基准</td><td>基金合同写好的及格线，通常由几条指数收益率按比例相加组成。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜四个核心体检指标：年化收益、最大回撤、年化波动率、夏普比率</h2>
+<p>2026 年 12 月，年终奖到账。你去银行，理财经理递来两张纸。第一只基金，过去 3 年年化收益率 12%。第二只基金，过去 3 年年化收益率也是 12%。他说，两只都一样好，你随便挑一只。</p>
+<p>你回家打开手机银行，把两只基金的净值曲线调出来看。第一只像郊区的柏油路，慢慢往上走。第二只像过山车，先冲到 15 万，再摔到 11.2 万，然后又爬回 14 万。同样 10 万本金，同样 3 年赚 40.5%，你的感受完全不一样。</p>
+<p>问题来了。年化收益率只有一个数字，它把三年的路拉直成一条线。可钱是一天一天过来的，你会在最难受的那天想卖。所以光看收益不够。今天讲四个指标，把一条曲线的“颠不颠、摔多深、摔完多久能爬起来、值不值”全算清楚。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>年化波动率</strong>：衡量这只基金“平时抖得有多厉害”。算法是把每个月的涨跌幅，跟月平均涨跌幅比一比，差多少、平方、平均、开根号，得到一个“月抖动幅度”，再乘 3.46 折算成一整年。数字越大，车越颠。10% 算平稳，20% 算颠簸，30% 以上属于坐海盗船。</li>
+</ol>
+<ol>
+<li><strong>夏普比率</strong>：衡量“每承担 1 份波动，换来多少超出无风险利率的收益”。公式是（年化收益率 − 无风险利率）÷ 年化波动率。它回答一句话：这钱赚得辛苦不辛苦。数值越高，说明同样的颠簸换来的收益越多。</li>
+</ol>
+<ol>
+<li><strong>卡玛比率</strong>：年化收益率 ÷ 最大回撤。它专门盯“最惨的那一次”。夏普看平时的抖动，卡玛看极端的深坑。数值 1 以上算合格，2 以上算优秀。它回答：挨最狠的一刀，能换回多少肉。</li>
+</ol>
+<ol>
+<li><strong>回撤修复期</strong>：从最低点涨回上一个最高点，花了多长时间。注意，是涨回“前高”，不是涨回本金。这是最熬人的一个指标。数字以月或年计，越长，你越可能在半路放弃。</li>
+</ol>
+<h3>算一笔账：10 万元、两只基金、六个步骤</h3>
+<p>假设小王 2023 年底拿 10 万元，纠结买 A 还是买 B。两只基金过去 3 年年化收益率都是 12%，10 万 × 1.12 × 1.12 × 1.12 ≈ 14.05 万元。这一步两只打平。</p>
+<p><strong>第一步：算年化波动率。</strong></p>
+<p>先看 A 最近 6 个月的月度涨跌：+4%、−1%、+3%、0%、+2%、−2%。月平均 = （4−1+3+0+2−2）÷ 6 = 1%。</p>
+<p>每月跟 1% 的差：+3、−2、+2、−1、+1、−3。平方：9、4、4、1、1、9，合计 28。28 ÷ 6 ≈ 4.67。开根号 ≈ 2.16%。这是月波动率。年化 = 2.16% × 3.46 ≈ 7.5%。</p>
+<p>再看 B：+9%、−6%、+7%、−3%、+2%、−3%，月平均同样是 1%。差值：+8、−7、+6、−4、+1、−4。平方：64、49、36、16、1、16，合计 182。182 ÷ 6 ≈ 30.33。开根号 ≈ 5.51%。年化 = 5.51% × 3.46 ≈ 19.1%。</p>
+<p>两只基金月平均收益一样，年化波动率一个 7.5%，一个 19.1%，差 2.5 倍。</p>
+<p><strong>第二步：算最大回撤。</strong></p>
+<p>A 三年里从最高 11.5 万跌到 10.7 万，跌 0.8 万。最大回撤 = 0.8 ÷ 11.5 ≈ 7.0%。</p>
+<p>B 从最高 15.0 万跌到 11.2 万，跌 3.8 万。最大回撤 = 3.8 ÷ 15.0 ≈ 25%。</p>
+<p>同样赚 4.05 万，A 最惨时账户缩水 7%，B 缩水 25%。</p>
+<p><strong>第三步：算回撤修复期。</strong></p>
+<p>A 从 10.7 万涨回 11.5 万，用了 9 个月。B 从 11.2 万往上涨，到 2026 年 12 月还没回到 15.0 万，修复期已超过 20 个月，且仍未结束。</p>
+<p><strong>第四步：算夏普比率。</strong> 假设无风险利率 2%，也就是一年期定存大致水平。</p>
+<p>A：（12% − 2%）÷ 7.5% = 10 ÷ 7.5 ≈ 1.33。</p>
+<p>B：（12% − 2%）÷ 19.1% = 10 ÷ 19.1 ≈ 0.52。</p>
+<p>A 每颠 1 个单位换 1.33 份超额收益，B 只换到 0.52 份。</p>
+<p><strong>第五步：算卡玛比率。</strong></p>
+<p>A：12% ÷ 7.0% ≈ 1.71。</p>
+<p>B：12% ÷ 25% = 0.48。</p>
+<p>A 挨 1 块钱的坑换 1.71 块年收益，B 只换 0.48 块。</p>
+<p><strong>第六步：换成钱感受一下。</strong></p>
+<p>B 从 15 万跌到 11.2 万那半年，账面少了 3.8 万，相当于小王 8 个月工资。他老婆问“钱呢”，他答不上来。A 最惨时少 8000 元，一顿年夜饭的抱怨就过去了。</p>
+<p>六个数字摆齐：年化 12% 打平，波动率 7.5% 对 19.1%，最大回撤 7.0% 对 25%，修复期 9 个月对 20 个月以上，夏普 1.33 对 0.52，卡玛 1.71 对 0.48。选谁，不用别人教。这是简化模型，真实数据要按日净值算，但逻辑一样。</p>
+<h3>真实世界的历史例子：两次大坑，两种修复期</h3>
+<p><strong>例一：标普 500，2007 到 2013 年，美国。</strong></p>
+<p>2007 年 10 月 9 日，标普 500 收在 1565.15 点。之后金融危机爆发，2009 年 3 月 9 日跌到 676.53 点。最大回撤 = （676.53 − 1565.15）÷ 1565.15 ≈ −56.8%。</p>
+<p>跌了一半多。更关键的是修复期：标普 500 直到 2013 年 3 月 28 日才重新收上 1565 点，收在 1569.19 点。从 2007 年 10 月算起，5 年 5 个多月，约 65 个月。</p>
+<p>这 5 年半里，年化收益率是负数，波动率在 2008 年秋天冲到极高位置，夏普比率算出来是负的，卡玛比率也难看。但这只指数后来的长期年化收益率仍在 10% 附近。指标的用途在这里显出来：它不是判断好坏，而是告诉你“这段路要坐多久”。扛不住 65 个月的人，拿不到后面的收益。</p>
+<p><strong>例二：上证综指，2007 年至今，中国。</strong></p>
+<p>2007 年 10 月 16 日，上证综指盘中最高 6124.04 点。2008 年 10 月 28 日，盘中最低 1664.93 点。最大回撤 = （1664.93 − 6124.04）÷ 6124.04 ≈ −72.8%。</p>
+<p>修复期呢？到 2026 年 12 月，上证综指仍未回到 6124 点。从 2007 年 10 月算起，已超过 19 年，修复期还在继续。</p>
+<p>同样是一次泡沫破裂，美国的修复期 65 个月，中国的修复期 19 年以上。差别不在“跌多少”，而在“爬多久”。回撤修复期这个指标，就是给这种差别量尺寸的。看到一只基金宣传“长期年化 15%”，你得追问一句：它中间最深的那一刀，花了多久才补上？</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“年化收益率一样，两只基金就一样好，随便挑。”</strong></li>
+</ul>
+<p>上面 A 和 B 都是 12%，但 B 中途让你从 15 万缩到 11.2 万。如果你在孩子交学费那个月需要用钱，你得在坑底卖出，实际收益被砍掉一大块。年化收益率假设你从头拿到尾，一天不动。真实的人做不到。所以还得看波动率、最大回撤和修复期。</p>
+<ul>
+<li><strong>误解二：“波动率 20%，最多也就亏 20%。”</strong></li>
+</ul>
+<p>错。波动率量的是“平时抖动的平均幅度”，最大回撤量的是“最极端那一次”。B 的年化波动率 19.1%，最大回撤 25%。标普 500 长期年化波动率大致在 15% 到 20% 这个量级，2008 年照样回撤 56.8%。平均值管不住极端值，这两个数字要一起看。</p>
+<ul>
+<li><strong>误解三：“跌下去别卖，拿着总会涨回来。”</strong></li>
+</ul>
+<p>涨回来需要时间，而时间是有限资源。上证综指从 2007 年 10 月至今没回到 6124 点，19 年过去了。一个人 40 岁买入，59 岁还没等到修复。这不是说不要长期投资，而是说：买入前要看清这只基金的历史最大回撤和修复期，确认自己在这段时间内不会被迫卖出。看不清楚，就不要把急用的钱放进去。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>年化波动率</td><td>把每月涨跌的平均抖动幅度折算成一整年，数字越大车越颠。</td></tr>
+<tr><td>夏普比率</td><td>每承担 1 份波动，换来多少超出无风险利率的收益。</td></tr>
+<tr><td>卡玛比率</td><td>年化收益率除以最大回撤，衡量挨最狠一刀能换多少肉。</td></tr>
+<tr><td>回撤修复期</td><td>从最低点涨回上一个最高点花的时间，越长越熬人。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜看懂基金季报：前十大重仓股、行业集中度、股票仓位与基金经理小作文</h2>
+<p>你买了一只主动权益基金，手机 App 上每天跳出一个净值。涨了，你高兴；跌了，你骂两句。可你有没有想过：这只基金到底买了什么？为什么今天涨 1.8%，明天跌 2.3%？</p>
+<p>很多人买基金三年，从来没打开过基金季报。他们看排行榜买，看大 V 推荐买，看名字好听买。结果基金经理悄悄换了人，重仓股从白酒换成了半导体，他们还蒙在鼓里。</p>
+<p>基金季报就是基金经理每季度交上来的一份“购物小票＋体检报告”。它告诉你：钱买了哪些股票、每个股票占多少、总共几成资金放在股市里、基金经理自己怎么解释这一季的操作。这份东西不收费，在基金公司官网和销售平台上都能下载。</p>
+<p>看懂它，你就能回答一个最要紧的问题：我买的这只基金，跟我以为的一样吗？</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>基金季报</strong>：公募基金每三个月必须公开的一份定期报告。一年四份，分别对应一季报、二季报、三季报、年报。里面写明期末基金资产有多少、买了哪些股票和债券、各占多少比例、基金经理的运作说明。它是“事后记录”，不是实时持仓，披露的股票明细是季度最后一天的快照，等你看到时已经过去十几天到一个月。</li>
+</ol>
+<ol>
+<li><strong>前十大重仓股</strong>：季报里必须列出的、占基金资产净值比例最大的十只股票。按占比从大到小排。一只基金可能持有八十只股票，但季报只强制披露前十名。这十只股票通常决定了基金大半的涨跌脾气。</li>
+</ol>
+<ol>
+<li><strong>持仓集中度</strong>：前十大重仓股合计占基金资产的比例。这个数字直接告诉你基金的“鸡蛋放在几个篮子里”。前十合计占 30%，说明持仓分散；占 70%，说明高度集中，涨起来猛，跌起来也猛。行业层面也看集中度——前十大里八只是半导体，那就是行业集中。</li>
+</ol>
+<ol>
+<li><strong>股票仓位</strong>：基金总资产中，投向股票市场的钱占多少比例。一只偏股混合型基金，股票仓位 85%，意思是 100 元基金资产里有 85 元买了股票，剩下 15 元是债券、现金等。仓位越高，跟股市绑得越紧。季报里还会写“仓位上限”和“仓位下限”，比如合同约定股票仓位 60%～95%，那基金经理只能在笼子里跳舞。</li>
+</ol>
+<h3>算一笔账：10 万元买基金，季报上的数字怎么落到你身上</h3>
+<p>假设你在 2026 年 9 月底拿出 10 万元，买了一只主动权益基金。到了 10 月下旬，三季报出来了。我们一步步拆。</p>
+<p><strong>第一步：看规模和份额，算出你的占比。</strong></p>
+<p>季报显示：这只基金期末总资产 20 亿元，总份额 16 亿份，单位净值 1.25 元。你持有 8 万份，市值 8 万 × 1.25 = 10 万元。你占这只基金总份额的 8 万 ÷ 16 亿 = 0.005%。这个占比很小，但每一分钱的盈亏你都要按这个比例承担。</p>
+<p><strong>第二步：看股票仓位，算多少钱在股市里。</strong></p>
+<p>季报写：股票市值 17 亿元，占总资产 20 亿元的 85%。这 85% 就是股票仓位。你的 10 万元里，10 万 × 85% = 8.5 万元实际买了股票，剩下 1.5 万元在债券和现金里。</p>
+<p>如果下个季度股市涨 10%，债券现金不动，你的基金资产大约涨 8.5 万 × 10% = 8500 元，收益率 8.5%。股票仓位把股市涨跌打了个 85 折。反过来，股市跌 10%，你大约亏 8500 元。仓位是放大器，也是减震器。</p>
+<p><strong>第三步：看前十大重仓股，算集中度。</strong></p>
+<p>季报列出前十大重仓股，合计占基金资产净值 52%。这就是持仓集中度 52%。剩下 48% 分散在其他几十只股票和债券现金里。</p>
+<p>再看第一名：某半导体公司，占净值 9.8%。你的 10 万元里，有 10 万 × 9.8% = 9800 元压在这一只股票上。第二名占 7.2%，对应 7200 元。前十名加起来占 52%，对应 5.2 万元。也就是说，你这 10 万元里，超过一半的涨跌由这十家公司决定。</p>
+<p><strong>第四步：估算单一股票的冲击。</strong></p>
+<p>假设季报发布后，第一名那只半导体股票某天跌了 10%，其他持仓全不动。你的基金净值大约跌 9.8% × 10% = 0.98%。10 万元亏约 980 元。如果这只股票占净值 20%（有些集中度极高的基金确实如此），同样跌 10%，你就亏 2000 元。这就是为什么集中度高的基金波动大——单一事件能砸出更深的坑。</p>
+<p><strong>第五步：看基金经理小作文，找前后一致性。</strong></p>
+<p>季报最后一节是“基金投资策略和运作分析”，俗称基金经理小作文。你要拿它跟上一季对比：他说看好高端制造，前十大里是不是真有高端制造？他说降低了仓位防御风险，股票仓位是不是从 90% 降到了 78%？说和做对不上，就是风格漂移的信号。</p>
+<p>算完这五步，你手里这张季报就不再是一堆数字，而是一张“你的钱到底在哪儿、冒多大险”的地图。</p>
+<h3>真实世界的历史例子：季报里藏着的两次教训</h3>
+<p><strong>例子一：2021 年一季度，张坤管理的易方达蓝筹精选。</strong></p>
+<p>这只基金在 2020 年因为重仓白酒股名声大噪，规模暴涨。2021 年一季报显示，基金总资产约 880 亿元，股票仓位约 93%，前十大重仓股合计占净值比例超过 75%，其中白酒股占了大头，单是泸州老窖、贵州茅台、五粮液、洋河股份四只白酒股合计就接近 40%。</p>
+<p>这就是典型的高持仓集中度＋高股票仓位。2021 年 2 月以后，白酒板块大幅回撤，这只基金净值从高点一度跌超 30%。很多基民是看 2020 年排行榜买进去的，买的时候根本没看季报，不知道自己买的是一只“半仓白酒”的基金。如果他们提前翻一眼季报，看到前十大里四只白酒、合计近 40%，就会明白：这不是一只均衡基金，这是一只押注消费龙头的基金。它涨得猛，跌得也不会客气。</p>
+<p><strong>例子二：2022 年，海外知名基金 ARK Innovation ETF（代码 ARKK）。</strong></p>
+<p>这只由凯茜·伍德管理的主动型 ETF，在 2020 年因为重仓特斯拉等成长股大涨，全年回报超过 150%，吸引大量资金。它的持仓高度集中在少数高估值成长股，前十大持仓常年占净资产 50% 以上，股票仓位接近满仓。2021 年 2 月见顶后，2022 年全年下跌约 67%。</p>
+<p>一个满仓、高集中度的成长风格组合，在利率上行、成长股估值收缩的环境里，跌幅被仓位和集中度双重放大。这不是说集中持仓一定错，而是说：你买它之前，得知道它的仓位和集中度有多高，能不能承受这种波动。季报和持仓披露就是给你这个信息的。</p>
+<p>两次教训指向同一件事：基金的名字、排行榜、宣传语都可能骗你，季报里的仓位和集中度不会。数字是冷的，但它诚实。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“前十大重仓股就是基金的全部持仓，看完前十就懂了。”</strong></li>
+</ul>
+<p>不对。季报只强制披露前十名。一只持有 80 只股票的基金，前十可能只占 40%，剩下 60% 你根本看不见。要看全部持仓，得等半年报和年报，那才披露完整股票明细。所以前十是“窥豹一斑”，不是全貌。判断集中度，得看前十合计占比这个数字本身。</p>
+<ul>
+<li><strong>误解二：“股票仓位 90% 的基金，风险肯定比仓位 60% 的大。”</strong></li>
+</ul>
+<p>不一定。仓位只是其中一个变量。如果 90% 仓位那只基金分散持有 100 只股票、前十大只占 25%，而 60% 仓位那只前十大占 70%、押注单一行业，后者的实际波动可能更大。仓位和持仓集中度要一起看。仓位决定“多少身家在水里”，集中度决定“水有多深、浪有多大”。</p>
+<ul>
+<li><strong>误解三：“基金经理小作文写得诚恳，就说明这只基金靠谱。”</strong></li>
+</ul>
+<p>小作文是自我陈述，不是业绩保证。要看的是“说做是否一致”：上一季说减仓防御，这一季股票仓位有没有降；说看好某个方向，前十大里有没有体现。文字可以漂亮，仓位数字和持仓名单骗不了人。把连续四个季度的季报并排看，风格漂移一目了然。</p>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>基金季报</td><td>公募基金每三个月必须公开的定期报告，写明规模、持仓、仓位和基金经理操作说明。</td></tr>
+<tr><td>前十大重仓股</td><td>季报强制披露的、占基金资产比例最大的十只股票，通常决定基金大半涨跌。</td></tr>
+<tr><td>持仓集中度</td><td>前十大重仓股合计占基金资产的比例，越高说明鸡蛋越集中在少数篮子里。</td></tr>
+<tr><td>股票仓位</td><td>基金总资产中投向股票的比例，仓位越高跟股市绑得越紧，涨跌被放大。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">本周市场动态与延伸阅读周报（截至 2026 年 12 月 13 日 · 周日特辑）</h2>
+<p>本周的主线只有一条：美联储又加息了。这是 2026 年最后一次利率决议，25 个基点。这条新闻传到国内，会经过三条管道进入你的钱包：存款利率、债券净值、股票估值。下面一条条拆。</p>
+<h3>一、美联储加息 25 个基点：你的存款利率和房贷利率，跟它隔着一层</h3>
+<p>先把事实摆清楚。公开报道显示，12 月 9 日美联储宣布加息 25 个基点，同时上调了利率预测。会上有人提到要盯住人工智能被滥用、扰乱金融体系的风险。也有报道说，这次决议顶着白宫的压力。市场当天的反应有点反常识：决议偏“鹰”，美股反而松了口气。</p>
+<p>为什么会这样？这就是<strong>预期差</strong>。</p>
+<p>市场怕的从来不是“加息”，而是“比我预想的更狠”。加息 25 个基点这件事，在决议前已经被交易得差不多了。真正让人紧张的是会后那张“点阵图”——一张委员们各自猜测未来利率走向的散点图（这是简化说法，本质是一份匿名投票式的利率预测汇总）。只要它没有比市场想的更凶，紧张情绪就释放了。</p>
+<p>那这跟中国有什么关系？关系是间接的，但真实存在。</p>
+<p>美联储加息，意味着美国的<strong>无风险利率</strong>往上走。无风险利率是全球资金的“地板价”。地板抬高了，钱就愿意往美国跑。对国内的影响，主要看两条：</p>
+<p>第一条，<strong>降息的空间被压缩</strong>。国内要<strong>降息</strong>，得看人民币汇率稳不稳。美国利率高，我们这边再往下压，两边的利差拉大，资金外流的压力就上来。所以美联储不松，我们<strong>降息</strong>的步子就会更谨慎。这直接影响你的<strong>存款</strong>收益，也影响<strong>LPR</strong>（贷款市场报价利率，银行给优质客户的贷款利率基准，第 6 天细讲）下调的节奏。</p>
+<p>第二条，<strong>融资成本</strong>。企业的<strong>融资成本</strong>下不来，扩张就慢，招聘就谨慎。这条链条长，但方向清楚。</p>
+<p>有人会问：美联储加息，我们的存款利率是不是马上跟着涨？不会。国内的<strong>存贷利差</strong>是银行的主要收入来源，<strong>存款利率</strong>由国内的<strong>货币政策</strong>和银行自己的<strong>流动性</strong>状况决定，不由美联储直接下指令。这是简化模型，但大方向不会错。</p>
+<p>一句话记住：美联储加息，不会让你的存款利息明天变多，但会让你等待的“下一次降息”来得更晚一些。</p>
+<h3>二、债券：加息预期抬头，久期长的债基先挨打</h3>
+<p>这一条，是本周最该被普通人看懂、却最容易被忽略的。</p>
+<p><strong>债券</strong>价格和<strong>利率</strong>是跷跷板的两头。利率往上，债券价格往下。这个关系叫<strong>债市跷跷板</strong>。</p>
+<p>原因不复杂。你手里有一张<strong>国债</strong>，<strong>票面利率</strong>是 3%。现在新发的国债给到 3.5%。别人要买你的旧债，凭什么接受 3%？只能压低价格，让<strong>到期收益率</strong>追到 3.5%。价格就是这么跌下来的。</p>
+<p>跌多少，看<strong>久期</strong>。久期可以理解成“这笔债的平均回本时间”，时间越长，对利率越敏感。同样是利率上行 0.25 个百分点，<strong>短债基金</strong>可能只抖一下，<strong>中长债基金</strong>的<strong>回撤</strong>会明显得多。</p>
+<p>这就是<strong>利率风险</strong>。它不是<strong>违约</strong>——<strong>国债</strong>的<strong>违约</strong>风险极低——它是价格波动带来的<strong>净值</strong>下跌。</p>
+<p>上周还有一个细节值得留意：美国方面在国债市场强制集中清算的规定生效前，启动了新的清算机构。这类制度变化不直接改利率，但它改的是市场的“管道”。管道一变，<strong>流动性</strong>的松紧就会变。对普通人的含义是：<strong>二手债券市场</strong>的买卖摩擦，长期看是在往标准化走。</p>
+<p>放到你的账户上看：</p>
+<ul>
+<li>你买的<strong>货币基金</strong>，<strong>七日年化收益率</strong>和<strong>万份收益</strong>会跟着短端利率走。美联储不松，国内的短端利率下行的空间就有限，<strong>货币基金</strong>的收益短期不至于再往下掉一大截。</li>
+<li>你买的<strong>短债基金</strong>，<strong>净值</strong>波动小，<strong>回撤修复期</strong>短，适合放<strong>活钱管理</strong>那一格。</li>
+<li>你买的<strong>中长债基金</strong>或<strong>二级债基</strong>，本周这类新闻出来，就要有心理准备：<strong>净值</strong>会有波动。<strong>净值化</strong>之后，<strong>破净</strong>不再是新闻，是常态。</li>
+</ul>
+<p>一句提醒：看债基，别只看<strong>单位净值</strong>涨了多少，要看<strong>最大回撤</strong>和<strong>回撤修复期</strong>。这两个数才告诉你，你扛不扛得住。</p>
+<h3>三、美股 23 小时交易上线：QDII 基金的溢价，普通人最容易踩的坑</h3>
+<p>本周另一条容易被低估的新闻：美股开启 23 小时交易。A 股和 <strong>QDII 基金</strong>都受影响。</p>
+<p>这不是交易时间的枝节问题，它改的是<strong>定价</strong>的连续性。</p>
+<p>以前美股收盘，价格就“冻住”了。现在几乎全天都在交易，信息和价格之间的缝隙变窄。对拿着 <strong>QDII 基金</strong>的人来说，影响落在两个地方：</p>
+<p>第一，<strong>跟踪误差</strong>。<strong>QDII 基金</strong>投的是境外市场，中间隔着时差、汇率、申赎节奏。交易时间拉长，理论上<strong>跟踪误差</strong>有机会收窄，但这要看<strong>基金管理人</strong>的运作能力，不能一概而论。</p>
+<p>第二，也是更该盯的：<strong>场内溢价率</strong>。<strong>ETF</strong>在<strong>场内交易</strong>，价格由买卖双方撮合，可能高于它真实的<strong>IOPV 参考净值</strong>。溢价高的时候买入，等于花 110 块买 100 块的东西。等溢价回落，指数就算没跌，你也亏了这 10 块。</p>
+<p>这是<strong>零和博弈</strong>的一部分：你多付的那部分钱，进了卖给你的人的<strong>资本利得</strong>里。</p>
+<p>普通人怎么防？三个动作：</p>
+<ul>
+<li>买<strong>场内</strong>的 <strong>ETF</strong> 前，先看<strong>场内溢价率</strong>。超过 2% 就要多想一下，超过 5% 基本可以先放下。</li>
+<li>不想盯溢价的，走<strong>场外申赎</strong>的 <strong>ETF 联接基金</strong>。没有溢价问题，代价是<strong>销售服务费</strong>或<strong>惩罚性赎回费</strong>（看<strong>A 类份额与 C 类份额</strong>，持有期短选 C，长选 A）。</li>
+<li>别因为“美股 23 小时交易”这种新闻就去追高。<strong>预期差</strong>在决议落地那一刻就兑现了，剩下的往往只是<strong>均值回归</strong>。</li>
+</ul>
+<h3>本周延伸阅读：三个可以自己动手查的数</h3>
+<p>光看结论没用，自己去查一遍才记得住：</p>
+<ol>
+<li>打开你持有的<strong>债基季报</strong>，找到<strong>前十大重仓股</strong>（债基里是重仓债券）和<strong>久期</strong>。对照本周的加息新闻，判断这只基金对<strong>利率风险</strong>的敏感度。</li>
+<li>查你关注的 <strong>QDII 基金</strong>的<strong>场内溢价率</strong>和<strong>跟踪误差</strong>。两个数摆在一起，你就知道贵不贵。</li>
+<li>看一眼<strong>货币基金</strong>的<strong>万份收益</strong>，换算成 1 万块一天赚多少。<strong>七日年化收益率</strong>是年化的说法，别把它当成“这 7 天真的赚了这么多”。</li>
+</ol>
+<p>最后落一句：本周所有的新闻，落到你身上只有三个问题——我的钱放在哪一格，那一格对利率敏不敏感，我能不能扛住它的<strong>最大回撤</strong>。想清楚这三问，比追任何一条头条都有用。</p>
+<hr>
+<h2 id="sec-5">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<p><strong>练习 1：看累计净值与复权单位净值。</strong></p>
+<p>打开支付宝或微信理财通，搜一只你听过的基金。进详情页，找“累计净值”，记下成立以来数字。再点“复权单位净值”曲线，把时间拉到成立以来。看这条线中途有没有大坑，坑有多深。把最大一段下跌用百分比记进备忘录。</p>
+<p>验证：累计净值看总账，复权单位净值看把分出去的钱放回去后的走势。这是简化模型。</p>
+<p><strong>练习 2：翻基金季报，算持仓集中度。</strong></p>
+<p>同一只基金，点“基金季报”，找最新一期。翻到季报里的持仓表，先记股票仓位。再找“前十大重仓股”，把十只股票后面的百分比相加，得到持仓集中度。</p>
+<p>验证：股票仓位 90%、集中度 70%，说明它重仓股票、押注集中。前十大只占 20%，更分散。把两个数字写下来。</p>
+<p><strong>练习 3：查风险指标与业绩比较基准。</strong></p>
+<p>打开财经 App，进基金页“风险指标”。找年化波动率、夏普比率、卡玛比率、回撤修复期，记下近 3 年数字。再找“业绩比较基准”和“任职回报”。对比：任职回报有没有跑赢业绩比较基准？</p>
+<p>验证：夏普比率高，代表每承担一份波动换来的收益多；回撤修复期短，代表跌下去后爬回来快。数字记进备忘录。</p>
+<h3>间隔复习题（第 12 天）</h3>
+<ol>
+<li>某主动权益基金去年是冠军，规模从 20 亿元涨到 200 亿元。今年组合改买价值风格，C 类份额每年多收 0.6% 销售服务费。问：这里至少藏着哪几个风险点？</li>
+</ol>
+<p><em>(参考答案：冠军魔咒与均值回归；规模魔咒；风格漂移；短期持有 C 类不一定便宜，销售服务费按天扣。)</em></p>
+<ol>
+<li>某宽基指数按自由流通市值加权，每半年定期调样。A 公司总市值 2 万亿元，自由流通市值 2000 亿元；B 公司总市值 5000 亿元，自由流通市值 4000 亿元。谁在指数里权重更高？</li>
+</ol>
+<p><em>(参考答案：B 公司。指数看自由流通市值，不看总市值；定期调样会换成分股。)</em></p>
+<ol>
+<li>你持有中长债基金。持仓国债票面利率 3%，市场到期收益率从 3% 升到 4%。同时股市转好，债市跷跷板偏向股票。问：中长债基金短期压力来自哪里？</li>
+</ol>
+<p><em>(参考答案：利率风险。到期收益率上升，二手债券价格下跌；久期越长，跌得越多。)</em></p>
+<ol>
+<li>某基金详情页：任职回报 30%，业绩比较基准 20%，股票仓位 90%，前十大重仓股合计 70%，年化波动率 25%，夏普比率 0.6。请做三个判断。</li>
+</ol>
+<p><em>(参考答案：跑赢业绩比较基准；高股票仓位、高持仓集中度；夏普比率 0.6 说明每承担一份波动换来的收益一般。)</em></p>
+<h3>明日预告</h3>
+<p>明天是《第 13 天｜好东西也要买得便宜：估值入门》——估值（东西贵不贵）第一课。先拆市盈率（买下一家公司需要几年回本），静态、滚动、动态三种算法差在哪。再看市净率（股价相对公司净资产的倍数）与股息率（一年分红占股价的比例），重资产行业和分红回报怎么算。最后看指数估值表（把指数价格和盈利、净资产放一起比的表）与股债性价比（股票和债券哪个更划算）。历史分位点（当前估值在历史上排第几成）怎么用？什么时候容易踩进估值陷阱（看着便宜但越买越亏的坑）？明天见。</p>
+</article>
+<nav class="pager">
+  <a href="day_11.html">← 上一课（第 11 天）</a>
+  <a href="day_13.html">下一课（第 13 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜基金详情页逐项拆解：单位净值、累计净值、复权净值、成立年限</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜四个核心体检指标：年化收益、最大回撤、年化波动率、夏普比率</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜看懂基金季报：前十大重仓股、行业集中度、股票仓位与基金经理小作文</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">本周市场动态与延伸阅读周报（截至 2026 年 12 月 13 日 · 周日特辑）</a></li>
+<li><a href="#sec-5" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

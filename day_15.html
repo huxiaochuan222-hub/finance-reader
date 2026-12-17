@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 15 天｜第15天：财报三张表实战——看懂公司赚钱、家底与真金白银</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_15">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 15 天｜第15天：财报三张表实战——看懂公司赚钱、家底与真金白银</h1>
+<div class="meta-strip">
+  <span>📝 约 7,435 字</span>
+  <span>⏱ 预计 21 分钟</span>
+  <span>📑 共 5 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<blockquote>
+<p><strong>今日导读</strong>：进入进阶阶段后，除了三个核心模块，文末还会附上<strong>今日市场动态导读</strong>，用已学概念读懂最新财经要闻。</p>
+</blockquote>
+<p>昨天你把钱分成了几份，定了每月投多少，也写下了什么时候再平衡。系统搭好了，接下来要解决的问题是：钱具体投向哪家公司。</p>
+<p>买股票，买的是公司的一部分。公司赚不赚钱、家底厚不厚、账上的钱是不是真金白银，三张表各有各的答案。</p>
+<ul>
+<li><strong>模块一</strong>：利润表。公司一年卖出多少、成本花了多少、最后剩下多少，一层层往下看，判断它到底赚不赚钱。</li>
+<li><strong>模块二</strong>：资产负债表。公司有多少资产、欠了多少债，家底有多厚，风险藏在哪一行。</li>
+<li><strong>模块三</strong>：现金流量表。利润记在账上，钱有没有真的收回来。这一张表检查利润的含金量。</li>
+</ul>
+<p>三张表连起来看，你对一家公司的判断就从“听说不错”变成“我算过”。</p>
+<hr>
+<h2 id="sec-1">模块一｜模块一：利润表——公司到底赚不赚钱</h2>
+<p>你点开手机看一条公司新闻：“XX 公司上半年营业收入 80 亿元，同比增长 15%”。数字挺大，可你心里可能立刻冒出一个问题：这 80 亿里，公司自己最后留下来多少？</p>
+<p>再看路边奶茶店。一杯奶茶卖 15 元，一天卖掉 200 杯，收进来的钱是 3000 元。可奶、茶、杯子不要钱吗？房租今天要交、店员今天的工资照样发。收进来的 3000 元，扣掉原料和开销，到底还剩不剩钱？</p>
+<p>这就是<strong>利润表</strong>（记录公司一段时间里卖出多少、成本多少、各种开销多少、最后剩多少钱的一张账单）要回答的事。今天不学任何复杂的会计科目，只盯住三个数字：这家公司收入多少、成本多少、毛利率多高。把这三个数字看懂，你已经能戳破一半的“公司很赚钱”的外壳。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>营业收入</strong>：公司卖东西、提供服务，收进来的钱的总数。还没扣任何成本。这里有个细节：营业收入记的是“答应收的钱”，不是“已经到账的钱”。客户先拿货、后付款，那笔钱也算进营业收入。这是简化模型，第 4 块会细讲它的坑。</li>
+</ol>
+<ol>
+<li><strong>营业成本</strong>：为了卖出这批东西，直接花掉的钱。奶茶店是奶、茶、杯子和吸管；工厂是原料、电费、流水线工人工资。一句话：不花这笔钱，货就做不出来。</li>
+</ol>
+<ol>
+<li><strong>毛利率</strong>：每收进 100 元，扣掉营业成本后还剩多少元。它是一个百分比，等于（营业收入 − 营业成本）÷ 营业收入。它衡量的是“这门生意本身的赚钱能力”，还没算房租、工资、广告这些日常开销。</li>
+</ol>
+<ol>
+<li><strong>期间费用</strong>：跟某一次卖货挂钩的、无论卖不卖都要花的日常开销。房租、员工工资、广告费、办公室开销、请会计做账的钱，都算在这里。它们不是“做货”的钱，是“维持公司运转”的钱。单列一条<strong>销售费用</strong>（打广告、雇销售人员的钱）和一条<strong>管理费用</strong>（租办公室、养行政人员的钱），再加上<strong>研发费用</strong>（开发新产品的钱）和<strong>财务费用</strong>（借钱的利息），合起来就是期间费用。</li>
+</ol>
+<h3>算一笔账：一间奶茶店的利润表</h3>
+<p>举一个干净的数字，把这家店做一整个月的账，分三步走。</p>
+<p>第一步，算营业收入。每天卖 200 杯，一杯 15 元，一天 3000 元。一个月按 30 天跑：3000 × 30 = 90,000 元。这就是<strong>营业收入</strong>。</p>
+<p>第二步，算营业成本。每杯奶茶的原料（奶、茶底、杯子、封口膜、吸管）合计 4.5 元。一个月卖 200 × 30 = 6,000 杯，成本就是 6,000 × 4.5 = 27,000 元。</p>
+<p>现在套毛利率公式：（90,000 − 27,000）÷ 90,000 = 63,000 ÷ 90,000 = <strong>70%</strong>。也就是每收进 100 元，扣掉原料还剩 70 元。</p>
+<p>第三步，扣期间费用。这样一家小店一个月的日常开销大概是这样：房租 18,000 元；两个兼职加一个店长，工资合计 24,000 元；水电 2,000 元；外卖平台抽成和广告 4,000 元；请人做账、办证照分摊 1,000 元。加起来，18,000 + 24,000 + 2,000 + 4,000 + 1,000 = 49,000 元。</p>
+<p>现在把前面剩下的 63,000 元，减掉期间费用 49,000 元，等于 14,000 元。这 14,000 元是这家店不算借款利息、不算税之前的<strong>经营利润</strong>。换成百分比：14,000 ÷ 90,000 ≈ <strong>15.6%</strong>。</p>
+<p>看懂这道算术，你就明白了利润表的三层递进：收入收了多少 → 扣掉直接成本剩多少（毛利率） → 再扣掉日常开销剩多少。同样一家店，如果房租涨到 22,000 元，期间费用变成 53,000 元，利润立刻压到 10,000 元。毛利率没变，赚钱变少了。这说明<strong>毛利率只代表生意的底子，能不能赚到钱还得看期间费用</strong>。</p>
+<h3>真实世界的历史例子：茅台和瑞幸，一个毛利高，一个收入假</h3>
+<p>先说一个正经的。贵州茅台 2023 年营业收入约 1476 亿元，当年毛利率约 91%。什么意思？每收进 100 元，扣掉酿酒用的高粱、小麦、水、酒瓶、包装的成本，还剩 91 元。为什么这么高？因为白酒的核心成本是粮食和水，品牌撑起了定价权，一瓶千元以上的酒，原料成本占的比较小。同时，茅台的期间费用控制得也不错，所以最后落到净利润的比例站得住。</p>
+<p>再说一个反面的。2019 年，瑞幸咖啡被查出在 2019 年第二到第四季度<strong>虚增营业收入</strong>约 22 亿元。这笔钱不是真从顾客手里收来的，而是编出来的“看上去卖得很好”。营业收入是利润表的第一个数字，一旦它不真实，后面的毛利率、利润全部是假的。2020 年这件事被披露后，公司股价大幅下跌，管理层被调查。</p>
+<p>两个例子放一起看：茅台说明<strong>毛利率高</strong>的生意长什么样；瑞幸说明<strong>只看营业收入</strong>很容易被骗。利润表能给你线索，但线索本身要先核对真假。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“营业收入大，公司一定赚钱。”</strong> 算给你看。假设一家超市一年营业收入 2 亿元，但毛利率只有 15%，收入扣成本后剩 3000 万元。门店租金、员工工资、货架水电这些期间费用一共 3500 万元。那算下来是 3000 − 3500 = <strong>亏 500 万元</strong>。收入大不等于赚钱，利润往往藏在毛利率和期间费用里。</li>
+</ul>
+<ul>
+<li><strong>误解二：“营业成本就是进货价，别的钱不算。”</strong> 不对。奶茶店那笔账里，原料是 27,000 元，但房租、工资、水电、广告加起来 49,000 元。只算原料会高估利润整整 49,000 元。营业成本只是“直接做货的钱”，最容易被忽略的其实是期间费用。</li>
+</ul>
+<ul>
+<li><strong>误解三：“毛利率高，公司就一定赚得多。”</strong> 看一组数字。A 公司营业收入 10 亿元，毛利率 30%，收进来再扣成本剩 3 亿元；期间费用 1 亿元，剩下 2 亿元。B 公司营业收入 100 亿元，毛利率 10%，剩 10 亿元；但期间费用 9 亿元，剩下 1 亿元。A 的毛利率是 B 的 3 倍，但 B 赚的净利润少一点。毛利率是底子，费用和规模一起决定最后剩多少。</li>
+</ul>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>营业收入</td><td>公司卖东西、做服务总共收进来的钱，还没扣任何成本。</td></tr>
+<tr><td>营业成本</td><td>把货做出来、卖出去直接花掉的钱，比如原料、电、流水线工人工资。</td></tr>
+<tr><td>毛利率</td><td>每收进 100 元，扣掉直接成本后还剩多少元，用百分比表示。</td></tr>
+<tr><td>期间费用</td><td>房租、工资、广告、办公等维持公司日常运转的开销，不跟某一次卖货挂钩。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二：资产负债表——公司的家底与风险</h2>
+<p>你每个月发工资那天，手机银行弹出一条到账短信，余额多了八千五。</p>
+<p>这笔钱是你的家底。可是到了月底，信用卡要还四千二，房租要付三千。你心里骂一句：又没存下钱。</p>
+<p>房子值两百万，是家底吗？是。可房贷还欠着一百四十万，房子就不是你的全部，只有六十万才是你的。</p>
+<p>把这件事放大一万倍，就是上市公司的资产负债表。它把公司所有的家底和借来的钱，一件件摊开给你看。有些公司总资产一千亿，看着吓人，结果三个月还不上二十亿的债，股价跌掉八成。有些公司净资产不多，却年年稳稳赚钱。</p>
+<p>差别藏在这张表的三四个角落里。今天我们要掰开的就是这四个角落。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>应收账款</strong></li>
+</ol>
+<p>货发出去了，钱还没到手，账本上记一笔“别人欠我”。就像你给邻居送一箱橙子，他说下个月给钱，你在台历上写“邻居欠 80 元”。这笔钱是未来的现金，现在不在你兜里。</p>
+<ol>
+<li><strong>存货</strong></li>
+</ol>
+<p>仓库里还没卖出去的东西，或者还没用完的原材料。你开包子铺，早上蒸了 6 笼，卖出 4 笼，剩下 2 笼就是存货。存货能变成钱，但也占着钱，放久了还会坏。</p>
+<ol>
+<li><strong>商誉</strong></li>
+</ol>
+<p>你出钱买下一家公司时，对方账上净资产值 1 亿，你付了 1.5 亿，多付的那 5000 万就记成商誉。它对应的是招牌、客户、老师傅的手艺。这是简化模型。一旦那家公司不赚钱，这 5000 万就可能被当成坏账削掉。</p>
+<ol>
+<li><strong>资产负债率</strong></li>
+</ol>
+<p>公司所有家底里，有多少是借来的钱。算法就是：总负债 ÷ 总资产。你的房子值 200 万，房贷欠 140 万，资产负债率是 70%。房价跌两成，房子值 160 万，你还欠 140 万，净资产只剩 20 万。借来的钱，天塌下来也要还。</p>
+<h3>算一笔账：老张包子铺的三个月</h3>
+<p>老张在小区门口开了家包子铺。</p>
+<p>第一步，盘家底。</p>
+<p>开张前，他手里现金 1.2 万元，买了蒸笼桌椅 1.5 万元，装修花了 1 万元，进面粉和肉馅 0.3 万元。</p>
+<p>老张的总资产 = 1.2 + 1.5 + 1 + 0.3 = 4 万元。</p>
+<p>他把钱从哪儿来的？向舅舅借了 2.5 万元，跟面粉商赊账 0.5 万元。总负债 = 2.5 + 0.5 = 3 万元。</p>
+<p>老张自己的净资产 = 4 − 3 = 1 万元。</p>
+<p>资产负债率 = 3 ÷ 4 = 75%。</p>
+<p>意思是：老张铺子里每 100 元家当，有 75 元是别人垫的。</p>
+<p>第二步，三个月后看变化。</p>
+<p>生意不错。旁边的便利店和写字楼找他长期订包子，但都要“月底结账”。十家客户，每家欠 300 元，应收账款 = 300 × 10 = 3000 元。</p>
+<p>为了春节前备货，他囤的面粉和肉从 0.3 万涨到 0.6 万，存货多了 0.3 万元。</p>
+<p>现金呢？从 1.2 万花到只剩 0.7 万。设备折旧忽略不算，装修也先不摊。</p>
+<p>三个月后总资产 = 现金 0.7 + 设备 1.4 + 装修 0.9 + 存货 0.6 + 应收账款 0.3 = 3.9 万元。</p>
+<p>负债这边：还了舅舅 5000 元本金，还欠 2 万元；面粉商赊账涨到 0.8 万元。总负债 = 2 + 0.8 = 2.8 万元。</p>
+<p>老张自己的净资产 = 3.9 − 2.8 = 1.1 万元，看似赚了 1000 元。</p>
+<p>资产负债率 = 2.8 ÷ 3.9 ≈ 71.8%。</p>
+<p>第三步，算“钱去哪儿了”。</p>
+<p>这三个月，老张卖包子收入 6 万元，原料花 3 万元，房租 1 万元，水电 0.3 万元。</p>
+<p>净利润 = 6 − 3 − 1 − 0.3 = 1.7 万元。</p>
+<p>可现金从 1.2 万只涨到 1.7 万，只多了 5000 元。1.7 万元利润，现金多了 0.5 万元，差 1.2 万元。</p>
+<p>钱卡在三个地方：存货增加 0.3 万元、应收账款增加 0.3 万元、还了舅舅本金 0.5 万元，加起来 1.1 万元。剩下那 0.1 万元是小误差。</p>
+<p>赚了钱，不等于手里有钱。一笔压在货上，一笔压在外面欠着。</p>
+<p>第四步，坏账来了。</p>
+<p>十家客户里两家小公司关门跑路，各欠 300 元，合计 600 元，收不回来。</p>
+<p>应收账款从 0.3 万削到 0.24 万元，总资产变成 3.84 万元，净资产缩成 1.04 万元。</p>
+<p><strong>利润表上那 1.7 万元还在，但家底已经悄悄变薄。</strong></p>
+<h3>真实世界的历史例子：东方园林与美的的商誉</h3>
+<p><strong>第一个例子，2018 年的东方园林。</strong></p>
+<p>这是曾被称为“园林第一股”的上市公司。</p>
+<p>2018 年 5 月，它计划发行不超过 10 亿元公司债（债券是公司向公众打借条筹资的工具）。发债当天，只募到 5000 万元，不到计划的 5%。股价随后连续几个交易日跌停。</p>
+<p>原因就在应收账款。</p>
+<p>园林项目要先垫钱干活，客户多是地方政府，回款周期很长。东方园林 2018 年末应收账款约 100 亿元，账面上这些是“资产”，可手里现金远远不够还马上要付的债。</p>
+<p>一头是迟迟收不回来的账，一头是到期必须还的钱。总资产很漂亮，资金链却绷到快断。</p>
+<p>这正是老张那笔应收账款 600 元的放大版。</p>
+<p><strong>第二个例子，美的集团和库卡的商誉。</strong></p>
+<p>2017 年，美的集团以约 292 亿元收购德国机器人公司库卡，形成超过两百亿元的商誉。当时是刷屏的大交易。</p>
+<p>商誉为什么会有？库卡的厂房设备可辨认净资产没那么多，剩下的钱买的是品牌、技术、订单和未来。这是简化模型。</p>
+<p>2020 年年报中，美的对库卡相关商誉计提了十几亿元的减值准备。它的净利润里因此被削掉一块，净利润从 2019 年的约 240 亿元滑到 2020 年的约 270 亿元（含其他因素），商誉也随之缩水。</p>
+<p>当年多付的溢价，在不赚钱的年份得一笔笔拿出来认。</p>
+<p>这告诉我们：商誉不是现金，是给未来的预付押金。业绩落空，押金就变成损失。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“公司总资产越大越安全。”</strong></li>
+</ul>
+<p>纠偏：资产多不等于能变现。一家公司账上 100 亿元存货，卖不出去就是仓库费。老张的存货从 0.3 万涨到 0.6 万，钱却从 1.2 万缩到 0.7 万。判断家底要看两点：东西能不能卖掉、欠款能不能收回。</p>
+<ul>
+<li><strong>误解二：“商誉记在账上是好事。”</strong></li>
+</ul>
+<p>纠偏：商誉来自收购价高于对方净资产的那部分。被收购方一旦业绩不行，这笔钱就要在利润表上削掉。美的对库卡商誉的减值，就是净资产被削掉的实际动作。高商誉是个提醒，不是奖章。</p>
+<ul>
+<li><strong>误解三：“资产负债率高就是坏公司。”</strong></li>
+</ul>
+<p>纠偏：要看行业与期限。百货超市现金天天进账，资产负债率 70% 依然能转；园林项目回款等两年，资产负债率 70% 可能三个月就断。关键是“到期要还的钱”和“手上能动的钱”对不对得上。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>应收账款</td><td>货发出了、钱还没到账，账本上记的“别人欠我”</td></tr>
+<tr><td>存货</td><td>仓库里还没卖掉的货或没用完的原料，能换钱但占着钱</td></tr>
+<tr><td>商誉</td><td>收购别家公司时，多付的那部分钱，为招牌、技术、订单预付的押金</td></tr>
+<tr><td>资产负债率</td><td>总负债 ÷ 总资产，公司每 100 元家当有多少是借来的</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜现金流量表——利润的含金量</h2>
+<p>年底，朋友开奶茶店，说今年赚了15万元。你问他银行卡里多了多少，他愣住：钱在应收账款里，在存货里，还欠着供应商。另一边，某上市公司年报净利润几十亿元，股价却跌；也有的公司利润普通，股价稳。差别就在两个字：现金。利润是账本上算出来的，现金是账户里能动的。利润的含金量，看日常生意收进来的钱能不能覆盖日常花出去的钱。今天这四个词，就是给利润称重。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>经营活动现金流净额</strong>：公司日常做生意收进来的现金，减去日常做生意付出去的现金，剩下的数。正数表示日常业务在造血，负数表示日常业务在烧钱。这是简化模型，先把日常经营和买设备、借钱分开看。</li>
+<li><strong>收现比</strong>：销售收到的现金 ÷ 营业收入。它看每1元营业收入，实际收回多少现金。长期明显低于1，说明利润可能停在应收账款和存货里。</li>
+<li><strong>净现比</strong>：经营活动现金流净额 ÷ 净利润。它看每1元账面净利润，背后有多少经营现金。长期小于1，利润含金量要打问号。</li>
+<li><strong>资本开支</strong>：公司买设备、盖厂房、修门店、买长期使用的资产花的钱。它先花钱，后见效。资本开支本身不是坏事，关键是经营现金流净额能不能覆盖它。</li>
+</ol>
+<h3>算一笔账：一家小面馆的15万元利润，为什么账户是负的</h3>
+<p>下面用一个简化模型。小面馆今年营业收入100万元，营业成本60万元，期间费用25万元，净利润15万元。应收账款从10万元增加到30万元，存货从5万元增加到15万元，应付账款（欠供应商的钱，还没付）从8万元增加到10万元。期间费用全部用现金支付。</p>
+<p><strong>第一步，算净利润。</strong></p>
+<p>净利润 = 100 - 60 - 25 = 15万元。</p>
+<p>账本上看，小面馆赚了15万元。</p>
+<p><strong>第二步，算收现比。</strong></p>
+<p>应收账款增加 = 30 - 10 = 20万元。</p>
+<p>销售收现 = 100 - 20 = 80万元。</p>
+<p>收现比 = 80 ÷ 100 = 0.8。</p>
+<p>每100元营业收入，只收回80元现金。剩下20元挂在应收账款里。</p>
+<p><strong>第三步，算经营活动现金流净额。</strong></p>
+<p>存货增加 = 15 - 5 = 10万元。</p>
+<p>应付账款增加 = 10 - 8 = 2万元。</p>
+<p>采购付现 = 60 + 10 - 2 = 68万元。</p>
+<p>经营现金流净额 = 销售收现80 - 采购付现68 - 期间费用付现25 = -13万元。</p>
+<p>账上赚15万元，日常经营反而倒贴13万元现金。</p>
+<p><strong>第四步，算净现比。</strong></p>
+<p>净现比 = -13 ÷ 15 = -0.87。</p>
+<p>每1元净利润，对应-0.87元经营现金流。净现比为负，利润含金量很差。</p>
+<p><strong>第五步，算资本开支和自由现金流。</strong></p>
+<p>小面馆花8万元买新灶台和装修门店，这8万元是资本开支。</p>
+<p>自由现金流 = 经营现金流净额 - 资本开支 = -13 - 8 = -21万元。</p>
+<p>账上15万元利润，日常经营缺13万元现金，再买设备花8万元，总缺口21万元。缺口只能靠老本或借钱补。这是简化模型，但算术已经说明：利润不等于现金。</p>
+<h3>真实世界的历史例子：150亿元现金拿不出10亿元，和38亿美元费用变资本开支</h3>
+<p>2019年1月，康得新发行的10亿元债券到期，公司公告无法按期足额兑付。可它2018年三季报上，货币资金（账上记着的现金和银行存款）写着150.14亿元。账面记着150亿元，却拿不出10亿元还债，问题就落在“可动用现金”和“账面数字”的差别上。看利润含金量，要追问经营活动现金流净额：日常卖货收进来的钱，扣掉日常付出去的钱，还剩多少？如果净现比长期偏低，收现比也低，利润就可能停在应收账款和存货里。康得新后来被监管部门认定财务造假。这个案例提醒：利润表好看，先看现金有没有跟着进来。</p>
+<p>2002年，美国电信公司世界通信（WorldCom）承认，把约38亿美元的线路维护费用记成了资本开支。线路维护费是当年花掉的钱，本该压低当年利润；记成资本开支，就像把小面馆每天的煤气费记成买新灶台，当年利润立刻变高。资本开支本身不是坏词，它是买设备、盖厂房的钱；问题是拿它藏日常费用。资本开支要和经营活动现金流净额一起看：经营现金流净额先扣掉资本开支，剩下的自由现金流，才是公司能拿去现金分红、还债的钱。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“净利润15万元，就是赚了15万元现金。”</strong> 小面馆例子里，净利润15万元，经营活动现金流净额是-13万元，净现比-0.87。利润是账本上算的，现金是账户里能动的。收现比0.8，每100元收入只收回80元现金。利润高、现金少，工资和货款就会紧张。</li>
+<li><strong>误解二：“收现比越高越好，超过1就是财务造假。”</strong> 收现比 = 销售收到的现金 ÷ 营业收入。超过1可能是收回了以前年度的应收账款。比如去年应收账款20万元，今年收回，今年营业收入100万元，销售收现120万元，收现比1.2。短期可以高于1，长期要看是否回到接近1。超过1不等于造假，长期明显低于1才要追问。</li>
+<li><strong>误解三：“资本开支越大，公司越有前途。”</strong> 资本开支是买设备、盖厂房的钱，先花钱后见效。小面馆经营现金流净额-13万元，资本开支8万元，自由现金流-21万元。若每年都这样，只能靠借钱撑。资本开支要看经营现金流净额能不能覆盖，也要看新设备能不能带来更多收现。</li>
+</ul>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>经营活动现金流净额</td><td>日常做生意收进来的现金减去日常付出去的现金，正数造血，负数烧钱。</td></tr>
+<tr><td>收现比</td><td>销售收到的现金÷营业收入，看每1元收入收回多少现金，长期接近1较健康。</td></tr>
+<tr><td>净现比</td><td>经营活动现金流净额÷净利润，看每1元账面利润背后有多少经营现金。</td></tr>
+<tr><td>资本开支</td><td>买设备、盖厂房、修门店等长期使用资产花的钱，先花钱后见效。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今日市场动态导读（2026 年 12 月 16 日 · 用学过的词看新闻）</h2>
+<h3>一、美联储再加息 25 个基点：钱的价格往上抬</h3>
+<p>据新华网与美国之音 12 月 9 日报道，美联储宣布加息 25 个基点，并称还可能继续加息。“加息”就是上调利率——银行借钱的利息变贵了。美联储一说加息，无风险利率就往上走。无风险利率是“基本不用担风险就能拿到的利率”，它一动，全球资金借钱的成本都会跟着动。</p>
+<p>中国这边走的是相反节奏。美联储利率高位、国内要控制企业融资成本（企业借钱要付的利息总额），货币政策就有了逆周期调节的空间。所以市场一直盯 LPR（贷款市场报价利率，银行给优质客户放贷的参考价，第 12 天讲过）。</p>
+<p>对普通人：活期存款和定期存款利息跟着利率走；短期理财和基金的收益也被高利率拉了一把。别小看，名义收益多 1 个百分点，实际收益（扣掉通货膨胀后的购买力涨幅）就多 1 个百分点。</p>
+<h3>二、财政部开展国债做市支持操作：供给放大，收益率往上挪</h3>
+<p>据中国日报网 12 月 15 日报道，财政部开展国债做市支持操作，增加国债供给。“做市支持操作”可以理解为：官方在二手债券市场（已经发行的债券转手交易的市场）买进卖出，让国债价格不至于跑偏的一种操作。这是简化说法。</p>
+<p>关键在供给变多。按最基础的债市跷跷板（债券价格与到期收益率反向走）规律，供给大了，价格承压，到期收益率往上挪一点。谁最怕这个？久期越长（债券到期时间越长）的品种越敏感，短债基金受影响小，中长债基金受影响大。手里拿中长债基金的人，要理解这叫利率风险，不是违约。</p>
+<p>再加上 12 月 10 日东方财富网报道美国国债收益率回吐涨幅——外围利率高、国内供给增，债券的波动会被两头拉扯。</p>
+<h3>三、美国 11 月 CPI：通胀是加息的开关</h3>
+<p>据财联社 12 月 10 日报道，美国 11 月 CPI（居民消费价格指数，衡量物价涨幅）是当晚市场焦点，被视为会否改写加息剧本的关键。本栏目未核对到确切数值，这里只讲机制。</p>
+<p>CPI 是加息的开关。CPI 同比一高，说明通货膨胀还在，美联储就有理由加息。CPI 降下来，加息就可能停。这也直接关系到普通人的实际收益：名义收益 3%、CPI 同比 2%，实际收益只有 1%；CPI 同比涨到 3.5%，3% 的利息就变成了负数——钱生钱的速度追不上物价涨的速度，购买力在缩水。</p>
+<p>所以，看 CPI 不是看热闹。它是你钱包的体检单。</p>
+<p>（以上内容均为机制拆解，不构成任何具体点位预测。）</p>
+<hr>
+<h2 id="sec-5">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<p><strong>练习 1：给熟脸公司算一次毛利率（约 3 分钟）</strong></p>
+<p>打开你开户的券商 App，搜一家你天天在用的品牌——空调、啤酒、酱油都行。点进“财务”，找到利润表。抄两个数：营业收入（一年卖出去多少钱）、营业成本（为造出这些货花掉的钱）。用「（营业收入 − 营业成本）÷ 营业收入」算一次。</p>
+<p>读法：低于 20%，薄利多销；30% 到 60%，定价有底气；80% 往上，多半是软件或白酒这类成本很轻的生意。这是简化模型，先只跟自己往年比，别跨行业比。</p>
+<p><strong>练习 2：翻家底，找“纸做的钱”（约 3 分钟）</strong></p>
+<p>同一家公司，切到资产负债表。找三行：应收账款、存货、商誉。三行分别除以营业收入，各得一个百分比，再相加。</p>
+<p>预警线：三项加起来超过营业收入的 100%，就该追问一句“钱是不是压在别人手里”。顺手再算资产负债率：总负债 ÷ 总资产，读作“每 100 块家当里有多少块是借来的”。</p>
+<p><strong>练习 3：看真金白银回来了多少（约 4 分钟）</strong></p>
+<p>切到现金流量表，抄下经营活动现金流净额。翻回利润表抄净利润（扣完成本、费用和税之后剩下的钱）。两者相除，就是净现比。大于 1 说明收到的钱比账上赚的还多；长期低于 0.8，就得问一句钱去哪了。</p>
+<p>再找一行“购建固定资产、无形资产和其他长期资产支付的现金”，这就是资本开支（花在盖厂、买设备上的钱）。它远高于净利润，公司在猛扩产；只够维持，公司在守摊。</p>
+<h3>间隔复习题（第 15 天）</h3>
+<p><strong>题 1（1 天前：第 14 天）</strong></p>
+<p>小陈的账户浮亏 15%，他说“等回本我就卖”。</p>
+<p>A) 他踩了哪两个心理账？B) 60% 股票基金加 40% 债券基金（主要买债券的基金），为什么比 100% 压在一只股票基金上稳？</p>
+<p><em>(参考答案：①锚定效应，把买入价当锚；处置效应，亏的不肯卖、赚的急着跑。②股票和债券涨跌的相关性低，一边跌一边涨能互相拉平，波动小；配合动态再平衡和目标止盈，还能把收益锁住。)</em></p>
+<p><strong>题 2（3 天前：第 12 天）</strong></p>
+<p>阿梅看到两只基金：甲累计净值 2.60 元，乙 1.30 元。她说“乙便宜，适合抄底”。</p>
+<p>A) 错在哪？B) 判断经理真正赚多少钱，该看哪几个数？</p>
+<p><em>(参考答案：①累计净值只是把历史分出去的钱加回去算出来的累计数，高低跟贵不贵无关。②看复权单位净值、业绩比较基准、任职回报；风险端看年化波动率、夏普比率、卡玛比率、回撤修复期；再翻基金季报看前十大重仓股、持仓集中度和股票仓位。)</em></p>
+<p><strong>题 3（7 天前：第 8 天）</strong></p>
+<p>老周在沪市主板以 10 元买入 1000 股，成交 1 万元。</p>
+<p>A) 今天买，明天能卖吗？B) 这一买要交多少钱？C) 主板一天的涨跌停限制是多少？</p>
+<p><em>(参考答案：①不能，A 股实行 T+1 制度。②买入交券商佣金（按万分之三算 3 元，多数券商 5 元起收）加过户费 0.1 元，买入不收印花税，约 5.1 元；卖出再加印花税 5 元和佣金、过户费，约 10.1 元。来回约 15 元，占 1 万元的 0.15%。③±10%。)</em></p>
+<p><strong>题 4（今天巩固：第 15 天）</strong></p>
+<p>某公司今年营业收入 100 亿元，营业成本 60 亿元，期间费用 20 亿元，净利润 12 亿元，经营活动现金流净额 9 亿元。</p>
+<p>A) 毛利率多少？B) 净现比多少，说明什么？C) 应收账款从 8 亿涨到 18 亿，你怀疑什么？</p>
+<p><em>(参考答案：①（100 − 60）÷ 100 = 40%。②9 ÷ 12 = 0.75，赚 12 亿只收回 9 亿，低于 1，要留意。③应收账款一年翻了一倍多，利润很可能停在客户的欠条上。)</em></p>
+<h3>明日预告</h3>
+<p>明天继续下一课，三块内容：</p>
+<ol>
+<li><strong>对账</strong>：利润表赚了 12 亿，现金流量表只收到 9 亿，那 3 亿消失在哪一行？顺着应收账款和存货，把这条路一步步走完。</li>
+<li><strong>拆雷</strong>：有的公司利润创历史新高，财报公布的当天股价却直接跌停。答案往往埋在资本开支和商誉这两行里。</li>
+<li><strong>上手</strong>：一张纸的三问模板——毛利率有没有底气、净现比有没有水分、资产负债率有没有危险，30 秒看完一家公司。</li>
+</ol>
+</article>
+<nav class="pager">
+  <a href="day_14.html">← 上一课（第 14 天）</a>
+  <a href="day_16.html">下一课（第 16 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜模块一：利润表——公司到底赚不赚钱</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二：资产负债表——公司的家底与风险</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜现金流量表——利润的含金量</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今日市场动态导读（2026 年 12 月 16 日 · 用学过的词看新闻）</a></li>
+<li><a href="#sec-5" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

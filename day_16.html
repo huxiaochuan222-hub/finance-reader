@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 16 天｜第16天：房地产与REITs——买房账本、周期风险与收租基金</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_16">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 16 天｜第16天：房地产与REITs——买房账本、周期风险与收租基金</h1>
+<div class="meta-strip">
+  <span>📝 约 7,702 字</span>
+  <span>⏱ 预计 22 分钟</span>
+  <span>📑 共 5 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<blockquote>
+<p><strong>今日导读</strong>：进入进阶阶段后，除了三个核心模块，文末还会附上<strong>今日市场动态导读</strong>，用已学概念读懂最新财经要闻。</p>
+</blockquote>
+<p>昨天你学会了翻公司的三张表，看它赚不赚钱、家底厚不厚。今天把这份本事用回你自己身上——中国家庭最大的一笔账，往往落在一套房子上。买房前要算清哪三笔账？房价为什么会涨会跌，其中的风险藏在哪里？不想整套买下，能不能只买一小份、靠收租分红？这就是今天要解决的事。</p>
+<ul>
+<li><strong>模块一</strong>：买房前必须算清的三笔账——房价收入比、租售比、等额本息与等额本金，帮你在签字之前先把数字摆到桌面上。</li>
+<li><strong>模块二</strong>：房地产周期与风险地图——房地产周期、土地财政、商品房预售、保交楼，讲清一轮涨跌怎么走完，风险又分布在哪些环节。</li>
+<li><strong>模块三</strong>：把房子装进基金——REITs实战入门，用底层资产、净运营收入NOI、资本化率这些指标，看懂公募REITs到底在买什么、靠什么收租。</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一：买房前必须算清的三笔账</h2>
+<p>小陈在杭州工作八年，2026 年 12 月，他和妻子看中一套 89 平方米的两居室，挂牌价 320 万。中介说首付三成、贷款三十年、利率 3.1%。小陈月薪 1.8 万，妻子月薪 1.2 万。他掏出手机算了算，觉得月供大概 1 万出头，能扛。可他又想起朋友说过一句话：买房不是看你付不付得起月供，是看你这辈子为这套房交了多少利息。小陈回家拉开 Excel，把 320 万拆成首付和贷款，越算越发现里面有东西没算清。首付 96 万从哪来？月供里本金占多少、利息占多少？如果先租三年再等一等，租金和房价之间是什么比例？这三个问题，今天一起算。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>房价收入比</strong>：一套房的总价比一个家庭一年挣的钱多多少倍。公式是：房价 ÷ 家庭年收入。比如房子 320 万、家庭一年挣 36 万，比值是 8.9 倍。你可以把它理解成：不吃不喝不花一分钱，全家攒几年才够买这一套房。它是判断一座城市房价贵不贵的体温计。</li>
+</ol>
+<ol>
+<li><strong>租售比</strong>：一套房一年的租金，占这套房总价的百分之几。公式是：年租金 ÷ 房价 × 100%。一套 320 万的房子如果月租 5000 元，一年 6 万，租售比就是 1.88%。它回答另一个问题：如果我把买房的钱换成租房子，这笔钱一年能“换回”多少居住价值。</li>
+</ol>
+<ol>
+<li><strong>等额本息</strong>：每个月还的钱一模一样。开头那几年，还的钱里利息多、本金少；越往后，本金多、利息少。总利息高一点，但月供固定，好安排。</li>
+</ol>
+<ol>
+<li><strong>等额本金</strong>：每个月还的本金一模一样，利息按剩下的欠款重新算。月供一开始最高，然后一年比一年少。总利息比等额本息少，但刚开始压力大。</li>
+</ol>
+<h3>算一笔账：320 万的房子，三笔账怎么清</h3>
+<p>先把小陈家的家底摆出来：买房后家庭年收入 36 万。首付三成，即 96 万；贷款 224 万；期限 30 年，即 360 个月；年利率 3.1%。</p>
+<p><strong>第一笔：房价收入比，看贵不贵。</strong></p>
+<p>第一步：家庭年收入 = 1.8 万 + 1.2 万 = 3 万/月，3 万 × 12 = 36 万/年。</p>
+<p>第二步：房价收入比 = 320 万 ÷ 36 万 = 8.9。</p>
+<p>这个数字怎么看？国际通行的经验界限大致在 3 到 6 倍之间，超过 6 倍算偏高。中国大城市的常见水平更高：上海易居房地产研究院每年发布的《全国 50 城房价收入比报告》显示，2023 年全国 50 城平均在 11 倍上下，一线城市长期在 25 倍以上。8.9 倍放在中国二线城市，属于中等偏紧。</p>
+<p>第三步：再看首付。96 万 ÷ 36 万 = 2.7 年。意思是，一家三口不吃不喝，2.7 年攒出首付。如果他们只存下收入的 30% 用于购房，就要 96 万 ÷（36 万 × 30%）= 8.9 年。</p>
+<p>第四步：算月供占比。320 万贷 224 万，利率 3.1%，30 年等额本息，月供是多少？用一个近似算法：月供大约是“每贷 100 万、30 年、3.1%”对应的 4270 元。224 万 × 4270 ÷ 100 万 = 9565 元，即月供约 9560 元。它占家庭月收入 3 万的 9560 ÷ 30000 = 31.9%。</p>
+<p>这个比例是关键：银行审贷时通常要求月供不超过家庭月收入的 50%，而 30% 左右是相对安全的位置。小陈家的 31.9%，能承受，但余裕很窄。</p>
+<p><strong>第二笔：租售比，看租还是买。</strong></p>
+<p>第一步：这套房如果出租，当地同小区 89 平方米月租约 5200 元，一年 = 5200 × 12 = 6.24 万。</p>
+<p>第二步：租售比 = 6.24 万 ÷ 320 万 × 100% = 1.95%。</p>
+<p>第三步：反过来算，1 ÷ 1.95% = 51.3 年。意思是，按当前租金不变，要收 51 年房租才收回 320 万的房价。</p>
+<p>第四步：注意对比。首套房贷利率 3.1%，而租售比只有 1.95%。也就是说，你把 224 万存起来买任何接近无风险利率的理财，年化收益如果高于 1.95%，单从现金流角度看，租房的划算度更高。这也是为什么全国多数城市租售比都落在 1.5% 到 2.5% 之间。买房的理由不是租金回报，而是居住、户口、学区、稳定预期这些东西。</p>
+<p><strong>第三笔：等额本息与等额本金，利息差多少。</strong></p>
+<p>等额本息（月供固定）：224 万，3.1%，360 期，月供 9560 元左右。总还款约 9560 × 360 = 344.2 万。利息 = 344.2 万 − 224 万 = 120.2 万。首月里本金只占一小块：月利息 = 224 万 × 3.1% ÷ 12 = 5787 元，月还本金 = 9560 − 5787 = 3773 元。也就是说，第 1 个月的 9560 块里，真正还掉的本金不到 4000 块。</p>
+<p>等额本金（本金固定）：每月本金 = 224 万 ÷ 360 = 6222 元。首月利息 = 224 万 × 3.1% ÷ 12 = 5787 元，首月月供 = 6222 + 5787 = 12009 元。之后每月利息递减：6222 × 3.1% ÷ 12 = 16.1 元，所以月供每月少 16 元左右。最后一个月月供 6222 + 16 = 6238 元。总利息用公式：224 万 × 3.1% ÷ 12 ×（360 + 1）÷ 2 ≈ 104.5 万。</p>
+<p>对比结果：等额本息总利息约 120.2 万，等额本金约 104.5 万，差 15.7 万。但等额本金的头一年月供是 1.2 万，比等额本息高两千多。这就是核心取舍：多花 15.7 万利息，换前几年每月轻松两千多。</p>
+<h3>真实世界的历史例子：中国房贷两种还款法与香港的租售比</h3>
+<p><strong>例子一：中国的等额本息与等额本金之争，2019 到 2023 年的房贷利率变化。</strong> 2019 年 8 月，央行推出 LPR（贷款市场报价利率，第 11 天讲过），房贷利率从基准利率切换到 LPR 加点。当时多地首套房贷利率在 5.4% 上下。到 2023 年末，首套利率降到 4% 以下；2025 年后进一步下行，2026 年多地首套利率在 3.0% 到 3.2% 区间。同一笔 224 万、30 年的贷款，5.4% 的等额本息月供约 12577 元，总利息约 228.8 万；3.1% 的等额本息月供 9560 元，总利息 120.2 万。利率差 2.3 个百分点，30 年利息差超过 100 万。很多在 2021 年高利率入场的购房者，2023 年后选择提前还款或申请利率调整，正是因为算清了这笔账。</p>
+<p><strong>例子二：香港的租售比，真实的结构性极低。</strong> 香港差饷物业估价署每年公布租金与售价指数。以 2023 年到 2024 年的公开数据看，香港私人住宅的租金回报率长期在 2% 到 3% 之间，部分小户型偶尔接近 3%。而同期香港按揭利率在 4% 上方。也就是说，香港的租售比显著低于房贷利率。这与中文语境里很多人以为的“买房一定划算”相反。香港市场照样有大量人买房自住，原因是房价升值预期、居住权稳定、以及对租金逐年上涨的担忧。这说明租售比高低不决定买不买，只决定“纯算钱”的那部分账。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“月供我付得起，房子就买得起。”</strong> 月供之外还有：首付 96 万、契税约 1% 到 3%（320 万对应 3.2 万到 9.6 万）、中介费、装修、物业费、家电。一套 320 万的房子，实际启动资金可能在 110 万以上。只算月供，会把所有隐性支出漏掉。</li>
+</ul>
+<ul>
+<li><strong>误解二：“等额本息利息多，所以是银行坑我。”</strong> 两种方式利率一样，差别来自你占用了银行的钱多久。等额本金前期还得多，占用少，利息自然少；等额本息先还利息多，占用多，利息自然多。它更像现金流的选择题，不涉及谁更卑劣。</li>
+</ul>
+<ul>
+<li><strong>误解三：“租售比这么低，买房肯定亏。”</strong> 租售比只算租金回报，不算房价变动，也不算居住价值。房子给你的是“永远住在这里的权利”，这笔账不能只用租金衡量。拿租售比判断全部收益，容易误判，这也是“账算全”的一部分。</li>
+</ul>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>房价收入比</td><td>房子总价除以家庭一年收入；数值越高，说明房价相对收入越贵。</td></tr>
+<tr><td>租售比</td><td>一年租金除以房子总价；看不买房只靠租金收钱，多久回本。</td></tr>
+<tr><td>等额本息</td><td>每月还款额固定；先期利息多、本金少，前期压力小、总利息较高。</td></tr>
+<tr><td>等额本金</td><td>每月还的本金相同；月供先高后低，总利息更少，前期压力更大。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二：房地产周期与风险地图</h2>
+<p>2026年12月，一个在东北小城工作的朋友发来消息。他家那套120万元的房子，从2021年挂到今年，价格一路降到85万元，仍然没人来看。同一天，你手机里另一条推送说，某个大城市的新盘开盘当天卖完。同一个国家，一边房子抢不到，一边房子挂着卖不动。还有两个更奇怪的问题。你家楼下修了半年的公园，说停就停了；你同事交了一笔房子预付款，三年没见着钥匙，售楼处只说“正在保交楼”。这三件事看着不相干，其实都在同一张图上。这张图叫房地产周期。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>房地产周期</strong>：一座城市的房价、地价、卖房数量像四季一样起落。涨的时候，开发商抢地、买家抢房；转头卖不动，库存（压手里没卖掉的房子）堆起来，价格往下走。一轮常常要十年以上。（这是简化模型。）</li>
+<li><strong>土地财政</strong>：地方政府的钱袋子里，有一大块来自把土地卖给开发商。地卖得贵、卖得多，一年能到手几十上千亿元；地卖不动，这笔钱就缩水。修路、公交、学校这些开支都靠它兜底。</li>
+<li><strong>商品房预售</strong>：房子还没盖完，开发商先收买房人的钱。你要是买期房，钱在楼交付前就进了开发商账户，开发商拿这笔钱再往后盖楼。</li>
+<li><strong>保交楼</strong>：2022年之后出现的说法。楼盘停工、房子交不出去，政府推动各方把已卖出却没盖完的房子盖完，交到买房人手里。</li>
+</ol>
+<h3>算一笔账：一座小城卖地少了一半，一家人首付跌掉四成</h3>
+<p><strong>第一步，地怎么变成钱。</strong> 2021年，这座小城卖了50万平方米土地，政府收到20亿元。20亿 ÷ 50万 = 4000元/平方米。</p>
+<p><strong>第二步，这笔钱占多大分量。</strong> 当年小城一般公共预算收入（政府平常年份的税收等收入）15亿元。两项加起来，可支配约35亿元。20 ÷ 35 ≈ 57%。这座城市一年花的钱，一半多来自卖地。</p>
+<p><strong>第三步，三年后卖地变成什么样。</strong> 2024年，还是这座城，卖出40万平方米，收到8亿元。8亿 ÷ 40万 = 2000元/平方米。单价从4000降到2000，少一半；面积从50万降到40万，少两成。收入从20亿降到8亿，少12亿，降幅 = 12 ÷ 20 = 60%。</p>
+<p><strong>第四步，12亿缺口怎么填。</strong> 12 ÷ 15 = 80%。光是卖地少掉的钱，就相当于这座城一年正常财政收入的八成。不借钱，就得在修路、公交、学校这些开支上砍；借钱，就得背上债务。</p>
+<p><strong>第五步，买房人这头。</strong> 一位买房人2021年买了一套100平方米的房子，单价8000元。总价 = 8000 × 100 = 80万元。首付（买房时自己先掏的那部分房款）24万元，剩下56万元向银行借，分30年还。他只出了24万元，却握着80万元的房子。这是杠杆（用自己的钱撬动几倍资产，涨跌都按总价算）。</p>
+<p><strong>第六步，价格跌了。</strong> 2024年，同一片区单价变成7000元。100平方米 = 70万元。总价跌10万元，跌幅 = 10 ÷ 80 = 12.5%。他的24万元首付还剩 24 − 10 = 14万元，缩水 = 10 ÷ 24 ≈ 42%。房子只跌12.5%，他自己的那笔钱跌了四成多。每月还的本息，一分不少。</p>
+<p><strong>第七步，停工那两年。</strong> 如果这个楼盘停工两年、后来由保交楼交付，他晚住两年。房租按每月2000元算，24个月 = 4.8万元。加上前面跌掉的10万元，这三年他里外里少了14.8万元。</p>
+<h3>真实世界的历史例子：一次土地收入腰斩，一次地价跌了十几年</h3>
+<p><strong>例子一，中国2021年到2024年。</strong> 全国土地出让收入（政府卖地收到的钱）2021年是8.70万亿元，2024年降到4.87万亿元，少了3.84万亿元，降44%。同期多家大型房企出现还不上钱的局面。2021年12月，恒大公告可能无法履行一笔境外债务的担保责任，它公开的负债规模以万亿元计，超过2万亿元。2022年7月，停工楼盘增多，多地买房人提出停贷诉求；同一个月，政府提出“保交楼”，推动把已卖出却没盖完的房子交出去。这两个词在同一张图上：预售的钱已经进了开发商口袋，楼却停了；卖地收入三年少掉四成多，城市的开支就得重新排。</p>
+<p><strong>例子二，日本1990年。</strong> 1985年后日本利率一路走低，钱涌进土地和股市，银行拿土地当抵押放贷。1990年前后地价见顶。日本六大城市的地价指数从1991年高点跌到2005年，累计跌掉约七成。链条是：地价跌，抵押物不值钱，坏账上升，银行不敢放贷，企业不投钱，房价地价接着跌。这个过程磨了十几年，日本把1990年代叫“失去的十年”。周期不会一年两年就走完，它磨的时间常比你的耐心长。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“政府不会让房价跌，地卖不动财政就完了。”</strong> 2021年到2024年，全国土地出让收入降了44%，这件事已经发生了。政策能做的是减缓，不是取消周期。反过来看，一个城市的开支一半多靠卖地，说明这不是铁饭碗，是跟着周期晃的钱。</li>
+<li><strong>误解二：“预售的房子便宜，所以划算。”</strong> 便宜的那部分，是你买下了“时间风险”。房价便宜5万元，但延期两年，一年房租2000元 × 24个月 = 4.8万元，一进一出几乎抵消；停工期间你还得照常还本息。</li>
+<li><strong>误解三：“房价跌了只是账面数字，自己住不亏。”</strong> 总价80万元跌12.5%是10万元，而这10万元全部砸在你自己掏的24万元里，等于自有那部分缩水42%。你每月还的钱没变，但你的净资产变了。自己住，账一样要算。</li>
+</ul>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>房地产周期</td><td>一座城的房价、地价、卖房数量像四季起落，走完一轮常要十年以上。</td></tr>
+<tr><td>土地财政</td><td>地方政府把土地卖给开发商，用这笔钱撑起修路、公交、学校的开支。</td></tr>
+<tr><td>商品房预售</td><td>楼没盖完，买房人先把钱付给开发商，开发商拿这笔钱往后盖楼。</td></tr>
+<tr><td>保交楼</td><td>楼盘停工后，政府推动把已经卖出却没交付的房子盖完、交到买房人手里。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜把房子装进基金——REITs实战入门</h2>
+<p>2026年12月，年终奖到账。朋友小林盯着手机里一条广告：“1000元也能当包租公。”他手里有10万元，想买套小房子收租。中介告诉他，首付、税费、装修、找租客，哪一样都要钱。房子挂出去三个月，可能还租不掉。他想问：有没有一种东西，能把一栋楼拆成很多小份，让普通人用几千块买一份，然后每年分到租金？</p>
+<p>有。它叫公募REITs。你可以把它想成一只专门买“收租资产”的基金。基金买下物流园、高速公路、产业园，收上来的租金和过路费，扣掉必要成本，再把大部分现金分给基金份额持有人。你买的不再是一套房，而是一小份经营现金流。问题也来了：这栋楼到底值多少钱？一年能收多少？分到你手里还剩多少？下面用算术拆开。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>公募REITs</strong>：公开募集（大家一起把钱交给基金）的、专门买收租资产的基金。它在交易所上市，像股票一样买卖。基金拿大家的钱买楼、买仓库、买高速公路，收租金或过路费，再把经营现金分给基金份额持有人。你买一份，就等于买一小块底层资产的收租权。</li>
+<li><strong>底层资产</strong>：基金真正买下的那栋楼、那片仓库、那条高速。它是收入的来源。底层资产租不出去，基金就分不出钱；底层资产租金涨了，基金才有更多现金。</li>
+<li><strong>净运营收入NOI</strong>：一年收上来的租金和收费，减去维持资产运转必须花的钱，剩下的经营现金。必要成本包括保安、保洁、维修、园区管理费等。先不扣基金层面的管理费，也不扣借钱利息。它是看一座资产“本身能不能赚钱”的尺子。</li>
+<li><strong>资本化率</strong>：NOI除以资产价格。比如一座资产一年NOI是6500万元，价格是10亿元，资本化率就是6500万÷10亿＝6.5%。它衡量“这座资产每年产出多少经营收益”。价格涨，资本化率降；价格跌，资本化率升。这是简化模型。</li>
+</ol>
+<h3>算一笔账：10万元买10万份，一年能分多少</h3>
+<p>假设有一座物流园，资产价格10亿元。园区一年收租金9000万元，保安、保洁、维修、管理这些必要成本一年2500万元。</p>
+<p><strong>第一步，算NOI。</strong></p>
+<p>9000万元－2500万元＝6500万元。</p>
+<p>这座物流园一年净运营收入是6500万元。</p>
+<p><strong>第二步，算资本化率。</strong></p>
+<p>10亿元＝100000万元。</p>
+<p>6500万元÷100000万元＝6.5%。</p>
+<p>资本化率6.5%，意思是：按10亿元买下，这座资产每年产出6.5%的经营收益。它还不是你最终到手的分红率。</p>
+<p><strong>第三步，看基金层面扣费。</strong></p>
+<p>基金买下物流园，发行10亿份，每份1元，募集（大家把钱交给基金）10亿元。基金每年要付管理费、托管费等，假设合计1000万元。</p>
+<p>6500万元－1000万元＝5500万元。</p>
+<p>这5500万元是可分给基金份额持有人的现金。</p>
+<p>5500万元÷10亿份＝0.055元/份。</p>
+<p>每份一年分0.055元。</p>
+<p><strong>第四步，算你10万元能拿多少。</strong></p>
+<p>你按1元/份买入10万份，本金10万元。</p>
+<p>10万份×0.055元＝5500元。</p>
+<p>现金分红率＝5500元÷10万元＝5.5%。</p>
+<p>你一年收到5500元现金。注意，分红后基金单位净值会除息下调，分红不是凭空多出来的钱。</p>
+<p><strong>第五步，算价格变化后的总回报。</strong></p>
+<p>如果基金价格从1元涨到1.10元，你的10万份市值11万元。加上5500元分红，总资产11.55万元。</p>
+<p>总回报＝（11.55万元－10万元）÷10万元＝15.5%。</p>
+<p>如果价格从1元跌到0.90元，市值9万元。加上5500元分红，总资产9.55万元。</p>
+<p>总回报＝（9.55万元－10万元）÷10万元＝－4.5%。</p>
+<p>分红5.5%，价格跌10%，合起来还是亏4.5%。这就是只看分红率的盲区。</p>
+<p><strong>第六步，看资本化率怎么变。</strong></p>
+<p>同样6500万元NOI，资产价格涨到13亿元，资本化率＝6500万÷130000万＝5.0%。</p>
+<p>资产价格跌到8亿元，资本化率＝6500万÷80000万＝8.125%。</p>
+<p>价格和资本化率反向变动。这就是估值跷跷板在收租资产上的样子。</p>
+<h3>真实世界的历史例子：从首批REITs到金融危机</h3>
+<p><strong>中国例子：2021年首批公募REITs上市。</strong></p>
+<p>2021年6月21日，首批9只公募REITs在上交所、深交所上市，合计募集约314亿元。底层资产包括高速公路、产业园、仓储物流、污水处理。中金普洛斯REIT募集约58亿元，底层资产是7个仓储物流园。它把物流园的租金现金流装进基金，投资者买基金份额，等NOI扣掉基金费用后现金分红。这个案例说明：普通人不用凑几亿元买一栋楼，也能用几千块买一份物流园收租权。</p>
+<p><strong>美国例子：2007—2009年金融危机中的REITs。</strong></p>
+<p>美国上市REITs整体指数从2007年高点跌到2009年低点，最大回撤约七成。商业地产租金收入下降，NOI跟着下降；资产价格下跌，资本化率上升；基金价格大幅回撤。这个案例说明：REITs的底层资产会空置、租金会下调，基金价格也会跌。收租资产不是存款。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“REITs就是买房收租，稳赚不赔。”</strong></li>
+</ul>
+<p>纠偏：房子会空置，租金会下调。假设物流园NOI从6500万元降到5200万元，基金费用仍是1000万元，可分配现金变成4200万元。每份分红＝4200万÷10亿份＝0.042元，10万份只分4200元，现金分红率降到4.2%。价格还可能跌。分红和价格一起看，才叫总回报。</p>
+<ul>
+<li><strong>误解二：“资本化率越高，越值得买。”</strong></li>
+</ul>
+<p>纠偏：资本化率高，可能是价格便宜，也可能是市场担心租金撑不住。两座资产都卖1亿元：A的NOI是650万元，资本化率6.5%；B的NOI是800万元，资本化率8%。B看起来更高，但如果B的租客合同快到期、资产老化，800万元收入未必能维持。资本化率不是存款利率，高收益背后常有高风险。</p>
+<ul>
+<li><strong>误解三：“分红率高，就是好基金。”</strong></li>
+</ul>
+<p>纠偏：分红来自NOI，分红后单位净值会除息下调。你拿5.5%现金分红，价格跌10%，总回报是－4.5%。看REITs，要同时看NOI、资本化率、价格变化和分红，不能只盯一个分红率。</p>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>公募REITs</td><td>大家一起把钱交给一只基金，买下能收租金或收费的资产，再把经营现金分给份额持有人。</td></tr>
+<tr><td>底层资产</td><td>基金真正买下的那栋楼、那片仓库或那条高速，收入靠它产生。</td></tr>
+<tr><td>净运营收入NOI</td><td>一年租金和收费减去保安、保洁、维修、管理等必要成本，剩下的经营现金。</td></tr>
+<tr><td>资本化率</td><td>NOI除以资产价格，衡量一座资产每年能产出多少经营收益。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今日市场动态导读（2026 年 12 月 17 日 · 用学过的词看新闻）</h2>
+<h3>一、10 年期国债收益率跌破 1.5%：无风险利率又低了</h3>
+<p>公开报道显示，12 月 16 日 10 年期国债收益率首次跌破 1.5%。截至 12 月 14 日，这一收益率已逼近 1.5% 关口；同期，中小银行一周内抛售超千亿元。</p>
+<p>先用学过的词翻译。10 年期国债是政府向老百姓借钱打的借条，期限 10 年。它的到期收益率，就是买入后一直持有到期的年化回报。国债利率被视为无风险利率（几乎不用担心借款方赖账）。它跌到 1.5% 以下，意味着整个市场的利率水平在往下走。</p>
+<p>为什么债券会被卖？债券价格和利率反向变动，这就是债市跷跷板。当收益率已经被压到 1.5%，部分机构判断下行空间有限，就先把仓位卖掉。对个人来说，有两件事会发生：一是存款端利息继续变薄；二是手里已有的中长债基金，久期越长，价格上涨空间越受限制，波动风险反而更值得留意。</p>
+<p>财政部 12 月 15 日开展国债做市支持操作，增加国债供给。供给增加，价格会被往下拉、收益率往上推。这与市场里的做多力量相互博弈，也解释了收益率在 1.5% 关口的拉锯。</p>
+<h3>二、美联储加息落地，点阵图可能退场</h3>
+<p>12 月 11 日公开报道显示，美联储加息如期落地，并埋下继续紧缩的伏笔。特朗普把美股大跌归咎于加息。另有报道称，美联储可能放弃“点阵图”。</p>
+<p>点阵图是美联储官员对未来利率路径的匿名预测图。这是简化模型：它不约束任何人，只是给市场一个预期参考。如果它退场，市场就少了一块用来形成预期差的锚。</p>
+<p>机制上，美国加息意味着那边的无风险利率抬升。资金会重新比较两地的名义收益，全球资产价格随之重新定价。前一天的美国 11 月 CPI 数据，是市场判断加息节奏的关键变量。CPI 就是衡量老百姓生活用品价格涨了多少的指数，同比则是和去年同期比。</p>
+<p>对我们这边来说，反映是间接的：外部利率高，会压住国内的降息空间。</p>
+<h3>三、长期资金投向：国债资金进入小区电梯</h3>
+<p>12 月 16 日，江门市政府发布申报通知：2027 年超长期特别国债资金支持老旧小区加装电梯，单台最高补贴 30 万元。</p>
+<p>这是财政政策的落点。超长期特别国债（期限很长的政府借款）筹来的钱，直接投进具体项目。补贴 30 万元买的是实打实的工程，也是下游的消费与投资。</p>
+<p>把三条新闻连起来看，机制就清楚了：一边是利率向下、无风险利率走低；一边是财政政策把钱投向具体领域。对普通人来说，最先感受到的是存款利息变薄，其次才是资产价格的变化。</p>
+<hr>
+<h2 id="sec-5">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<p><strong>练习 1：查你的城市房价收入比</strong></p>
+<p>打开国家统计局网站，找你所在城市最新一年的“城镇居民人均可支配收入”。再打开任意房价 App，查你所在区域二手房的每平米均价。</p>
+<p>用均价乘以一套 90 平米，得到总价。用总价除以“人均可支配收入 × 3”，就是三口之家的房价收入比。</p>
+<p>记下这个数。超过 20，说明这个城市的买房账本很沉；超过 30，压力更大。</p>
+<p><strong>练习 2：找一个公募REITs，看它的收租账</strong></p>
+<p>打开支付宝或任意证券 App，搜索“REITs”，找到一只公募REITs产品。点开它的详情页，找到两样东西：</p>
+<ul>
+<li>底层资产写的是什么？高速公路、产业园、仓储物流，还是保障房？</li>
+<li>它上一年度每份分红了多少？</li>
+</ul>
+<p>用“每份分红 ÷ 当前价格”，粗略算一下它的租售比（这里说的是分派率，大致相当于你买下收租资产的回报率，这是简化算法）。写下来，和第 1 天银行存款利率比一比。</p>
+<p><strong>练习 3：算一遍等额本息和等额本金</strong></p>
+<p>打开手机银行里的“房贷计算器”。假设贷款 100 万，年利率按当前水平填，期限 30 年。</p>
+<p>先算等额本息：记下每月还款额。再切换成等额本金：记下首月还款额和最后一个月还款额。</p>
+<p>把两组数字并排看。等额本息每个月一样多，等额本金前高后低。总利息谁多？你现在心里有数了。</p>
+<hr>
+<h3>间隔复习题（第 16 天）</h3>
+<p><strong>题 1（7 天前 · 第 9 天）</strong></p>
+<p>沪深 300 和中证 500 都是宽基指数。沪深 300 按自由流通市值加权，前几名成分股权重很高。中证 500 覆盖的是中等市值公司。假设一家公司股价大涨，它进入沪深 300 并通过定期调样生效了。对跟踪沪深 300 的指数基金来说，这只新进来的股票会在调样时被买入，还是会被卖出？</p>
+<p><em>(参考答案：被买入。调样生效时，基金按新的成分股名单和权重调整持仓，新进入的成分股需要买入。)</em></p>
+<p><strong>题 2（3 天前 · 第 13 天）</strong></p>
+<p>一只股票市盈率 PE 是 8 倍，盈利增速是 -20%。另一只市盈率 PE 是 25 倍，盈利增速是 30%。前一只看着便宜，但便宜可能是估值陷阱。请用市净率 PB 和净资产收益率 ROE 的关系，解释为什么高 PE 的那只反而可能更值。</p>
+<p><em>(参考答案：高 ROE 的公司用更少的净资产赚更多利润，市场愿意给更高 PE。低 PE 加上负增长，说明利润在缩水，PB 再低也可能继续下跌。PE 要和盈利增速配对看，还要对照历史估值分位。)</em></p>
+<p><strong>题 3（1 天前 · 第 15 天）</strong></p>
+<p>一家公司营业收入 10 亿元，营业成本 6 亿元，期间费用 1.5 亿元。季度末应收账款 2 亿元，经营活动现金流净额只有 0.3 亿元。用毛利率、收现比、净现比三个数，判断它的利润是不是“纸面富贵”。</p>
+<p><em>(参考答案：毛利率 =（10-6）/10 = 40%，正常。收现比 = 销售收到的现金 ÷ 营业收入，经营现金流远低于收入，说明钱被应收账款占住了。净现比 = 经营现金流净额 ÷ 净利润，0.3 亿元远远小于净利润，利润没有变成现金。纸面富贵，警惕。)</em></p>
+<p><strong>题 4（今日巩固 · 第 16 天）</strong></p>
+<p>一套房子总价 300 万，年租金 6 万。贷款 200 万，年利率 3%，30 年等额本息。请算租售比，并说出等额本息在前期主要还的是什么。</p>
+<p><em>(参考答案：租售比 = 6/300 = 2%。年租金回报率 2%，低于多数一年期定存利率。等额本息前期每月还款里利息占比高、本金占比低，越往后本金占比越高。)</em></p>
+<hr>
+<h3>明日预告</h3>
+<p>明天进入下一课进阶实战与市场解读。第一模块，你会拿到一张“账本体检表”，把财报、估值、周期三个维度串起来，看一家公司的钱从哪里来、到哪里去。第二模块，解读最近一个月的真实市场信号：指数调样、利率变化、资金流向，哪些和你手里的工具直接相关。第三模块，留一个问题：当市场一片乐观时，你该看哪个数确认“还没到顶”？明天见。</p>
+</article>
+<nav class="pager">
+  <a href="day_15.html">← 上一课（第 15 天）</a>
+  <a href="day_17.html">下一课（第 17 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一：买房前必须算清的三笔账</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二：房地产周期与风险地图</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜把房子装进基金——REITs实战入门</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今日市场动态导读（2026 年 12 月 17 日 · 用学过的词看新闻）</a></li>
+<li><a href="#sec-5" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>
