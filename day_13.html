@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 13 天｜好东西也要买得便宜：估值入门</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_13">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 13 天｜好东西也要买得便宜：估值入门</h1>
+<div class="meta-strip">
+  <span>📝 约 7,447 字</span>
+  <span>⏱ 预计 21 分钟</span>
+  <span>📑 共 4 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<p>昨天你学会在基金详情页和季报里找三样东西：跟踪的指数、费率、前十大持仓。你已经能看清一只基金“装了什么”。但会看不会比较，等于白看——同样一篮子股票，有人花 100 块买下，有人只花 60 块。今天解决一个最接地气的问题：好东西，怎么买得便宜？</p>
+<ul>
+<li><strong>模块一</strong>：把公司当成一家店，看买下它几年能回本。同一条街两家面馆，一家 8 年回本，一家 15 年回本，哪家更划算？今天讲清市盈率PE的三种算法（静态、滚动TTM、动态），以及为什么用“明年盈利”算出来的数字最容易骗人。</li>
+<li><strong>模块二</strong>：银行、钢厂这类重资产行业，利润表会骗人，得换一把尺子量——看它有多少净资产、分红能给你多少现金回报。今天讲市净率PB、股息率，还有衡量公司赚钱真本事的净资产收益率ROE。</li>
+<li><strong>模块三</strong>：知道单个公司贵不贵，还得知道整个市场贵不贵。今天教你查指数估值表、看历史估值分位，用股债利差ERP判断股票和债券谁更值钱，以及躲开那些“看着便宜、其实是个坑”的估值陷阱。</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜市盈率（PE）：买下一家公司需要几年回本，静态PE、滚动PE(TTM)与动态PE</h2>
+<p>周末刷手机，你看到一条推送：“某银行股市盈率只有 5 倍，比存定期划算。”你转头问朋友：5 倍是什么意思？朋友说：5 年回本。你又往下翻，另一条写着“某科技公司市盈率 60 倍”。你接着问：那这家要 60 年才回本？朋友卡住了。</p>
+<p>这个场景天天发生。同一个词，5 倍和 60 倍，中间差了 12 倍。到底哪个便宜，哪个贵？说“5 倍一定好”的人，通常没算过账。说“60 倍一定是泡沫”的人，也常常被打脸。</p>
+<p>市盈率是普通人看股票最常用的尺子，也是被误用最多的尺子。今天这一模块，我们把尺子拆开，看看刻度是怎么来的，什么时候准，什么时候会骗人。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>估值</strong>：给一样东西估价。菜市场里你估一斤白菜值 3 元，这是估值。放到股票上，估值就是给整家公司估个总价：它值 30 亿元还是 300 亿元。估值不是价格本身，是你心里那杆秤给出的判断。</li>
+</ol>
+<ol>
+<li><strong>市盈率PE</strong>：市值 ÷ 净利润。它回答一个问题：按现在的价格买下整家公司，靠公司每年赚的净利润，几年能赚回买入价。算法只有一道除法，含义只有一句话：几倍就是几年。20 倍，就是 20 年。</li>
+</ol>
+<ol>
+<li><strong>滚动市盈率TTM</strong>：TTM 是“最近十二个月”的意思。分母不用上一个完整年度，改用最近四个季度的净利润，滚着往前走。每过一个季度，就换掉最老的一个季度。它比年度数据新，比预测数据实。</li>
+</ol>
+<ol>
+<li><strong>盈利增速</strong>：今年净利润比去年多百分之几。去年赚 1 亿元，今年赚 1.2 亿元，增速就是（1.2 − 1）÷ 1 = 20%。它是市盈率背后的发动机：利润长得快，高市盈率能被时间消化；利润不涨，高市盈率就是悬在头上的石头。</li>
+</ol>
+<h3>算一笔账：老王包子铺 5 倍，上市公司 20 倍，差在哪</h3>
+<p><strong>第一步，先给包子铺算个价。</strong></p>
+<p>老王包子铺，2025 年全年扣掉房租、面粉、人工，净赚 20 万元。你想盘下来，出价 100 万元。</p>
+<p>市盈率 = 100 ÷ 20 = 5 倍。</p>
+<p>意思是：假设每年都赚 20 万元，一分不多一分不少，你要 5 年才能把 100 万元赚回来。第 6 年开始，赚的才是纯增量。</p>
+<p><strong>第二步，同一家店，三个市盈率不一样。</strong></p>
+<p>老王给你三本账：</p>
+<ul>
+<li>2025 年全年净利润 20 万元。用这个算，静态市盈率 = 100 ÷ 20 = 5 倍。</li>
+<li>最近四个季度：2025 年第四季度赚 5 万元，2026 年一、二、三季度分别赚 6 万、6 万、7 万元，合计 24 万元。用这个算，滚动市盈率TTM = 100 ÷ 24 = 4.2 倍。</li>
+<li>你看老王最近加了外卖窗口，预计 2026 年全年能赚 25 万元。用这个算，动态市盈率 = 100 ÷ 25 = 4 倍。</li>
+</ul>
+<p>三个数：5 倍、4.2 倍、4 倍。同一家店，同一个出价，分母一换，结论就变。静态看去年，TTM 看眼前，动态看预测。动态最乐观，也最容易被老王吹出来。</p>
+<p><strong>第三步，把同样的算法搬到上市公司。</strong></p>
+<p>某上市公司，股票价格（一股卖多少钱）30 元，总股本 1 亿股。</p>
+<p>市值 = 30 × 1 亿 = 30 亿元。</p>
+<ul>
+<li>2025 年净利润 1.5 亿元，静态市盈率 = 30 ÷ 1.5 = 20 倍。</li>
+<li>最近四个季度净利润 1.8 亿元，TTM = 30 ÷ 1.8 = 16.7 倍。</li>
+<li>券商预计 2026 年净利润 2.4 亿元，动态市盈率 = 30 ÷ 2.4 = 12.5 倍。</li>
+</ul>
+<p>注意一件事：这三个数字里，只有前两个是已经发生的事实，第三个是预测。预测会错。所以看动态市盈率，先问一句：这个预测是谁做的，凭什么。</p>
+<p><strong>第四步，把盈利增速放进来，回本年限立刻变形。</strong></p>
+<p>静态 20 倍，如果净利润原地不动，回本要 20 年。</p>
+<p>如果净利润每年增长 20%，我们用 1 单位代表第一年的利润，累计着加：</p>
+<p>第 1 年 1，累计 1；第 2 年 1.2，累计 2.2；第 3 年 1.44，累计 3.64；第 4 年 1.73，累计 5.37；第 5 年 2.07，累计 7.44；第 6 年 2.49，累计 9.93；第 7 年 2.99，累计 12.92；第 8 年 3.58，累计 16.50。</p>
+<p>到第 8 年，累计 20.8，越过 20。所以 20 倍市盈率配上 20% 的盈利增速，回本年限从 20 年缩到约 8 年。</p>
+<p>换成 60 倍市盈率、30% 增速：累计到第 11 年是 56.4，第 12 年是 74.3。约 12 年回本。</p>
+<p>这就是高市盈率的底气来源：不是因为它贵得合理，而是因为利润在替它还债。</p>
+<p><strong>第五步，反过来看股价。</strong></p>
+<p>市盈率保持 20 倍不变，净利润从 1.5 亿元涨到 3 亿元，市值从 30 亿元涨到 60 亿元，股价翻倍。利润涨一倍，股价涨一倍。</p>
+<p>同样是净利润涨到 3 亿元，但市场只肯给 10 倍市盈率，市值还是 30 亿元，股价一动不动。</p>
+<p>你赚的是两份钱：利润增长的钱，和估值变化的钱。第一份靠公司，第二份靠市场情绪。PE 就是那把量第二份钱的尺子。</p>
+<p>这是简化模型：假设利润全部留在公司、不发现金分红，也不考虑把未来的钱按利率折算回今天会缩水。真实世界更复杂，但方向不变。</p>
+<h3>真实世界的历史例子：从 70 倍到 9 倍，再到 70 倍</h3>
+<p><strong>例子一：2000 年的纳斯达克。</strong></p>
+<p>1990 年代末，互联网公司上市就涨。很多公司连净利润都没有，市盈率算不出来，市场就改看“点击量”“浏览量”。2000 年 3 月 10 日，纳斯达克综合指数（纳斯达克市场全部股票组成的指数）收在 5048.62 点。当时整个市场的市盈率被推到 70 倍以上，一批明星公司根本没有正的净利润，分母是负数，PE 失去意义。</p>
+<p>后面发生的事很干脆。2002 年 10 月 9 日，指数收在 1114.11 点。跌幅 =（5048.62 − 1114.11）÷ 5048.62 = 77.9%。跌掉近 78%。</p>
+<p>更狠的是时间。纳斯达克重新站上 5000 点，是 2015 年 3 月。整整 15 年。</p>
+<p>如果用“回本”这把尺子回头看：2000 年高点买入的人，买的是一个 70 倍以上、分母还不稳定的市盈率。70 倍意味着 70 年回本；分母是负的公司，永远回不了本。</p>
+<p><strong>例子二：贵州茅台的 9 倍与 70 倍。</strong></p>
+<p>2013 年，白酒行业遇上两件事：塑化剂事件，和限制三公消费。茅台股价被砸下来。2014 年初，茅台市值约 1370 亿元，2013 年净利润 151.4 亿元。</p>
+<p>静态市盈率 = 1370 ÷ 151.4 ≈ 9 倍。</p>
+<p>9 倍是什么概念？一家年年赚钱、现金分红不断的公司，市场只肯给 9 年回本的价。当时很多人说“白酒不行了”。</p>
+<p>到了 2021 年 2 月 10 日，茅台股价涨到 2601 元，市值约 3.27 万亿元，2020 年净利润 466.97 亿元。</p>
+<p>静态市盈率 = 32700 ÷ 466.97 ≈ 70 倍。</p>
+<p>同一家公司，7 年时间，净利润从 151 亿元涨到 467 亿元，涨了约 2.1 倍；市盈率从 9 倍涨到 70 倍，涨了约 6.8 倍。股价的涨幅，是这两个数字乘在一起。</p>
+<p>再往后看：2024 年 9 月，茅台股价最低跌到 1245 元左右，比 2601 元的高点少了约 52%。净利润还在涨，但 70 倍的市盈率撑不住了。</p>
+<p>两个例子，一个在境外，一个在境内，指向同一件事：市盈率的波动，比净利润的波动大得多。公司还是那家公司，尺子上的刻度能差 7 倍。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“市盈率越低越值得买。”</strong></li>
+</ul>
+<p>打开行情软件，银行股市盈率常年 5 到 7 倍，看着比 60 倍的科技公司便宜十倍。但低市盈率有两种常见来源：一是市场预期它未来的净利润要下滑，分母是去年的，分子已经先跌了；二是周期性行业（业绩随经济周期大起大落的行业，比如钢铁、煤炭）正处在景气顶点，今年的净利润是十年最高，算出来的 PE 自然低。等明年利润腰斩，5 倍会变成 10 倍，股价再跌一半才重新变回 5 倍。低 PE 是提问，不是答案。</p>
+<ul>
+<li><strong>误解二：“市盈率 10 倍，就是 10 年一定回本。”</strong></li>
+</ul>
+<p>这句话有三个前提被省掉了。第一，净利润要能全部落到股东手里，但公司要扩产、要还债、要留现金，分给股东的比例由公司决定。第二，净利润要真金白银，不是会计手法做出来的数字，卖掉一栋楼、拿到一笔补贴，都能让某一年的净利润虚高一截，把 PE 压得很低，第二年就打回原形。第三，这 10 年里的钱要按利率折算回今天，同样 100 万元，第 10 年拿到比今天拿到值钱少。所以 10 倍 PE 只是“在利润不变、全部可支配、不考虑时间价值”下的 10 年。这是简化模型，方向对，精度有限。</p>
+<ul>
+<li><strong>误解三：“市盈率比同行高，就是被高估了。”</strong></li>
+</ul>
+<p>2007 年 10 月 16 日，上证综指（上交所股票整体走势的指数）冲到 6124 点，当时 A 股整体市盈率 50 多倍。很多人拿这个数字和历史比，说“比美国高多了”。可真正的问题是：这个 50 多倍的分母，是当年上市公司净利润的高速增长，增速一旦掉下来，50 倍就无处安放。到 2008 年 10 月 28 日，指数跌到 1664.93 点，跌幅 72.8%。</p>
+<p>反过来，一家公司 PE 高于同行，可能是因为它的盈利增速确实快，可能是它的利润更稳，也可能是纯情绪。判断的方法只有一个：把市盈率和盈利增速放在一起看。增速能撑住市盈率，贵有贵的道理；增速撑不住，再低的市盈率也是陷阱。</p>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>估值</td><td>给一家公司估价，判断它值多少钱，不是它现在卖多少钱。</td></tr>
+<tr><td>市盈率PE</td><td>市值除以净利润，几倍就代表按当前利润几年回本。</td></tr>
+<tr><td>滚动市盈率TTM</td><td>分母换成最近四个季度的净利润，每过一个季度滚动更新一次。</td></tr>
+<tr><td>盈利增速</td><td>今年净利润比去年多百分之几，是消化高市盈率的发动机。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜市净率（PB）与股息率：重资产行业怎么看，分红回报怎么算</h2>
+<p>老王发完工资，习惯性点开手机看行情。一条新闻跳出来：“某银行股股价（每股卖多少钱）5元，每股净资产9元，股息率6%。”他心里一算：5元买9元的东西，打五折，一年还能拿6%分红，这不是白捡？他转头问朋友，朋友说：“银行股破净好几年了，你以为是便宜，市场怕的是坏账（借出去收不回来的钱）。”老王更糊涂了：净资产到底是不是真值9元？股息率6%能不能年年拿到？重资产行业（厂房、机器、设备占大头的行业）为什么不能只看市净率？这三个问题，正好对应今天要讲透的四个词：净资产、市净率PB、股息率、净资产收益率ROE。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>净资产</strong>：公司把能卖的东西全卖掉，把欠别人的钱全还清，最后剩下归股东的钱。会计上就是“资产减负债”。每股净资产，就是净资产除以总股本（公司一共切成的股份数）。它是账面数字，不等于马上能卖这么多钱。</li>
+</ol>
+<ol>
+<li><strong>市净率PB</strong>：每股价格除以每股净资产，也等于总市值除以净资产。它衡量你花多少钱买1元净资产。PB等于1，就是1元买1元；PB等于0.5，就是5毛买1元；PB等于3，就是3元买1元。</li>
+</ol>
+<ol>
+<li><strong>股息率</strong>：一年每股现金分红除以每股价格。你花100元买股票，一年拿到5元现金分红，股息率就是5%。注意，分母是股价，不是净资产。股价跌，股息率会被动变高。</li>
+</ol>
+<ol>
+<li><strong>净资产收益率ROE</strong>：净利润除以净资产。它衡量公司用股东的钱一年能赚多少。ROE等于15%，就是每100元净资产一年赚15元。这个数比PB更能看出生意本身赚不赚钱。</li>
+</ol>
+<h3>算一笔账：一家机械厂的PB、股息率和ROE怎么变</h3>
+<p>老李机械厂上市了，总股本1000万股，每股价格8元。厂里资产1.2亿元，负债4000万元。去年净利润800万元，现金分红400万元。</p>
+<p><strong>第一步，算净资产和每股净资产。</strong></p>
+<p>净资产＝资产－负债＝1.2亿元－4000万元＝8000万元。</p>
+<p>每股净资产＝8000万元÷1000万股＝8元/股。</p>
+<p>现在每股价格8元，市值＝8元×1000万股＝8000万元。</p>
+<p>市净率PB＝8000万元÷8000万元＝1倍，也等于8元÷8元＝1倍。</p>
+<p>意思是你花1元买1元账面净资产，不贵也不便宜。</p>
+<p><strong>第二步，算ROE、每股收益和股息率。</strong></p>
+<p>ROE＝净利润÷净资产＝800万元÷8000万元＝10%。</p>
+<p>每股收益（每股一年赚多少）＝800万元÷1000万股＝0.8元。</p>
+<p>分红率（现金分红占净利润的比例）＝400万元÷800万元＝50%。</p>
+<p>每股分红＝400万元÷1000万股＝0.4元。</p>
+<p>股息率＝每股分红÷每股价格＝0.4元÷8元＝5%。</p>
+<p>你花8元买一股，一年拿0.4元现金，回报率5%。</p>
+<p><strong>第三步，股价跌到5元，数字全变了。</strong></p>
+<p>市值＝5元×1000万股＝5000万元。</p>
+<p>PB＝5000万元÷8000万元＝0.625倍，等于5元÷8元。</p>
+<p>股息率＝0.4元÷5元＝8%。</p>
+<p>净资产和分红都没变，股价一跌，PB从1倍掉到0.625倍，股息率从5%涨到8%。这就是“跌出来的便宜”。</p>
+<p><strong>第四步，利润下滑，便宜可能变陷阱。</strong></p>
+<p>假设今年净利润掉到400万元，厂里决定分红200万元。</p>
+<p>每股分红＝200万元÷1000万股＝0.2元。</p>
+<p>股价还是5元，股息率＝0.2元÷5元＝4%，不是8%。</p>
+<p>ROE＝400万元÷8000万元＝5%。</p>
+<p>PB还是0.625倍，但赚钱能力腰斩。低PB、高股息，可能只是利润下滑前的旧数字。</p>
+<p><strong>第五步，资产缩水，账面净资产要打折。</strong></p>
+<p>厂里机器设备账面值5000万元，真卖只能卖3000万元；应收账款（别人欠的货款）2000万元，有1000万元收不回来。</p>
+<p>调整后净资产＝8000万元－2000万元－1000万元＝5000万元。</p>
+<p>真实PB＝5000万元市值÷5000万元净资产＝1倍。</p>
+<p>账面上0.625倍的“便宜”，扣掉资产水分后变成1倍。重资产行业看PB，关键看资产能不能卖成钱。</p>
+<h3>真实世界的历史例子：银行破净与电信高股息</h3>
+<p><strong>例子一：中国A股上市银行长期破净。</strong> 2023年末到2024年，A股42家上市银行全部破净。工商银行2023年末每股净资产约9.4元，股价约4.7元，PB约0.5倍。按2023年度每股分红约0.306元算，股息率约6.5%。市场为什么给0.5倍PB？因为银行净资产里大量是贷款资产，账面值不等于能收回的钱。2024年，市场担心部分贷款变成坏账，也担心贷款利息收入变薄。0.5倍PB不是白捡，先要扣掉可能收不回的贷款，再看真实净资产还剩多少。</p>
+<p><strong>例子二：美国电话电报公司AT&amp;T的高股息率。</strong> 2020年，AT&amp;T股价约30美元，年度每股分红2.08美元，股息率约6.9%。很多人冲着高股息买入。2022年2月，公司宣布把年度股息从2.08美元砍到1.11美元，降幅约47%。当时股价约23美元，按新股息算，股息率约4.8%。原因不复杂：公司分拆媒体业务后收入减少，自由现金流（公司真正能自由支配的现金）不够支撑旧分红。电信是重资产行业，买设备、建网络要花大钱，资本开支（买设备建厂的钱）吃掉现金流。高股息率是股价跌出来的，分红数字却可能被砍。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“PB低于1就是打折买资产。”</strong> 账面净资产有水分。银行有坏账，工厂有贬值设备，仓库有卖不掉的存货（没卖出去的货）。用前面的机械厂算：账面净资产8000万元，扣掉2000万元收不回的货款和1000万元设备贬值，真实净资产5000万元。5000万元市值除以5000万元净资产，PB从0.625倍变1倍。便宜不便宜，要先把资产打折。</li>
+</ul>
+<ul>
+<li><strong>误解二：“股息率高就是稳赚。”</strong> 股息率等于每股分红除以股价。股价从8元跌到5元，股息率从5%变8%，但你的本金从8元跌到5元，亏了37.5%。而且现金分红要除息（分红后股价相应下调），填权（除息后股价涨回原价）不确定。AT&amp;T股息率一度接近7%，随后分红砍半，股价也没回到30美元。</li>
+</ul>
+<ul>
+<li><strong>误解三：“ROE高就闭眼买，PB高就贵。”</strong> ROE可以靠借钱推高。一家公司资产1亿元，负债8000万元，净资产2000万元，净利润400万元，ROE等于20%。但资产负债率（负债除以资产）是80%，风险不低。反过来，轻资产公司（靠人、软件、品牌赚钱，厂房设备少）净资产小，ROE高，PB自然高。看ROE要拆开负债，看PB要对照ROE。</li>
+</ul>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>净资产</td><td>公司东西全卖掉、欠债全还清，最后归股东的钱，等于资产减负债。</td></tr>
+<tr><td>市净率PB</td><td>每股价格除以每股净资产，衡量你花几元买1元账面净资产。</td></tr>
+<tr><td>股息率</td><td>一年每股现金分红除以每股价格，衡量花100元一年能拿多少现金分红。</td></tr>
+<tr><td>净资产收益率ROE</td><td>净利润除以净资产，衡量每100元股东的钱一年能赚多少。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜指数估值表与股债性价比：历史分位点怎么用、什么时候容易踩进估值陷阱</h2>
+<p>发工资那天，小陈打开基金APP，看到沪深300估值表：滚动市盈率11倍，历史估值分位18%。页面旁边还有一行：股债利差ERP 6.8%，超过过去十年80%的时间。朋友说，这叫便宜，可以买。小陈买了10万元。三个月后，指数跌了8%，估值分位反而升到35%。他问：分位低不是便宜吗，怎么越买越贵？另一位朋友买了一只市盈率5倍的股票，半年后跌了30%，市盈率变成9倍。小陈更糊涂：5倍市盈率还不便宜？这两个问题，一个问估值表怎么读，一个问低估值为什么会骗人。今天把估值表拆成三样东西：排名、比较、利润。先学会读表，再谈买不买。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>历史估值分位</strong>：把今天的市盈率放进过去一段时间里排队，看它排在从便宜到贵的第几成。比如过去十年有2500个交易日，今天排第500位，分位就是500÷2500=20%。20%的意思是，过去80%的交易日比今天贵。窗口换成五年，排名会变。</li>
+</ol>
+<ol>
+<li><strong>低估与高估</strong>：拿价格和利润、利率、历史水平比。便宜叫低估，贵叫高估。10倍市盈率、利润稳定，可能低估；30倍市盈率、利润不涨，可能高估。绝对数字不够，要看参照物。</li>
+</ol>
+<ol>
+<li><strong>股债利差ERP</strong>：常用简化口径是股票盈利收益率（市盈率的倒数：花10元买1元年度净利润，盈利收益率就是10%）减十年期国债到期收益率。ERP越大，股票相对债券越便宜。这是简化模型。</li>
+</ol>
+<ol>
+<li><strong>估值陷阱</strong>：市盈率看着低，利润却要下滑。市盈率=市值÷净利润。利润一降，分母变小，市盈率会自己变高。低估值表上的便宜，可能只是利润还没跌下来。</li>
+</ol>
+<h3>算一笔账：10万元、市盈率10倍和一次利润下滑</h3>
+<p>假设有一座“小城指数”，包含100家公司，总市值100万元，年度净利润合计10万元。你先记住三个数：市盈率=100÷10=10倍；盈利收益率=10÷100=10%；你拿10万元买入，对应年度净利润=10万×10%=1万元。</p>
+<p><strong>第一步，算历史估值分位。</strong> 过去十年有2500个交易日。把每天的市盈率从低到高排队。今天的10倍排第500位。分位=500÷2500=20%。今天比过去80%的交易日便宜，落在低估区间。</p>
+<p><strong>第二步，算股债利差ERP。</strong> 假设十年期国债到期收益率是2.5%。股票盈利收益率=1÷10=10%。ERP=10%-2.5%=7.5%。换成金额：你10万元对应的股票年度净利润是1万元，10万元买国债一年利息=10万×2.5%=2500元。两者差=10000-2500=7500元。7500÷100000=7.5%。ERP就是这7.5%。</p>
+<p><strong>第三步，看利润下滑。</strong> 小城指数净利润从10万元降到5万元，市值还是100万元。市盈率=100÷5=20倍。盈利收益率=5÷100=5%。ERP=5%-2.5%=2.5%。你手里10万元对应的年度净利润从1万元降到5000元。低估值消失了。分位也会从20%往高处跑。</p>
+<p><strong>第四步，看指数下跌。</strong> 如果净利润仍是10万元，指数市值跌20%，总市值变成80万元。市盈率=80÷10=8倍。盈利收益率=10÷80=12.5%。ERP=12.5%-2.5%=10%。今天8倍若排第250位，分位=250÷2500=10%。这时更便宜。可如果利润同时跌一半，市值80万元、净利润5万元，市盈率=80÷5=16倍，盈利收益率=6.25%，ERP=3.75%。指数跌了，估值却没有便宜多少。估值表要三列一起看：市盈率、盈利增速、ERP。</p>
+<h3>真实世界的历史例子：2018年的沪深300与2000年的纳斯达克</h3>
+<p>先看中国。2018年沪深300全年跌25.31%。到2018年12月末，沪深300滚动市盈率约10倍，按当时常用十年窗口，处在历史较低分位。2019年沪深300涨36.07%。用历史估值分位解释：2018年底的位置确实便宜，但便宜只说明排在低位，不说明下个月就涨。2018年初买入的人，先承受25.31%的回撤；2018年底买入的人，2019年拿到36.07%的上涨。同一个低估值分位，买入时间不同，结果差很多。低估与高估要看利润能否稳住。2018年市场担心盈利下滑，估值分位低，价格继续跌，这就是分位指标的时间问题。</p>
+<p>再看美国。2000年3月10日，纳斯达克综合指数收在5048.62点。当时很多公司没有净利润，市盈率算不出，价格靠成交和故事推着走。到2002年10月9日，指数收在1114.11点，跌约78%。用低估与高估解释：没有利润支撑的高价，就是高估。用估值陷阱解释：有些公司利润很小，市盈率看着不高，但利润一断，分母消失，低市盈率变成亏损。2000年到2002年，纳斯达克很多成分股跌去八成，估值表上的“便宜”没有保护价格。高估的顶部，估值分位常常很高；估值陷阱，常出现在利润要下滑的地方。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“历史分位20%就是底，闭眼买。”</strong> 分位只是排名，不是保证。小城指数市盈率10倍、分位20%。净利润降一半，市值不变，市盈率=100÷5=20倍，分位从20%升到80%。指数再跌20%，市值80万元、利润5万元，市盈率=80÷5=16倍，分位仍可能在高处。看分位，必须同时看利润。</li>
+</ul>
+<ul>
+<li><strong>误解二：“市盈率5倍就是低估。”</strong> 市盈率=市值÷净利润。市值100万元、净利润20万元，市盈率=100÷20=5倍。净利润掉到5万元，市值不变，市盈率=100÷5=20倍。5倍变20倍，低估值陷阱就在这里。利润大起大落的行业，在利润最高那年，市盈率往往最低。利润一回落，低市盈率马上消失。</li>
+</ul>
+<ul>
+<li><strong>误解三：“ERP高，股票马上涨。”</strong> ERP=股票盈利收益率-国债到期收益率。股票盈利收益率10%，国债到期收益率从2.5%降到1.5%，ERP从7.5%升到8.5%。股票价格没动，ERP却变高了。ERP高只说明股票相对债券便宜，可能因为债券利息更低，也可能因为市场担心利润下滑。它不保证短期收益。</li>
+</ul>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>历史估值分位</td><td>把今天的市盈率放进过去多年里排队，看它排在便宜到贵的第几成。</td></tr>
+<tr><td>低估与高估</td><td>拿价格和利润、利率、历史水平比，便宜叫低估，贵叫高估。</td></tr>
+<tr><td>股债利差ERP</td><td>股票盈利收益率减国债到期收益率，数值越大，股票相对债券越便宜。</td></tr>
+<tr><td>估值陷阱</td><td>市盈率看着低，但净利润要下滑，低市盈率很快变高，便宜变成贵。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<p><strong>练习一：查一只指数的“历史估值分位”</strong></p>
+<p>打开你买基金用的 App（天天基金、支付宝理财通的“指数估值”栏目，或者中证指数官网），找到沪深300指数。</p>
+<p>看三个数：市盈率PE、市净率PB、历史估值分位。</p>
+<p>记下那个百分数。比如显示 30%，意思就是：过去十年里，有 70% 的时间，这个指数比现在贵。</p>
+<p>一句话验证：分位数越低，说明现在买的价格在历史上越便宜。</p>
+<p><strong>练习二：算一只股票的股息率</strong></p>
+<p>打开同花顺或雪球，搜一只你听说过的银行股，比如工商银行。</p>
+<p>找到“股息率”那一栏，通常在“估值”或“分红”页面。</p>
+<p>再自己动手核一遍：近 12 个月每股分红 ÷ 现在股价 = 股息率。</p>
+<p>对照一下：App 显示 5%，和你算的差多少？差得远，说明你取的分红口径不对——App 多用最近一个完整年度的分红。</p>
+<p>这是简化模型，真实算法会区分“税前”“税后”。</p>
+<p><strong>练习三：看一次股债利差</strong></p>
+<p>打开财经 App 的“估值”页面，找“股债利差”或“ERP”。</p>
+<p>它等于：沪深300的市盈率倒数 − 十年期国债收益率。</p>
+<p>看到数字 5% 左右，说明股票相对债券的性价比处在中间位置；数字越高，股票的相对吸引力越大。</p>
+<p>再点开旁边的“历史分位”，看当前处在什么位置。这一步最关键：单看数字没意义，要跟自己的历史比。</p>
+<p>做完三个练习，你就摸到了估值的三把尺子：<strong>贵不贵、分红厚不厚、跟债券比划不划算。</strong></p>
+<h3>间隔复习题（第 13 天）</h3>
+<p><strong>1.（1 天前 · 第 12 天）</strong></p>
+<p>小王看中两只基金。A 基金累计净值 2.5 元，复权单位净值 3.8 元；B 基金累计净值 3.2 元，复权单位净值 3.3 元。哪只基金把分红再投入后的真实赚钱能力更强？为什么不能只看累计净值？</p>
+<p><em>(参考答案：A 基金更强。复权单位净值把分红重新投回去计算，反映持有人真拿到手的全部回报。A 的累计净值和复权净值差 1.3 元，说明分红多且再投资贡献大；B 两者几乎相等，分红很少。累计净值只加回分红金额，没算分红再投的复利。)</em></p>
+<p><strong>2.（3 天前 · 第 10 天）</strong></p>
+<p>某沪深300 ETF 场内价格 4.02 元，同一时刻 IOPV参考净值 4.00 元。场内溢价率是多少？这时该在场内追买，还是走场外申购？</p>
+<p><em>(参考答案：溢价率 =（4.02−4.00）÷4.00 = 0.5%。溢价时场内买贵了，走场外申赎更划算。反过来，折价时才考虑场内捡便宜。)</em></p>
+<p><strong>3.（7 天前 · 第 6 天）</strong></p>
+<p>某公司总股本 10 亿股，股价 20 元，你算出市值 200 亿元。它宣布每股现金分红 1 元，除息日当天股价会怎么变？如果一个月后股价回到 20 元，这个现象叫什么？</p>
+<p><em>(参考答案：除息日股价理论上下调 1 元，变成 19 元，因为公司账上少了 10 亿元现金。一个月后回到 20 元叫填权，股东既拿到 1 元分红，又拿回股价，这才是真赚。)</em></p>
+<p><strong>4.（今日巩固 · 第 13 天）</strong></p>
+<p>某股市盈率PE 只有 6 倍，看着很便宜。但它近三年净利润每年下滑 20%，行业还在萎缩。你该买吗？这属于哪个概念？</p>
+<p><em>(参考答案：不该只看PE 就买。这属于估值陷阱——便宜有便宜的原因，盈利在萎缩，明年的PE 可能反而更高。要结合盈利增速、ROE、行业前景一起看，低估值必须配上不塌的盈利才有意义。)</em></p>
+<h3>明日预告</h3>
+<p>明天是第 14 天，我们把 13 天的零件拼成一台机器：<strong>你的第一套投资系统。</strong></p>
+<p>三个问题，明天全部回答：</p>
+<p>第一，为什么不把所有钱押在一种资产上？股和债怎么搭，才能让账户跌得少、拿得住？我给你看一组真实数字：同样一笔钱，两种搭配，回撤差多少。</p>
+<p>第二，定投为什么能摊平成本？人人都说的“微笑曲线”，有个前提条件——不满足它，越投越亏。这个前提是什么，明天讲透。</p>
+<p>第三，账户赚了钱，什么时候该卖一点、买一点？这叫动态再平衡，一套机械规则，替你做决定，省掉纠结。</p>
+<p>最后还有新手最常踩的五种心理误区，附两周总复习测验。明天这一课，是把知识变成动作的一课。</p>
+</article>
+<nav class="pager">
+  <a href="day_12.html">← 上一课（第 12 天）</a>
+  <a href="day_14.html">下一课（第 14 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜市盈率（PE）：买下一家公司需要几年回本，静态PE、滚动PE(TTM)与动态PE</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜市净率（PB）与股息率：重资产行业怎么看，分红回报怎么算</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜指数估值表与股债性价比：历史分位点怎么用、什么时候容易踩进估值陷阱</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

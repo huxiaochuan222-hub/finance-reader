@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 20 天｜第20天：金融危机复盘——从杠杆到挤兑，看懂崩盘如何发生，以及你的账户如何不陪葬</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_20">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 20 天｜第20天：金融危机复盘——从杠杆到挤兑，看懂崩盘如何发生，以及你的账户如何不陪葬</h1>
+<div class="meta-strip">
+  <span>📝 约 8,593 字</span>
+  <span>⏱ 预计 25 分钟</span>
+  <span>📑 共 5 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<blockquote>
+<p><strong>今日导读</strong>：进入进阶阶段后，除了三个核心模块，文末还会附上<strong>今日市场动态导读</strong>，用已学概念读懂最新财经要闻。</p>
+</blockquote>
+<p>昨天你替 30 年后的自己算了一笔养老账：社保打底、年金添砖、个人养老金省税。这笔钱能不能到手，前提是中间几十年金融系统别在脚下塌方。崩盘的算术题做错在哪，普通人又怎么不跟着受损？</p>
+<ul>
+<li><strong>模块一</strong>：崩盘的地基。借钱越多，摔得越疼？杠杆、明斯基时刻、债务通缩螺旋、资产负债表衰退，讲清崩盘怎么起头。</li>
+<li><strong>模块二</strong>：危机现场。银行挤兑（储户排队取钱）、道德风险（赚归自己、亏丢给政府）、量化宽松（央行印钱买资产）、主权债务危机（国家还不上钱），四场真实现场拆开看。</li>
+<li><strong>模块三</strong>：普通人的防御工事。尾部风险（概率极低却一击致命）、危机传染（火从一家烧到一片）、避险资产（出事时反而涨的东西）、压力测试（给自家算一次破产演习）。看懂这些，账户不必陪葬。</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜崩盘的地基——杠杆、明斯基时刻与债务通缩螺旋</h2>
+<p>12月工资到账，手机弹出两条新闻：一条说某地房价跌回几年前，一条说某家房企在重组债务。朋友问你：我首付60万买300万的房，房价跌20%，是不是只亏60万？你算完发现，首付正好亏光。房价再跌10%，房子卖掉还不够还贷款。价格只跌三成，本金却倒欠。问题不在房价本身，在借钱买房这个动作。借钱会放大涨，也会放大跌。放大到某个点，新借的钱接不上，资产价格掉头，大家忙着还债，消费和收入一起缩。今天四个词，讲清这条链条的地基：杠杆、明斯基时刻、债务通缩螺旋、资产负债表衰退。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>杠杆</strong>：用借来的钱放大自己的本金。你有1块钱，借9块，买10块钱资产，杠杆就是10倍。资产涨10%，你赚1块，本金翻倍；资产跌10%，你亏1块，本金归零。公式：杠杆倍数＝总资产÷自有本金。借的钱要付利息，利息是杠杆的固定成本。</li>
+</ol>
+<ol>
+<li><strong>明斯基时刻</strong>：资产价格靠“借新钱接力”撑住，一旦新钱接不上，价格下跌，大家卖资产还债，集中爆掉的那个临界点。它不一定是某一天，更像水烧到100度。之前每笔债都还得上，之后突然很多人还不上。</li>
+</ol>
+<ol>
+<li><strong>债务通缩螺旋</strong>：大家先还债，少消费、少投资；别人的收入就下降；收入下降后更还不起债，于是更省钱；物价跟着跌，欠的钱实际变重。一圈一圈往下转。通缩就是物价普遍下跌，前面学过。</li>
+</ol>
+<ol>
+<li><strong>资产负债表衰退</strong>：资产缩水，负债不变。企业和家庭发现“先还债最安全”，不借钱、不花钱。哪怕利率很低，也没人愿意借。经济从“借钱扩张”切换到“省钱还债”。</li>
+</ol>
+<h3>算一笔账：一套300万的房，怎么把首付亏光</h3>
+<p>第一步，算杠杆。房子总价300万。首付（自己先掏的那部分房款）60万，贷款240万。杠杆倍数＝300÷60＝5倍。家庭月收入2万，贷款30年，利率4%，等额本息月供约1.15万。月供占收入57.5%。工资一发，一半多先给银行。</p>
+<p>第二步，房价跌20%。房子值240万。负债还是240万。净资产＝240－240＝0。60万首付归零，亏损100%。房价跌30%，房子值210万，净资产＝210－240＝－30万。房子卖掉，还欠银行30万。这就是杠杆：价格跌20%，本金亏100%；跌30%，本金亏光还倒欠。</p>
+<p>第三步，家庭开始省钱。原来月消费7000元，现在砍到4000元。楼下包子铺日流水从2000元降到1500元，降25%。包子铺月利润从6000元降到2000元。包子铺之前借30万扩店，每月还8000元。利润2000元不够还，只能裁员1人，给剩下的人降薪。</p>
+<p>第四步，被裁的人收入从1.2万降到6000元，他家月供5000元，立刻紧张。他也砍消费。小城消费再降，包子铺流水再降。物价同比跌2%，100万债务的实际负担约等于102万。欠的钱数字没变，能买的东西变多，债务实际变重。大家更不敢花，更想还债。这就是债务通缩螺旋。</p>
+<p>第五步，触发明斯基时刻。小城10户高杠杆家庭，有3户断供（停止还月供）。银行收房拍卖（把房子卖掉抵债）。市场上突然多出3套急卖房，房价再跌10%。新买家一看还在跌，不接。借新钱还旧钱的路断了。价格下跌、卖资产、还债、再下跌，转起来。</p>
+<p>第六步，资产负债表衰退。房价跌后，家庭净资产变负。企业看到订单减少，不扩店，先还贷款。银行看到坏账，收紧贷款。利率从4%降到2%，月供降到约8870元，家庭还是不敢借。因为资产端在缩，负债端没少。低利率推不动借钱。</p>
+<h3>真实世界的历史例子：美国2008年与日本1990年代</h3>
+<p><strong>美国2008年。</strong> 2000年前后利率低，很多人用低首付买房。次级住房贷款（给收入低、信用差的人发的房贷）大量发放。美国居民住房抵押贷款债务从2000年约4.8万亿美元升到2007年约10.6万亿美元。房价Case-Shiller指数从2006年峰值到2009年低点跌约27%。房价跌，房子值钱不够还贷款，断供增加。2008年9月，大型金融机构雷曼兄弟破产，成为明斯基时刻的标志。银行收紧贷款，家庭省钱还债，消费和投资下降。美国失业率2009年10月到10.0%，CPI在2009年同比为-0.4%。美联储把利率降到0～0.25%，还搞量化宽松（央行直接买债券向市场放钱）。钱很便宜，家庭和企业仍在修复资产负债表。债务通缩螺旋走了一圈。</p>
+<p><strong>日本1990年代。</strong> 1980年代日本利率低，土地和股票被拿来抵押借款，企业和高杠杆家庭一起扩张。日经225指数1989年12月最高38915点，1992年8月跌到约14300点，跌约63%。城市地价1991年后长期下跌。企业资产缩水，负债还在，于是把利润拿去还债，不借钱扩产。日本央行1999年把利率降到接近零，企业还是不借。这就是资产负债表衰退：资产端缩，负债端硬，大家先修表。政府只能加大支出托底。日本政府债务占GDP比重从1990年前后约60%多升到2000年前后约140%。利率降到零，借钱的人仍然少。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“杠杆只放大收益，跌了最多亏本金。”</strong> 纠偏：本金可以亏光，还能倒欠。300万房，首付60万，跌20%本金归零；跌30%净资产-30万。卖房还欠银行30万，不含税费和利息。</li>
+<li><strong>误解二：“明斯基时刻就是某天股市暴跌。”</strong> 纠偏：它是债务接力的临界点。可能先表现为违约增加、房子拍卖、银行收紧贷款。时间不精确，资产价格下跌只是表象。</li>
+<li><strong>误解三：“大家都省钱是好事，经济不会变差。”</strong> 纠偏：你的支出是别人的收入。全家砍消费，包子铺利润降，店员被裁，收入再降。物价跌2%，100万债务实际负担约等于102万。利率降到很低，家庭和企业仍可能不借，这就是资产负债表衰退。</li>
+</ul>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>杠杆</td><td>借来的钱放大本金，涨跌都按总资产算，亏光本金还能倒欠。</td></tr>
+<tr><td>明斯基时刻</td><td>借新钱接不上的临界点，大家卖资产还债，价格集中下跌。</td></tr>
+<tr><td>债务通缩螺旋</td><td>还债省钱让收入降、物价跌，债务实际变重，再逼人省钱。</td></tr>
+<tr><td>资产负债表衰退</td><td>资产缩水负债不变，家庭企业先还债，利率再低也不借。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜危机现场复盘——银行挤兑、道德风险、量化宽松与主权债务危机</h2>
+<p>2026 年 12 月，你刷手机，看到一条新闻：某地一家小银行网点门口排起长队，有人凌晨三点来取钱。你手里正好有这家银行的定期存款，20 万元，还有半年到期。取出来，利息按活期算，损失几千块。不取，万一银行真出事呢？同一周，另一条新闻说，欧洲某个国家的国债收益率创了新高，当地人也在排队取现金。你有点懵：银行不是有存款保险吗？政府不是能印钱吗？为什么一个国家会还不上债？</p>
+<p>这一课不给你现成结论。只把你在这个场面里会听到的四个词拆开，配上一笔笔能算的账。算完之后，你自己就能判断：那条队伍，到底该不该排。</p>
+<h3>先用大白话认清这几个新词</h3>
+<p><strong>1. 银行挤兑</strong></p>
+<p>一家银行手里没有那么多现钱，大部分存款已经放贷放出去了。所有储户知道这一点，也都知道别人知道这一点。于是每个人都在猜“别人会不会先去取”。猜的结果是：只要够多的人同时去取，这家本来还得上钱的银行，会被取到还不上钱。挤兑不是银行先亏了钱才发生，是“大家都怕它出事”这件事本身把它推倒。这是自我实现的预言。</p>
+<p><strong>2. 道德风险</strong></p>
+<p>出了事有人兜底，你就容易不再那么小心。存款保险说“50 万元以内全赔”，银行股东心里就可能想：那我多放几笔高风险贷款，赚了归我，亏了有兜底。同一个词也用在政府身上：大家都相信“大机构不会倒”，就都去追大机构的债，不去算它到底还得起还不起。“兜底”是一份保险，保险费就是被改变的行为。</p>
+<p><strong>3. 量化宽松</strong></p>
+<p>利率降到接近零，再降也没多少空间了（这叫零利率下限）。央行就换一种做法：直接印钱，去市场上买国债、买机构债，把长期利率压下来，也把现金塞进市场。这些资产被央行买进来，就是央行资产负债表变大；“量化”指的是直接定一个买入规模，不再只调一个价格。“宽松”是结果：钱多了，借钱便宜了。</p>
+<p><strong>4. 主权债务危机</strong></p>
+<p>政府欠的钱，还不上了，或者市场怀疑它还不上了。政府和企业最大的不同是：政府能收税，也能印钱，所以一个主权国家发生“危机”，往往不是账面上绝对没有钱，而是市场不信了。市场不信的时点一到，它再借新钱的成本会跳升，旧的债还得还，新的钱借不到。主权债务危机通常伴随两个结果：本币大幅贬值，或者被迫赖账、重组债务。</p>
+<h3>算一笔账：一家“安心城商行”的挤兑推演</h3>
+<p>我们把一家小银行简化：它叫安心城商行。这是简化模型，数字是我配的，但比例贴合现实银行的真实量级。</p>
+<p><strong>第一步：看它手里有什么</strong></p>
+<p>安心城商行有 100 个储户，每人存 10 万元，总存款 10 亿元。</p>
+<p>它留下 1 亿元现金应付日常取款，其余 9 亿元全放贷给了本地企业、买了长期债。</p>
+<p>10 存 1，比例是 10 比 1。这 1 亿元就叫它的“现钱”，10 亿元全是它的“负债”。</p>
+<p><strong>第二步：平时，一切正常</strong></p>
+<p>100 个人同一天来取钱的概率很低。每天来取的钱大概几十万元，1 亿元现钱绰绰有余。</p>
+<p>银行赚什么？它是靠存贷利差。存款付给储户 2% 年利率，贷款收企业 4。5% 年利率，差 2。5 个百分点。10 亿元存款里有 9 亿元放出去，一年毛利差约 2 亿元的四分之一，也就是 2250 万元这个量级。很稳的生意。</p>
+<p><strong>第三步：坏消息来了，但坏消息本身不致命</strong></p>
+<p>新闻说：安心城商行有两笔贷款收不回来了，合计 5000 万元。</p>
+<p>这确实疼，5250 万元的年利润要少掉一大块，但只要没人挤兑，这笔损失还能用几年利润慢慢消化。银行的净资产是正的。</p>
+<p>问题在于：它损失 5000 万元这件事，只有它自己和监管知道。现在所有人都能猜到。</p>
+<p><strong>第四步：队伍开始变长</strong></p>
+<p>第一个储户想：我要用钱。他取 10 万元。</p>
+<p>第十个储户想：听说它亏了，我先取。他取 10 万元。</p>
+<p>第三天，网上说“取款在排队”，剩下的 90 个人同时算了一笔账：现钱只有 1 亿元，如果大家一起取，前 10% 的人拿得到全额，后面的人只能拿回一部分。</p>
+<p>于是“谁先到谁先拿”，100 个人一起冲进去。</p>
+<p>现钱 1 亿元除以每人 10 万元，只能兑现第 1 个到第 10 个储户。第 11 个人开始，队伍变成了空转。</p>
+<p>本来亏 5000 万元还能活的银行，被这支队伍 3 天推倒。</p>
+<p><strong>第五步：挤兑的账，和处置的账</strong></p>
+<p>如果没人挤，银行卖资产的时点可以慢慢挑，损失 5000 万元。</p>
+<p>如果有人挤，银行必须在两天内把 9 亿元的贷款和长期债变卖筹现金，一天里甩卖大额资产往往要打折，10% 到 30% 的折价都可能出现。9 亿元的资产打 8 折，就是 1。8 亿元的窟窿。5000 万元把队伍请来了，1。8 亿元的折价把银行彻底掏空。</p>
+<p>这就是前面说的自我实现的预言：损失是从队伍里长出来的，不是从坏消息里长出来的。</p>
+<p><strong>第六步：50 万元的存款保险能挡住多少</strong></p>
+<p>存款保险给每个储户最多赔 50 万元。我们这家银行的储户每人存 10 万元，10 万元块头在 50 万元以内，全赔。</p>
+<p>那为什么还要排队？因为存款保险赔付需要时间。如果一家银行兑付的现金流不顺畅，冻结一两天，代价最重的是那些拿了钱要急用、或者账上只剩活期存款的人。存款保险兜的是本金安全，兜不住“今天就要用钱”的 inconvenience。</p>
+<p>还有一个更隐蔽的算术：存款保险赔的是“这个储户在这个法人银行的总余额”。你要是把 60 万元拆成 6 家银行各 10 万元，6 家全赔；但你要是把 60 万元全放在一家银行，其中 10 万元就没被保险覆盖。同一份保险，放法不同，赔法不同。</p>
+<h3>真实世界的历史例子：两家银行的现金流</h3>
+<p><strong>例子一：2023 年美国硅谷银行（Silicon Valley Bank）</strong></p>
+<p>2023 年 3 月 8 日，硅谷银行宣布要卖 210 亿美元资产、认亏约 18 亿美元，并增发股份补充资本。3 月 9 日，储户一天之内挤兑取走 420 亿美元，占它存款的四分之一左右，这笔钱银行压根没现成准备。3 月 10 日，监管机构接管。</p>
+<p>它并不是资本金先归零：它的账面资产还比负债多，但资产多是长期国债和机构债，在利率上升时估值下跌，一卖就亏。前面算术第五步的“一天甩卖要大折价”，在这里从折价变成跌价变现，卖成了账面上原本不存在的亏损。</p>
+<p>更关键的是信息在手机里传开的速度。过去的挤兑从排队等到挤满要几天，2023 年它在社交平台上传播，从坏消息到最后一天只隔了一夜。同样的事情，2023 年 3 月还发生在签名银行（Signature Bank）；之后监管机构为硅谷银行的所有存款，包括超过 25 万美元的部分，都做了全额担保存取，这也是“存款保险上限”在实际处置时经常被人误解的地方。</p>
+<p><strong>例子二：1997 年亚洲金融危机与韩元危机的“主权”一面</strong></p>
+<p>1997 年，泰铢在 7 月 2 日被泰国央行宣布放弃钉住美元，浮动开始后短期贬值超过一半；按全年看，泰铢兑美元从 25 左右走到 1998 年初的 55 附近。泰国当时外债约 900 多亿美元，其中相当部分是短期外债，而外汇储备只够支撑几个月。</p>
+<p>再看韩国的同一段路：1997 年 11 月韩国外汇储备约 300 亿美元出头，短期外债超过 600 亿美元；储备不够立刻偿还，市场一发现这件事，银行和企业的外债一到期就再借不到、还不上。1997 年 11 月韩国向国际货币基金组织求助，金额约 210 亿美元。注意这条线：韩国手里确实还有资产，只是资产的变现赶不上短期外债的到期日。主权债务危机的国际版本，往往不是没有资产，而是“本币资产换不到那一笔必须马上支付的外币”。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“银行有存款保险，所以挤兑不可能发生。”</strong></li>
+</ul>
+<p>存款保险保单本身有上限：中国是同一存款人在同一家银行 50 万元以内全额赔；美国是 25 万美元。硅谷银行在 2023 年、美国对它的所有存款人都做了全额担保存取，这属于特殊处置，不是常规规则。更重要的是：银行挤兑真正的代价是那些活期存款和急用资金，存款保险赔得及时，但赔付要等时间。一个储户手上只有 10 万元，保险全赔，他照样会为了“今天要用钱”去抢。挤兑不是“钱到底安不安全”的问题，是“钱今天在不在”的问题。</p>
+<ul>
+<li><strong>误解二：“国家直接印钱把债还上就好了，主权债务不会出事。”</strong></li>
+</ul>
+<p>如果你这个国家借的是自己的货币，理论上是能印的，代价是通货膨胀。但 1997 年泰国、韩国的外债是用美元计价的，而它们不能印美元。主权债务危机里真正踢门的是“外币债务”：你有本币，但市场要美元。本币一贬值，比如韩元从 1000 多兑 1 美元走向 2000 兑 1 美元，同样一笔 100 亿美元的外债，用韩元算的负担就翻了一倍。印钞解决不了外债，只会加重本币计价那一半的压力。</p>
+<ul>
+<li><strong>误解三：“量化宽松是央行给市场发钱，人人有份，稳赚。”</strong></li>
+</ul>
+<p>量化宽松是央行买债。央行买入时，国债被换成现金，卖债机构（银行、保险公司等）手里多了钱，但这笔钱的去向是它们自己决定的：可能买别的资产，可能买股票，可能只是留存。直接受益的是资产价格，而不是每个人的工资。而且量化宽松退出时（缩表、加息）是反向的：长期利率抬头，前几年因低利率显贵的资产都会重新定价。美联储在 2022 年 3 月之后进入激进加息、2022 年 6 月开始缩表，就是这个反向过程。你把它当免费的午餐，很可能在结束那天才结账。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>银行挤兑</td><td>很多储户同时怕银行出事、同时去取钱，结果把本来还撑得住的银行取到兑不出来；是“大家都怕”造成的自我实现。</td></tr>
+<tr><td>道德风险</td><td>有人兜底，你就容易放松警惕；被保障的一方把风险放大了，代价由兜底的人承担。</td></tr>
+<tr><td>量化宽松</td><td>利率降到接近零之后，央行直接印钱买国债等资产，把长期利率压下来并把现金注入市场。</td></tr>
+<tr><td>主权债务危机</td><td>政府还不起债，或市场不信它还得起；常伴随本币大幅贬值、借新债成本跳升，或被迫重组。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜普通人的防御工事——尾部风险、危机传染、避险资产与家庭压力测试</h2>
+<p>发工资那天，小陈先做了一件事。他把三笔钱分开：这个月要付的房贷和菜钱。存起来、暂时不用的应急钱。以及投进偏股混合型基金里的钱。前两笔，他心里有底。第三笔，他盯着账户里浮动的收益。有个问题一直绕着：市场好的时候，自己算得挺清楚。真遇上一次“十年一遇”的事，家里这点钱会跌成什么样，他从来没认真算过。</p>
+<p>多数人在赚钱时做计划，在亏钱时才想退路。顺序反了。</p>
+<p>这个模块讲的就是把顺序倒回来。先算最坏情况，再谈收益。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>尾部风险</strong>：按概率曲线看，绝大多数日子都是平淡的“中间地带”。但曲线的两条尾巴上，藏着极小概率、极大伤害的事件。2008 年全球金融危机、2020 年 3 月全球股市暴跌，都在尾部。大白话：<strong>不常发生，一旦发生就要命的风险。</strong>它和“波动”不一样。波动是天天小摇晃，尾部风险是一年一次的大塌方。</li>
+</ol>
+<ol>
+<li><strong>危机传染</strong>：一家出问题，牵出一串。银行倒闭导致企业贷不到钱，企业裁员，员工还不上房贷，房价再跌，银行坏账更多。这条链子一扣一扣传下去，就是传染。大白话：<strong>风险和感冒一样，会顺着关系网传给别人。</strong></li>
+</ol>
+<ol>
+<li><strong>避险资产</strong>：恐慌来临时，资金从股票、高收益债券里跑出来，涌向一些价格更稳的东西。常见的避险资产是国债（政府打的欠条，第 5 天讲过）、黄金、部分外币存款。大白话：<strong>别人慌的时候，大家抢着抱的那根柱子。</strong>它不一定涨，但它跌得少。</li>
+</ol>
+<ol>
+<li><strong>压力测试</strong>：银行监管机构会逼银行做这道题：假设房价跌三成、失业率翻倍、股市腰斩，你的资本金够不够撑住？家庭一样可以做。大白话：<strong>先假设最坏的情况，再算自己扛不扛得住。</strong></li>
+</ol>
+<h3>算一笔账：一个三口之家的最坏三个月</h3>
+<p>设小陈家：夫妻税后月收入 2.2 万元，每月房贷 8,000 元，生活开销 6,000 元，孩子教育 2,000 元。手里有 20 万元：8 万在货币基金做应急备用金，12 万在偏股基金和股票里。</p>
+<p><strong>第一步，算“每月必须流出的钱”。</strong></p>
+<p>8,000 + 6,000 + 2,000 = 1.6 万元。</p>
+<p>这是家庭的“固定支出底盘”。收入再变，这个数字基本不动。</p>
+<p><strong>第二步，算正常情况下的月度结余。</strong></p>
+<p>2.2 万 − 1.6 万 = 0.6 万元。</p>
+<p>一年结余 7.2 万元。这个数字让很多人心里踏实，也正是“乐观时做计划”的来源。</p>
+<p><strong>第三步，模拟一次尾部风险：夫妻一方失业 6 个月。</strong></p>
+<p>收入从 2.2 万降到 1.1 万。</p>
+<p>1.1 万 − 1.6 万 = <strong>−0.5 万元/月</strong>。</p>
+<p>每月净流出 5,000 元。6 个月共 3 万元。这笔缺口得由应急备用金来填。</p>
+<p><strong>第四步，把两头叠在一起——失业同时遇上股市回撤 40%。</strong></p>
+<p>应急备用金 8 万，够 16 个月。但偏股那 12 万，缩水到 12 × (1 − 40%) = 7.2 万。账面净值少 4.8 万元。</p>
+<p>总资产：8 + 7.2 = 15.2 万元，相对 20 万，最大回撤 24%。</p>
+<p><strong>第五步，算一个关键比例。</strong></p>
+<p>需要优先保证的钱，是 6 个月缺口 3 万 + 一段过渡期的生活开销。假设把关键资金划在 12 万元。</p>
+<p>12 万 ÷ 1.6 万 = <strong>7.5 个月</strong>。</p>
+<p>意思是：即便收入断掉，压在稳健资产里的钱还能顶上 7.5 个月烧钱。如果这两个数字对不上，答案很清楚：应急备用金太少，或者固定支出太高。</p>
+<p><strong>第六步，算“不能同时发生”的假设。</strong></p>
+<p>失业和股市腰斩可能同时来，这正是尾部风险的特点。所以做计划时，别只算“最可能”，要算“撑不撑得住”。</p>
+<p>压力测试的结果不是预测。它只是一张“打不垮的底线表”。</p>
+<h3>真实世界的历史例子：两次尾巴上的时刻</h3>
+<p><strong>例子一：2008 年美国金融危机。</strong>这一年连锁反应是教科书级的危机传染。2008 年 9 月，拥有 158 年历史的雷曼兄弟申请破产保护；随后大量金融机构出现兑付困难，银行间资金市场几乎停摆。美国失业率从 2008 年初约 5% 升到 2009 年 10 月的 10% 左右。标普 500 指数从 2007 年 10 月高点跌至 2009 年 3 月低点，跌幅约 57%。同期美国 10 年期国债收益率一路走低，国债这类避险资产受到追捧；黄金从 2008 年低点 700 美元附近，2011 年 9 月涨到 1,900 美元上方。</p>
+<p>用今天的概念解释：这就是尾部风险——平时没人提的小概率，一次全来了。银行、企业、家庭三方传染，谁也躲不开。当时能跌这么少或者还涨的，正是避险资产。如果你在 2007 年做过压力测试，就是预演“股票腰斩”的情形，可能就不会把全部积蓄押进偏股基金。</p>
+<p><strong>例子二：2015 年 A 股急跌。</strong>2015 年 6 月中旬，上证综指在 5,100 点上方见顶；到 8 月底跌到 2,850 点附近，两个多月跌幅超过 40%。不少高融资买入的股民，账户在下跌中被动平仓，损失被放大。同期中证全债指数小幅上涨。国债、短债基金（投短期债券的基金）成了那年少数“不亏气”的地方。</p>
+<p>这个案例点明一个关键：<strong>同样一次市场大跌，股民和债民体验完全相反。</strong>这就是避险资产的存在价值，也是资产配置的意义所在。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“避险资产就等于稳赚不赔。”</strong> 不成立。避险资产是“相对少跌”，不是“绝对不跌”。2013 年 6 月，美国国债也在几周内快速下跌：当时市场预期美联储要缩减买债，10 年期美债收益率大幅跳升，债券价格跟着跌。2022 年更典型：美国通胀高企，美联储大幅加息，美股和美债同时下跌，当年美国国债指数的跌幅约在 13% 左右，这是几十年来最差的一年。<strong>连国债都可能会跌。</strong>避险资产只是把“跌的幅度”和“跌的时间”压缩到一个可承受的范围。</li>
+</ul>
+<ul>
+<li><strong>误解二：“市场跌了，我就卖出，所以没关系。”</strong> 卖出只是把账面亏损失现。再算一笔账：12 万元，跌 40%，你觉得要再跌，于是卖出，拿到 7.2 万。之后市场涨回原位的 60%，如果这时你没买回来，这 4.8 万元就永远走了。股票指数回到原位需要的涨幅是：1 ÷ 0.6 − 1 ≈ 67%。<strong>跌 40% 需要涨 67% 才能回本。</strong>这正是“回撤修复期”为什么长。应急能力不强的家庭，往往在最低点被迫做决定。</li>
+</ul>
+<ul>
+<li><strong>误解三：“压力测试是有钱人才做的事，我这点钱没必要。”</strong> 账不是这样算。把上面的算式缩小 10 倍：月收入 2.2 千、固定支出 1.6 千，一个月的缺口就是 500 元。<strong>压力测试的关键变量不是资产规模，而是“固定支出 × 月数”。</strong>所有月供族都应该做一遍：假设收入断了 6 个月，家里要烧多少钱，手里的活钱够不够。这个问题跟资产多少无关，只跟“有没有想过”有关。</li>
+</ul>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>尾部风险</td><td>不常发生、一旦发生就伤筋动骨的大亏风险，平时几乎看不见。</td></tr>
+<tr><td>危机传染</td><td>一家出问题顺着借贷和交易关系，一户一户牵出连锁亏损。</td></tr>
+<tr><td>避险资产</td><td>恐慌时资金扎堆流向的、跌得少和比较稳的资产，比如国债、黄金。</td></tr>
+<tr><td>压力测试</td><td>先假设收入断掉、市场腰斩，再算手里的钱够不够撑过去。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今日市场动态导读（2026 年 12 月 22 日 · 用学过的词看新闻）</h2>
+<h3>一、超级央行周：三家央行各走各的</h3>
+<p>公开报道显示，日本央行12月18日年内第三次加息，利率创30多年新高；欧洲央行同周上调三大关键利率25个基点（1个基点=0.01%）。美国这边，特朗普12月18日与21日两次喊话，要求美联储降息3个百分点。</p>
+<p>三家方向不一。关键看“无风险利率”——存款、国债这类几乎不亏本金的利息基准。欧洲和日本在往上抬，美国被要求往下压。分歧本身就是波动（价格上下起伏）的来源。</p>
+<p>翻译成人话：海外利率高，跨境资金会走汇率（两种货币的兑换价格）这条通道重新选位置。国债（政府向老百姓借钱打的欠条）的价格和收益率反着走。12月16日，公开报道显示10年国债收益率首次跌破1.5%，是历史低位。</p>
+<h3>二、10年国债收益率跌破1.5%，存款理财跟着动</h3>
+<p>到期收益率，是买入债券后一直持有到到期，每年能拿到的回报率。</p>
+<p>为什么这么低？经济预期偏弱，资金买债避险，债券价格被推高，收益率就被压下来——跷跷板。</p>
+<p>对普通人三件事：</p>
+<ol>
+<li>存款利率的地板在降。银行放贷收息少了，存贷利差收窄，存款端就压得住。</li>
+<li>货币基金的七日年化收益率往下走，万份收益变少。</li>
+<li>手里有债基的，要留意利率风险：利率再降，债价涨；利率回升，久期（债券对利率变化的敏感程度）越长的债基，净值回撤越大。</li>
+</ol>
+<p>另一个信号：低利率时股息率（每年分红÷股价）相对更值钱。这就是股债利差ERP——股票和债券的回报差被拉大时，资金会重新掂量配置。</p>
+<h3>三、黄金：实际利率走低，金价有支撑</h3>
+<p>公开报道显示，有机构研判黄金明年有望重返5000美元/盎司（1盎司约31.1克）。</p>
+<p>链条这么走：黄金不生利息，持有它的代价是实际利率（名义利率减通胀）。市场预计美联储偏宽松，实际利率往下走，黄金就相对划算。</p>
+<p>另一股力量是央行购金——各国央行买黄金增加储备。全球利率分歧大时，避险资产的需求上升。</p>
+<p>普通人有两条路：黄金ETF、积存金。但黄金波动不小，历史上多次出现过超过20%的回撤，别把它当存款用。</p>
+<hr>
+<h2 id="sec-5">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<p><strong>练习一：给自己的杠杆打分。</strong></p>
+<p>打开手机银行，找到房贷或消费贷的“贷款余额”。把它除以你的总家当（存款＋理财＋房子和车子的现价）。超过 50% 就在备忘录记一笔。</p>
+<p>杠杆就是借来的钱，放大你的输赢。房价或股市跌 30%，你的本金可能先归零。这是简化模型，先算个大概。</p>
+<p><strong>练习二：查一笔“挤兑时能拿回的钱”。</strong></p>
+<p>打开手机银行看活期和定期余额，再打开支付宝或微信理财通看零钱通、余额宝总额。记住一个数：同一家银行存款，50 万元以内受存款保险保障，银行倒闭时全额赔付；超过部分按清算结果来。</p>
+<p>银行挤兑就是大家同时去排队取钱。今天你只要知道：你的钱放在哪儿，最多能拿回多少。</p>
+<p><strong>练习三：并排看两条曲线。</strong></p>
+<p>打开任一财经 App，搜“黄金”和“沪深300指数”，拉到近一年，对比走势。</p>
+<p>2008 年、2020 年市场大跌时，黄金多表现为避险资产（市场恐慌时，资金喜欢躲进去的资产）。看看你这一年看到的现象是否一致，并记下一句话：真的崩盘时，什么在涨，什么在跌。</p>
+<h3>间隔复习题（第 20 天）</h3>
+<p><strong>第 1 题（1 天前·第 19 天）</strong></p>
+<p>李姐今年往个人养老金账户缴满 1.2 万元。她适用的综合所得年度汇算税率是 20%。这笔钱今年能让她少交多少税？这 1.2 万元的优惠制度叫什么？</p>
+<p><em>（参考答案：12000×20%＝2400 元。叫递延纳税——税不是免掉，是挪到退休领取时再交，那时税率通常更低。）</em></p>
+<p><strong>第 2 题（3 天前·第 17 天）</strong></p>
+<p>小王按 7.2 的汇率买了 1 万美元，一年后按 7.0 换回人民币。他的汇兑损益是多少？</p>
+<p><em>（参考答案：-2000 元。1 万美元买时花 7.2 万元，卖回只得 7.0 万元。这就是汇率风险，外币资产会自带这笔账。）</em></p>
+<p><strong>第 3 题（7 天前·第 13 天）</strong></p>
+<p>某公司市盈率 PE 40 倍，历史估值分位 92%，盈利增速从 30% 掉到 5%，股息率只有 0.3%。这只股票是低估还是高估？最该提防哪个词？</p>
+<p><em>（参考答案：高估。要提防估值陷阱——盈利一掉，股价即使跌，市盈率反而显得更贵。）</em></p>
+<p><strong>第 4 题（今日巩固）</strong></p>
+<p>小李首付 30 万元、贷款 70 万元，买了价值 100 万元的房子。房价跌了 30%。他亏了多少钱？亏掉自己本金的百分之几？</p>
+<p><em>（参考答案：房子市值剩 70 万元，正好等于贷款，30 万元本金归零，本金亏损 100%。杠杆会把亏损放大，这是简化模型，忽略利息和交易费用。）</em></p>
+<h3>明日预告</h3>
+<p>下一课继续进入进阶实战与市场解读。</p>
+<ul>
+<li><strong>模块一：先倒下的总是谁。</strong> 一张时间表，把崩盘拆成三步：谁先断供，谁先跑，谁最后接盘。</li>
+<li><strong>模块二：央行放出来的钱去了哪。</strong> 降息与量化宽松之后，账户里的数字变了，可为什么余额宝收益反而更低？</li>
+<li><strong>模块三：新闻里的危险句。</strong> 三个财经新闻常见句式，读错一句，你的仓位就多一分风险。</li>
+</ul>
+<p>明天见。</p>
+</article>
+<nav class="pager">
+  <a href="day_19.html">← 上一课（第 19 天）</a>
+  <a href="day_21.html">下一课（第 21 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜崩盘的地基——杠杆、明斯基时刻与债务通缩螺旋</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜危机现场复盘——银行挤兑、道德风险、量化宽松与主权债务危机</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜普通人的防御工事——尾部风险、危机传染、避险资产与家庭压力测试</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今日市场动态导读（2026 年 12 月 22 日 · 用学过的词看新闻）</a></li>
+<li><a href="#sec-5" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

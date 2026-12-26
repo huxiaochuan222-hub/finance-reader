@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 23 天｜第23天：REITs实战进阶——用基金份额当“包租公”，把不动产装进组合</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_23">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 23 天｜第23天：REITs实战进阶——用基金份额当“包租公”，把不动产装进组合</h1>
+<div class="meta-strip">
+  <span>📝 约 8,719 字</span>
+  <span>⏱ 预计 25 分钟</span>
+  <span>📑 共 5 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<blockquote>
+<p><strong>今日导读</strong>：进入进阶阶段后，除了三个核心模块，文末还会附上<strong>今日市场动态导读</strong>，用已学概念读懂最新财经要闻。</p>
+</blockquote>
+<p>昨天你用三张表把一家公司的利润和真金白银对上了账。今天换个方向：不买公司的股票，买一栋楼、一个物流园的基金份额，让租金流进自己的账户。这就是 REITs（把不动产打包成基金份额、让普通人也能当“包租公”的工具）。</p>
+<p>最接地气的问题来了：这栋楼到底靠不靠谱？份额买贵了没有？放进组合里，哪类楼更稳？三个模块，一次说清：</p>
+<ul>
+<li><strong>模块一</strong>：收租资产体检表——拿现金分派率、出租率、加权平均剩余租期、租户集中度四个数字，把一栋楼的“体检报告”翻出来，挑出真正会交租金的那一个。</li>
+<li><strong>模块二</strong>：REITs 的定价与运作——基金净资产值和折溢价率告诉你份额是便宜还是贵，扩募怎么摊薄、强制分红比例怎么把钱送到你手上。</li>
+<li><strong>模块三</strong>：把 REITs 装进组合——产权类 REITs 和特许经营权类 REITs 的脾气完全不同，运营管理机构靠不靠谱、资产评估增值会不会虚胖，这是收租路上最容易踩的坑。</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜收租资产体检表——REITs底层资产怎么挑</h2>
+<p>上周表弟发来一张截图：<code>XX仓储物流REITs，现金分派率5.2%，比定期存款高一大截。</code>他问，买了是不是就等于当房东，年年收租？</p>
+<p>我问他三个问题：这5.2%是用什么做分子、什么做分母？园区里几家租户，最长的一家签了几年？最大的那家租户，占了多少面积？他一个都答不上来。</p>
+<p>2021年6月，首批9只公募REITs在沪深交易所上市，募资总额约314亿元。到今天，高速公路、产业园、仓库、商场、保障房、停车场都能打包成一只基金卖给你。市场越大，越不能只看一个分派率。今天做一张体检表，四个指标，一笔笔算。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>现金分派率</strong>：你花多少钱买一份基金，它一年给你分多少现金。算法就是：每份一年分到的现金 ÷ 你买一份花的钱。和租售比是一回事——只是把“房子”换成了基金份额。注意，分母是市价，价格天天变，分派率就天天变。</li>
+<li><strong>出租率</strong>：底层资产里，能租的地方实际租出去了多少。10万平方米可租面积，租出8.5万平方米，出租率就是85%。剩下的15%没有租金，只有空房子和物业费。</li>
+<li><strong>加权平均剩余租期</strong>：所有租约还剩多少年，按各自的面积大小加权平均。一个租户剩下1年，占的面积很大；另一个剩下5年，占的面积很小，平均下来更靠近1年。这个数字告诉你：未来几年，有多少租金要重新谈。</li>
+<li><strong>租户集中度</strong>：前几家大租户占了多少面积或多少租金。一家租户占了可租面积的一半，它一旦退租，整座园区一半空掉。</li>
+</ol>
+<h3>算一笔账：10万元买进一座产业园，一年能收回多少现金</h3>
+<p>假设你面前有一座产业园，打包成一只REITs。我们把它的底层资产拆开，一笔笔算。</p>
+<p><strong>第一步，算出租率。</strong></p>
+<p>可租赁面积10万平方米。目前已租8.5万平方米。</p>
+<p>出租率 = 8.5 ÷ 10 = <strong>85%</strong>。</p>
+<p>剩下1.5万平方米空置。</p>
+<p><strong>第二步，算年租金。</strong></p>
+<p>园区平均月租金每平方米100元。</p>
+<p>已租部分一年租金 = 8.5万 × 100 × 12 = <strong>1.02亿元</strong>。</p>
+<p>空置的1.5万平方米，一年损失租金 = 1.5万 × 100 × 12 = 1800万元。这是实打实的收入缺口。</p>
+<p><strong>第三步，算净运营收入NOI。</strong></p>
+<p>物业维护、清洁、管理人员、保险和税费，假设吃掉租金收入的30%。</p>
+<p>运营成本 = 1.02亿 × 30% = 3060万元。</p>
+<p>净运营收入NOI = 1.02亿 - 3060万 = <strong>7140万元</strong>。（这是简化模型，实际成本比例要看具体资产。）</p>
+<p><strong>第四步，扣掉基金层面的费用。</strong></p>
+<p>基金管理费、托管费等，假设一年500万元。</p>
+<p>可分配现金 = 7140万 - 500万 = <strong>6640万元</strong>。</p>
+<p><strong>第五步，算每份现金分派和现金分派率。</strong></p>
+<p>基金总份额10亿份，每份的场内交易价格2元。总市值 = 20亿元。</p>
+<p>每份一年分到 = 6640万 ÷ 10亿份 = <strong>0.0664元</strong>，约6.6分钱。</p>
+<p>现金分派率 = 0.0664 ÷ 2 = <strong>3.32%</strong>。</p>
+<p>你拿10万元买，买到5万份，一年现金分派 = 5万 × 0.0664 = <strong>3320元</strong>。</p>
+<p><strong>第六步，算加权平均剩余租期。</strong></p>
+<p>园区8.5万平方米已租面积，分成三块：</p>
+<p>租户A，面积5万平方米，租约剩1年；</p>
+<p>租户B，面积2万平方米，租约剩4年；</p>
+<p>其余租户合计1.5万平方米，租约剩6年。</p>
+<p>加权平均剩余租期 = (5×1 + 2×4 + 1.5×6) ÷ 8.5 = (5 + 8 + 9) ÷ 8.5 = 22 ÷ 8.5 ≈ <strong>2.6年</strong>。</p>
+<p>这个数字的意思是：未来两年多，账上的主要租约就要陆续到期重签。</p>
+<p><strong>第七步，算租户集中度。</strong></p>
+<p>租户A一家，5万 ÷ 可租面积10万 = <strong>50%</strong>。</p>
+<p>租户A、B加第三大租户（假设1万平方米），前三家合计8万 ÷ 10万 = <strong>80%</strong>。</p>
+<p>前三大租户占了八成面积，其中最大的一家占一半。</p>
+<p><strong>第八步，做一次压力测试。</strong></p>
+<p>一年后租户A不续租，退掉5万平方米。</p>
+<p>出租率 =(8.5 - 5) ÷ 10 = <strong>35%</strong>。</p>
+<p>年租金 = 3.5万 × 100 × 12 = 4200万元。</p>
+<p>NOI = 4200万 × 70% = 2940万元。</p>
+<p>可分配现金 = 2940万 - 500万 = 2440万元。</p>
+<p>每份分到 = 2440万 ÷ 10亿份 = 0.0244元。</p>
+<p>现金分派率 = 0.0244 ÷ 2 = <strong>1.22%</strong>。</p>
+<p>你手里的5万份，一年现金分派从3320元掉到1220元，少了六成多。基金价格也会跌，本金同时缩水。</p>
+<p>同一座园区，同一份基金，四个数字一摆，风险就露出来了：85%的出租率不差，但50%的租户集中度加上2.6年的剩余租期，等于把整座园区的租金押在一家租户的续租意愿上。</p>
+<h3>真实世界的历史例子：两份体检表，一个及格一个不及格</h3>
+<p><strong>例一：2023年，华安张江光大园REIT——大租户退租的真实账单。</strong></p>
+<p>这只基金是2021年6月首批9只公募REITs之一，底层资产是上海张江的一个产业园。2023年5月，OPPO宣布关停旗下芯片公司哲库科技，而哲库正是园区的主要租户，租赁面积占比超过一成。租户退租，园区出租率明显下滑，基金二级市场价格随后连续下跌。</p>
+<p>把它翻成今天的词：这是一起典型的租户集中度事件。一家大租户占的面积越大，它的去留越像一根承重柱。合同还有剩余租期，但公司一解散，租约就直接作废。体检表上看到“前一大租户占比超过一成”，就该追问一句：它所在的行业，是不是正在过冬？</p>
+<p><strong>例二：2020年，美国购物中心REITs——出租率满格也可能收不到钱。</strong></p>
+<p>2020年3月起，疫情让美国大量商场关门。西蒙地产是美国最大的购物中心持有方之一，它旗下商场有几千家品牌租户，租户集中度很低，分散得像一把沙子。可就在2020年第二季度，商铺集体停业，很多租户延期甚至拒付租金，西蒙地产收到的租金一度只剩应付账单的七成左右。同年11月，美国另一家商场REITs——CBL &amp; Associates Properties申请破产保护，账面出租率之外的债务压力和租金断流把它拖垮。</p>
+<p>这个案例说明：租户分散防的是“一家公司跑路”，防不了“所有人同时停业”。2020年那个季度，几千家租户一起关门，租户集中度这个指标救不了它。要看出租率，也要看租户所在的行业是否会被同一件事一锅端。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“现金分派率5%就等于一年稳稳拿5%。”</strong></li>
+</ul>
+<p>分派率的分母是市价。假设明天价格从2元跌到1.6元，每份还是分0.0664元，分派率变成0.0664 ÷ 1.6 = 4.15%。数字看着变好看了，但你的10万元本金已经变成8万元——亏了20%。分派率变高，可能是价格跌下去造成的，现金并没有变多。分派率只算现金，不算价格涨跌，也不保证每年一样。</p>
+<ul>
+<li><strong>误解二：“出租率95%，说明这资产稳。”</strong></li>
+</ul>
+<p>还要看剩余租期。两座园区出租率都是95%：一座加权平均剩余租期8年，一座只有1.2年。后一座明年几乎全部要重新谈租约，谈不成就是空置。租期就像房贷的锁定期，锁得越长，眼下越安心；锁得短，明年就得再考一次试。</p>
+<ul>
+<li><strong>误解三：“租户又多又散，就万无一失。”</strong></li>
+</ul>
+<p>看两个方向。第一，租户集中度高，单点风险大，这是明确的脆弱。第二，租户分散也挡不住系统性冲击，2020年美国商场几千家租户一起停业。更实际的做法是交叉看：租户集中度低、剩余租期长、行业不扎堆，这三条同时成立，才谈得上稳。</p>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>现金分派率</td><td>每份基金一年分到的现金除以每份市价，用来看你花的钱一年能收回多少现金。</td></tr>
+<tr><td>出租率</td><td>能租的地方实际租出去的比例，剩下的空置面积会直接吃掉租金收入。</td></tr>
+<tr><td>加权平均剩余租期</td><td>所有租约剩多少年，按面积大小加权平均，告诉你多久要重新谈一轮租金。</td></tr>
+<tr><td>租户集中度</td><td>前几家大租户占了多少面积或多少租金，用来判断一家租户退租会不会掏空整座园区。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二：REITs的定价与运作——净值、折溢价、扩募与分红规则</h2>
+<p>发工资那天，你打开手机银行，看到一只公募REITs（把产业园、高速公路、仓库这些能收租的资产打包上市，第 22 天讲过）的价格是 5.5 元。旁边一个数字写着“单位净值 5.0 元”。你心里冒出三个问题：这 0.5 元差在哪？我花 5.5 元买，是不是买贵了？它一年分红 0.27 元，分红比例说 90%，是不是我 10 万元本金能分 9 万元？</p>
+<p>这三个问题，正好对应今天要讲的四件事：基金净资产值、折溢价率、扩募、强制分红比例。把它们算清楚，你再看REITs的报价，就不会只盯着“涨了还是跌了”。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>基金净资产值</strong>：基金手里所有资产减掉负债，剩下的家底。家底再除以总份额，就是每份值多少钱。你可以把它想成“这套房子的账面净值”：房子值 500 万元，欠银行 100 万元，净资产就是 400 万元。</li>
+</ol>
+<ol>
+<li><strong>折溢价率</strong>：场内交易价格和每份净资产值的差距，用百分比表示。价格高于净资产值，叫溢价；价格低于净资产值，叫折价。公式是：（场内价格－每份净资产值）÷每份净资产值×100%。</li>
+</ol>
+<ol>
+<li><strong>扩募</strong>：基金上市后，再发一批新份额，募集资金去买新资产。你可以把它想成“包子铺生意好，再开一家分店”：老股东还在，但总份数变多，新店也带来新收入。</li>
+</ol>
+<ol>
+<li><strong>强制分红比例</strong>：监管规定基金必须把一年可分配现金的至少某个比例分给持有人。中国公募REITs的规则是：收益分配比例不低于合并后基金年度可供分配金额的 90%（可供分配金额，就是基金一年收上来、扣掉开销后能拿来分的现金）。注意，90% 分的是“可分配现金”，不是你的本金。</li>
+</ol>
+<h3>算一笔账：10万元买一只产业园REIT</h3>
+<p>假设有一只“城东产业园REIT”，总份额 10 亿份。基金资产 60 亿元，负债 10 亿元。</p>
+<p><strong>第一步：算基金净资产值和每份净资产值。</strong></p>
+<p>基金净资产值＝60 亿元－10 亿元＝50 亿元。</p>
+<p>每份净资产值＝50 亿元÷10 亿份＝5.00 元。</p>
+<p><strong>第二步：算折溢价率。</strong></p>
+<p>场内价格是 5.50 元。</p>
+<p>折溢价率＝（5.50－5.00）÷5.00×100%＝10%。</p>
+<p>这是溢价 10%。你花 5.50 元，买到的是账面 5.00 元的家底，多付了 0.50 元。</p>
+<p><strong>第三步：算分红。</strong></p>
+<p>基金一年可供分配金额是 3 亿元。</p>
+<p>强制分红比例 90%，实际分红＝3 亿元×90%＝2.7 亿元。</p>
+<p>每份分红＝2.7 亿元÷10 亿份＝0.27 元。</p>
+<p>你拿 10 万元，按 5.50 元买，约买 1.8 万份，花掉 9.9 万元，剩 1000 元。</p>
+<p>一年分红＝1.8 万份×0.27 元＝4860 元。</p>
+<p>按你花的 9.9 万元算，现金分派率＝4860÷99000×100%≈4.91%。</p>
+<p>按每份净资产值 5.00 元算，现金分派率＝0.27÷5.00×100%＝5.40%。</p>
+<p>同一个 0.27 元，买入价越高，你的现金分派率越低。溢价 10%，就把 5.40% 压到了 4.91%。</p>
+<p><strong>第四步：算扩募后的每份分红。</strong></p>
+<p>基金决定扩募：再发 2 亿份，每份 5.20 元，募集 10.4 亿元，买一个新仓库资产。新资产一年净运营收入NOI（租金收入减运营开销）是 0.8 亿元。</p>
+<p>新资产资本化率＝0.8 亿元÷10.4 亿元×100%≈7.69%。</p>
+<p>原资产资本化率＝3 亿元÷50 亿元×100%＝6.00%。</p>
+<p>新资产收益率更高，扩募对老持有人有利。</p>
+<p>扩募后总份额＝10 亿份＋2 亿份＝12 亿份。</p>
+<p>扩募后可供分配金额＝3 亿元＋0.8 亿元＝3.8 亿元。</p>
+<p>每份分红＝3.8 亿元×90%÷12 亿份＝0.285 元。</p>
+<p>比原来的 0.27 元多了 0.015 元，约增厚 5.6%。</p>
+<p>你手里 1.8 万份，分红从 4860 元变成 5130 元。</p>
+<p>但如果新资产 NOI 只有 0.3 亿元，扩募后每份分红＝（3＋0.3）×90%÷12＝0.2475 元，比 0.27 元少。扩募好不好，要看新资产赚的钱能不能盖住新增份额。</p>
+<h3>真实世界的历史例子：2021年首批REITs上市与2023年首批扩募</h3>
+<p><strong>例子一：2021年6月21日，中国首批9只公募REITs上市。</strong></p>
+<p>这9只产品募集规模合计约314亿元。上市首日，9只全部上涨，平均涨幅约5.9%。其中博时蛇口产园REIT首日涨14.72%。</p>
+<p>用今天的词看：发行时每份净资产值和发行价接近，上市后价格被买高，就出现溢价。溢价率＝（收盘价－每份净资产值）÷每份净资产值。买的人多，价格就跑到净资产值上面。</p>
+<p>这也是REITs和股票一样的地方：场内价格由买卖双方定，不等于基金净资产值。你要看两个数：价格和每份净资产值。</p>
+<p><strong>例子二：2023年6月，首批4只公募REITs完成扩募。</strong></p>
+<p>中金普洛斯REIT、华安张江光大REIT、博时蛇口产园REIT、红土创新盐田港REIT完成扩募，合计募集资金超过50亿元。其中中金普洛斯REIT扩募募集约18.53亿元，购入3个仓储物流项目。</p>
+<p>这就是扩募：基金上市后再发份额，拿钱买新资产。老持有人没有卖份额，但总份额变多，每份对应的资产和分红要重新算。新资产 NOI 高，每份分红增厚；新资产 NOI 低，每份分红被摊薄。</p>
+<p><strong>海外对照：2022年美国权益REITs总回报约-24.9%。</strong></p>
+<p>那一年美联储快速加息，无风险利率（美国国债利率）从接近0%往上走。REITs的租金收入没跌那么多，但价格跌得多，很多REITs从溢价变成折价。原因不复杂：利率高了，买REITs要求的现金分派率也高，价格就得下来。折溢价率会跟着利率和预期一起动。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“价格 5.5 元、净资产值 5.0 元，溢价 10% 就是乱炒，肯定跌回 5.0 元。”</strong></li>
+</ul>
+<p>不一定。REITs的场内价格包含对未来的预期：租金能不能涨、出租率稳不稳、扩募能不能增厚分红。溢价可以持续很久，也可以因为利率上升而收窄。你真正要算的是：按 5.5 元买，现金分派率还有多少。如果只有 4.91%，你要拿它和国债收益率、存款利率比一比。</p>
+<ul>
+<li><strong>误解二：“强制分红比例 90%，我投 10 万元一年能分 9 万元。”</strong></li>
+</ul>
+<p>90% 分的是“可供分配金额”，不是本金。10 万元本金，如果每份分红 0.27 元、价格 5.5 元，一年分红约 4860 元。要分 9 万元，可供分配金额得高到离谱。看分红，看现金分派率，不看“90%”这个数字本身。</p>
+<ul>
+<li><strong>误解三：“扩募就是老持有人被摊薄，一定亏。”</strong></li>
+</ul>
+<p>扩募会多出份额，但也会多出资产和 NOI。上面算过：新资产资本化率 7.69%，高于原资产 6.00%，每份分红从 0.27 元升到 0.285 元。只有新资产赚的钱不够，每份分红才会被摊薄。看扩募，看三件事：扩募价格、新资产 NOI、总份额增加多少。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>基金净资产值</td><td>基金资产减负债后的家底，除以总份额就是每份值多少钱。</td></tr>
+<tr><td>折溢价率</td><td>场内价格比每份净资产值高多少或低多少的百分比。</td></tr>
+<tr><td>扩募</td><td>基金上市后再发新份额，募集资金买新资产。</td></tr>
+<tr><td>强制分红比例</td><td>监管要求把年度可分配现金的至少90%分给持有人。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜把REITs装进组合——分类、运营方与估值重估的风险</h2>
+<p>2026年12月中旬，老李翻手机银行里那只产业园REITs。前几天刚派了现金，每份到账0.063元。他调出分派率那一栏：5.0%。比买入时高了整整1个百分点。他心里一松。可再往上一看价格，比买入价低了18%。他又绷住了。</p>
+<p>分派率变高，是捡到便宜，还是出了麻烦？这个问题不弄清楚，REITs拿得越久，心越没底。要理清它，得先知道REITs分几种、谁在替基金管着那栋楼、以及一个叫“资产评估增值”的词，怎么在一夜之间改了基金的底账。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>产权类REITs</strong>：基金真的买下了房子和地，产权在自己手上。商铺、写字楼、物流仓库、保障房大多走这条路。可以收租金，可以续租约，几十年后楼还在。它分给你的钱，主要来自租金。</li>
+</ol>
+<ol>
+<li><strong>特许经营权类REITs</strong>：基金买的不是房子，是一份有年限的收费合同。高速公路、污水处理厂、垃圾焚烧厂都是这一类。收费年限一到，合同结束，资产交回，价值归零。它每年分给你的钱里，有一部分其实是本金回吐。</li>
+</ol>
+<ol>
+<li><strong>运营管理机构</strong>：负责把楼租出去、把合同续上、催租、修电梯换空调的那批人。基金是房东，它是管家。房东一年收多少租金，很看管家干得怎么样。国内很多公募REITs的运营管理机构，就是当初把资产卖给基金的那一家。</li>
+</ol>
+<ol>
+<li><strong>资产评估增值</strong>：请第三方评估机构给楼重新估价，估出来的数比账面上原来记的高，高出的部分就是评估增值。基金净资产值跟着变大。它发生在发行、扩募和每年年报的估值复核上，也可能在下一年反过来变成评估减值。</li>
+</ol>
+<h3>算一笔账：资本化率从4.5%抬到5.5%，10万元怎么变</h3>
+<p>用一座产业园写字楼，一步一步算。</p>
+<p>假设楼有两万平方米，满租时一年租金收入5000万元。物业费、人工、维修一年运营成本1500万元。基金一共发了5亿份。</p>
+<p>第一步，算净运营收入NOI。</p>
+<p>5000万 − 1500万 = 3500万元。</p>
+<p>这3500万，是这栋楼一年真正挣到手的钱。</p>
+<p>第二步，用资本化率给楼估个价。</p>
+<p>资本化率，是买方买这类楼时心里要的回报率。假设眼下是4.5%。</p>
+<p>3500万 ÷ 4.5% = 7.78亿元。</p>
+<p>楼在账上值7.78亿，除以5亿份，每份净值1.56元。</p>
+<p>第三步，利率上来了，资本化率抬到5.5%。</p>
+<p>3500万 ÷ 5.5% = 6.36亿元。</p>
+<p>7.78亿降到6.36亿，跌掉18.2%。</p>
+<p>每份净值从1.56元降到1.27元。</p>
+<p>租户一个没走，租金一分没少，楼还是那栋楼，账面价值却瘦了一成八。这就是估值重估。</p>
+<p>第四步，算这一年能分到手多少现金。</p>
+<p>假设可分派现金按NOI的九成来分。</p>
+<p>3500万 × 90% = 3150万元。</p>
+<p>3150万 ÷ 5亿份 = 每份0.063元。</p>
+<p>按价格1.56元，现金分派率 = 0.063 ÷ 1.56 = 4.0%。</p>
+<p>按价格1.27元，现金分派率 = 0.063 ÷ 1.27 = 5.0%。</p>
+<p>第五步，算老李的10万元。</p>
+<p>他按1.56元买，10万元换到约6.4万份。</p>
+<p>一年分到 6.4万 × 0.063 = 4032元。</p>
+<p>价格跌到1.27元，这6.4万份市值变成 6.4万 × 1.27 = 8.13万元。</p>
+<p>浮亏1.87万元，一年的分派全搭进去还倒贴。</p>
+<p>那个从4.0%跳到5.0%的分派率，来自价格下跌，租金没有多收一分。就像家门口的包子铺没多卖一个包子，只是每个包子便宜了，算下来的“回报率”就上去了。</p>
+<p>第六步，换一种REITs看。</p>
+<p>换成一条高速公路，剩余收费年限还有12年。基金每年分你8%，这8%里通常有两三个百分点是本金回吐，具体看剩余年限和资产的摊还速度。12年一到，路交回去，分派归零，基金净资产也趋近于零。你拿它的8%去和产权类的4%比，是拿苹果比橘子。该比的，是每份分派里多少来自租金、多少来自本金回吐。</p>
+<h3>真实世界的历史例子：两次估值重估，两次错觉</h3>
+<p><strong>案例一：中国首批公募REITs，2021年6月21日。</strong></p>
+<p>这一天，上交所和深交所一共9只公募REITs挂牌，合计募集314.03亿元。9只里有5只是产权类：4个产业园（博时招商蛇口、华安张江光大园、东吴苏园产业、红土创新盐田港）加1个仓储物流（中金普洛斯）；4只是特许经营权类：两条高速（浙商沪杭甬、平安广州广河）、一座污水处理厂（富国首创水务）、一座垃圾焚烧厂（中航首钢生物质）。</p>
+<p>发行时，特许经营权类的预测现金分派率普遍在7%到10%，产权类只有4%上下。很多人第一眼就挑了高派息的那几只。</p>
+<p>这个选法漏掉一层。产权类的楼装进基金时，通常要经过一次资产评估，把原始权益人（把楼卖给基金的原主人）账上几年前记的成本价，换成按市场价估出来的数，评估增值率有的超过一倍。卖方拿走了这笔增值，基金的净资产也变大了。可你买的时候，价格已经把增值算了进去。对二级市场按市价买入的你，评估增值是成本，不是收益。2023年，建信中关村产业园REIT因所在园区出租率和租金双双下行，估值被下调，价格一年里跌去四成以上——同一个资产评估，能往上调，也能往下调。</p>
+<p><strong>案例二：2022年美国REITs遇上加息。</strong></p>
+<p>2022年3月，美联储开始加息，联邦基金利率从接近0一路加到年底的4.2%～4.5%。10年期美国国债收益率从年初约1.5%升到年底接近3.9%。</p>
+<p>美国最大的房地产ETF之一VNQ，2022年全年总回报约−26%。租户没有集体退租，商场和仓库照常开门，价格照样跌了两成六。原因就藏在前一笔账的分母里：利率升上去，买方要的资本化率跟着抬，同样的NOI一除，估值就缩水。美国REITs很多靠借新还旧借钱周转，利率一高，融资成本上去，能分给持有人的现金也被切掉一块。</p>
+<p>一次讲资产评估增值，一次讲资本化率上行。都是价格的事，不是租户的事。REITs不是一块只会派现金的石头。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“分派率高，就是好货。”</strong></li>
+</ul>
+<p>分派率 = 每份分派 ÷ 价格。价格跌，分派率就升。特许经营权类天生分派率高，因为它每年在往外吐本金。拿8%的特许经营权类和4%的产权类比，是拿苹果比橘子。买之前至少看三样：NOI有没有下滑、出租率有没有掉、加权平均剩余租期还剩几年。特许经营权类还要多看一条：剩下的收费年限还有多少。</p>
+<ul>
+<li><strong>误解二：“资产评估增值了，说明我买对了。”</strong></li>
+</ul>
+<p>评估增值让基金的净资产值变大，钱没进你口袋。到账的只有现金分派。评估增值多数发生在发行或扩募的瞬间，是卖方把资产装进来时的定价动作。你在二级市场买入，买的是评估增值之后的价格。它是卖方的业绩，是买方的成本。反过来，评估减值会直接压低基金净资产值，你账户上那份净值也跟着低。</p>
+<ul>
+<li><strong>误解三：“REITs只跟房租有关，跟利率没关系。”</strong></li>
+</ul>
+<p>一座楼的价值 = NOI ÷ 资本化率。资本化率跟着无风险利率走。利率升，买方要求更高回报，分母变大，估值就跌。2022年的美国REITs和2022到2023年的中国产业园REITs都演过这一课。还有一层：楼租得好不好靠人。当运营管理机构和当初卖楼的公司是同一家，要多留一分心——它省下的每一分成本、多收的每一分租金，是归基金，还是归自己。</p>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>产权类REITs</td><td>基金真买下房子和地，主要靠收租金分钱，几十年后楼还在、还值钱。</td></tr>
+<tr><td>特许经营权类REITs</td><td>买的是有限年限的收费权，到期资产交回、价值归零，分派里含本金回吐。</td></tr>
+<tr><td>运营管理机构</td><td>管招租、收租、修楼的团队，基金当房东、它当管家，收多收少看它。</td></tr>
+<tr><td>资产评估增值</td><td>第三方重估后账面价值比原来记高出的部分，净资产变了，现金没进账。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今日市场动态导读（2026 年 12 月 25 日 · 用学过的词看新闻）</h2>
+<h3>一、美联储被催降息，全球降息周期提前收尾</h3>
+<p>特朗普本周再次施压美联储，要求降息3个百分点，并称十年可省20万亿美元。这是政治喊话，不是货币政策决议。</p>
+<p>需要拆开看的是两件事。</p>
+<p>第一，降息（央行下调政策利率，让借钱变便宜）对中国人的钱袋子有一条传导链：美联储降息 → 美元走弱 → 人民币汇率压力减小 → 国内降息空间变大 → LPR（银行贷款定价的基准利率）下行 → 你的定期存款利息、货币基金七日年化收益率跟着往下走。反过来也一样：海外降息周期提前终止，国内继续往下压利率的余地就变窄。</p>
+<p>第二，公开报道显示，2026年能源冲击改写了主要央行的节奏，全球降息周期提前终止。同时美元指数已连续八周走强，市场正等PCE数据（美国衡量通胀的物价指标）落地。</p>
+<p>用学过的词翻译：无风险利率（几乎不担风险就能拿到的收益率）下不来，黄金（不生息的资产）的持有成本就下不去，实际利率（名义利率减通胀）维持高位，对金价是压制项。这解释了为什么美元走强和黄金走势常呈反向，两者之间形成一种此消彼长。</p>
+<h3>二、A股“地量”重现：波动缩小，情绪降温</h3>
+<p>同花顺财经报道，A股重要信号——&quot;地量&quot;行情再现。</p>
+<p>&quot;地量&quot;指的是换手率（一段时间内股票转手的比例）和成交额同时跌到低位。用学过的词说，就是买卖双方都不愿意出价，市场波动（价格来回摆动的幅度）被压缩。</p>
+<p>机制上有两层。一是流动性（市场的资金和成交量）变薄，同样一笔资金能推动的价格变化更大，涨跌停限制下的封板也更容易被打开。二是估值跷跷板（资金在股票和债券之间来回换位置）此刻偏向债券一端——股市给不出赚钱预期，资金就躲进短债基金、货币基金这类低波动资产里等。</p>
+<p>另一个事件：A股市值（股价乘以总股本）年终排名出现调整，长鑫科技新进入榜单，银行板块市值靠前的公司变多，宁德时代跌出前十。这说明资金偏好从成长风格（押注高增速）转向价值风格（押注便宜和分红）。市值排名是结果，不是原因。</p>
+<p>要记住：地量不代表底部。它只说明分歧小、筹码稳，但方向未定。地量之后也可能继续横盘。</p>
+<h3>三、美债股息率低于国债：一个能算清的比较</h3>
+<p>雪球的一篇文章提出了一个尖锐问题：美国红利资产的股息率（每年现金分红除以股价）为什么低于国债的到期收益率（买入并持有到期的年化回报）？</p>
+<p>用学过的词拆解：</p>
+<p>股息率来自企业现金分红。国债到期收益率来自政府信用付息。两者不是同一份风险——信用债（企业发的债）要加信用利差（比国债多给的那点利息）才有人买。红利股的股息率之所以能低于国债收益率，是因为市场给它的估值（市盈率PE、市净率PB）已经不便宜，股息率被股价抬高的分母压低了——这就是估值陷阱（看着便宜，实际已贵）的反面样本。</p>
+<p>对普通人的用法：拿红利指数当&quot;高股息存款&quot;要核对两件事，一是股息率是否高于同期限国债到期收益率，二是净资产收益率ROE（公司用自有资本赚钱的效率）能否撑住分红。撑不住，分红就是一次性的。</p>
+<p>同期另一条线索：央行征信中心提示警惕金融机构对征信系统过度依赖。它和你我的关系是——信用记录正在变成融资成本（借钱的代价）的定价依据，维护好它比多跑一家银行问利率更管用。</p>
+<hr>
+<h2 id="sec-5">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<p><strong>练习一：抄下三个数字。</strong></p>
+<p>打开支付宝的理财页，或微信的理财通。搜&quot;REITs&quot;，随便点进一只产权类REITs（产业园、仓储物流、消费基础设施，底层装的是一栋楼、一个仓库、一个商场）。</p>
+<p>在详情页找到三个数，抄进备忘录：</p>
+<ul>
+<li>现金分派率：不管你按不按它，每年约按这个比例分现金给你。</li>
+<li>出租率：楼里租出去了几成。</li>
+<li>加权平均剩余租期：租约还剩多久到期，按年数算。</li>
+</ul>
+<p>抄完问自己一句：这三个数里，哪一个最让你心里没底。</p>
+<p><strong>练习二：找折溢价率。</strong></p>
+<p>同一页面往下翻，找到&quot;基金净资产值&quot;和&quot;折溢价率&quot;。</p>
+<p>折溢价率等于市价除以净资产值再减一。正数是溢价——你花1.1元买值1元的东西。负数是折价——你捡了便宜。</p>
+<p>记下今天的数字。想一句：溢价5%意味着你多花了多少钱。</p>
+<p><strong>练习三：查一次扩募，算一次分派。</strong></p>
+<p>打开东方财富或同花顺，搜这只REITs的公告，看有没有&quot;扩募&quot;字样。扩募就是基金再买一栋楼、再发新份额。</p>
+<p>再算一笔：你手里有10万元份额，现金分派率5%，一年分到多少现金？（答案：5000元。）</p>
+<p>顺便核对规则：现行规则要求这类基金每年分给投资者的现金，不低于年度可供分配金额（可分给你的那部分现金）的90%。这就是强制分红比例。</p>
+<h3>间隔复习题（第 23 天）</h3>
+<p><strong>题1（1天前 · 第22天）</strong></p>
+<p>A公司营业利润1.2亿元。今年卖掉一栋旧办公楼，一次性赚3000万元；拿到政府补助800万元。问：非经常性损益一共多少？扣除非经常性损益后，营业利润剩下多少？</p>
+<p><em>（参考答案：非经常性损益=3000万+800万=3800万元。扣非后营业利润=1.2亿-3800万=8200万元。按25%税率做简化估算，扣非净利润约6150万元。判断一家公司主业赚不赚钱，看扣非净利润，不看净利润。）</em></p>
+<p><strong>题2（1天前 · 第22天）</strong></p>
+<p>B公司流动比率1.8，速动比率0.3。</p>
+<p><em>（参考答案：流动比率1.8，表面上够还短期债务。速动比率0.3，说明流动资产里绝大部分是存货。存货卖不动，钱就流不回来。两个比率差这么远，属于典型的&quot;账上好看、手上没钱&quot;。）</em></p>
+<p><strong>题3（3天前 · 第20天）</strong></p>
+<p>C公司连续5年加杠杆买资产，资产价格一路上涨。今年资产价格下跌20%，公司开始借新钱还旧钱。请指出：这对应明斯基时刻的哪一步？此时哪种资产会被当作避险资产？</p>
+<p><em>（参考答案：已经走到&quot;借新还旧&quot;这一步，正是明斯基时刻的前夜——资产自身的现金流不够付利息，只能靠再融资。价格一跌，抵押品缩水，融资断掉，进入债务通缩螺旋。避险资产通常是国债、黄金与现金。这是简化模型。）</em></p>
+<p><strong>题4（7天前 · 第16天）</strong></p>
+<p>一间商铺售价200万元，年租金10万元。请算出租售比和净运营收入（NOI）口径下的资本化率，并解释两个数字为何不同。</p>
+<p><em>（参考答案：租售比=10万÷200万=5%。若年净运营收入（NOI）为8万元，资本化率=8万÷200万=4%。差别在费用：租金是毛收入，NOI要先扣掉物业、维修、空置损失与税费，剩下才是真正到手的。）</em></p>
+<p><strong>题5（今日巩固）</strong></p>
+<p>某基础设施REITs出租率98%，加权平均剩余租期3个月，租户集中度70%来自一家公司。现金分派率写的是6%。这三条信息凑在一起，你买不买？</p>
+<p><em>（参考答案：三个信号叠加：出租率好看，但租约3个月后就大面积到期，70%的租金押在一家租户身上。现金分派率6%是按当下现金流算的，不是承诺。这种结构下，租金一断，分派率随时掉下来。租户集中度越低、剩余租期越长、出租率越稳，分派率才越可信。）</em></p>
+<h3>明日预告</h3>
+<p>分派率算得再准，一家公司的报表讲不讲真话，你还得会拆。</p>
+<p>明天进入下一课：进阶实战与市场解读。</p>
+<p>三个模块：</p>
+<ul>
+<li>一张财报的三张表怎么互相咬合，哪一行最容易被人做手脚；</li>
+<li>市场情绪上来时，哪些数字先失真——折溢价率的套路；</li>
+<li>实操：一份年报，用十分钟读出三个危险信号。</li>
+</ul>
+<p>明天见。</p>
+</article>
+<nav class="pager">
+  <a href="day_22.html">← 上一课（第 22 天）</a>
+  <a href="day_24.html">下一课（第 24 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜收租资产体检表——REITs底层资产怎么挑</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二：REITs的定价与运作——净值、折溢价、扩募与分红规则</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜把REITs装进组合——分类、运营方与估值重估的风险</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今日市场动态导读（2026 年 12 月 25 日 · 用学过的词看新闻）</a></li>
+<li><a href="#sec-5" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

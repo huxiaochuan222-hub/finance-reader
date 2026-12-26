@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 24 天｜第24天：把钱放到世界地图上——海外配置的通道、货币敞口与对冲成本账</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_24">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 24 天｜第24天：把钱放到世界地图上——海外配置的通道、货币敞口与对冲成本账</h1>
+<div class="meta-strip">
+  <span>📝 约 7,588 字</span>
+  <span>⏱ 预计 22 分钟</span>
+  <span>📑 共 5 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<blockquote>
+<p><strong>今日导读</strong>：进入进阶阶段后，除了三个核心模块，文末还会附上<strong>今日市场动态导读</strong>，用已学概念读懂最新财经要闻。</p>
+</blockquote>
+<p>昨天你用基金份额当上了“包租公”，收的是人民币租金。今天把地图拉大：同一份租金，换成美元、日元、欧元来收，到手会变多还是变少？</p>
+<p>人民币换成外币去买资产，涨跌不光看资产本身，还要看汇率那一段。钱怎么合法出去、出去以后税怎么扣、要不要花成本把汇率锁死——这三笔账都得自己算一遍，不然赚的那点收益，可能被汇率和手续费吃掉。</p>
+<ul>
+<li><strong>模块一</strong>：为什么组合里要放另一种货币。汇率敞口、货币错配、本币偏好到底指什么，为什么多数人账户里只有人民币资产。</li>
+<li><strong>模块二</strong>：出海的三条合法通道。QDII 额度怎么排队，个人购汇额度一年能换多少，股息预扣税在哪一环被扣走。</li>
+<li><strong>模块三</strong>：对冲值不值。对冲成本怎么算，抵补利率平价说了什么，远期贴水吃掉的收益，能不能靠税收抵免补回来。</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一：为什么组合里要有另一种货币——汇率敞口、货币错配与本币偏好</h2>
+<p>2026年12月，小陈在深圳上班，工资发人民币。手机银行里，他买了一只QDII基金，底层资产是美股。一年下来，基金页面显示美元资产涨了8%。他挺高兴。再一看人民币份额净值，只涨了约5%。他盯着汇率那一栏：人民币对美元从7.10走到6.90。美元资产赚了8%，换回人民币时被汇率吃掉一截。小陈又想到另一件事：两年后孩子要出国，学费要付美元。他手里的资产几乎全是人民币。美元涨了，学费就贵；美元跌了，QDII又缩水。他开始问：组合里放一点另一种货币，到底在解决什么问题？答案要从三个词开始：汇率敞口、货币错配、本币偏好。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>汇率敞口</strong>：你手里有多少东西，会因为汇率变化而改变人民币价值。美元存款、美股基金、美元应收账款，都是敞口。美元负债、未来要付的美元学费，也是敞口。敞口可以是资产，也可以是负债。算清楚金额，才知道汇率动一下，你赚多少或亏多少。</li>
+<li><strong>货币错配</strong>：资产、收入用一种货币，负债或未来支出用另一种货币。比如工资收人民币，孩子学费付美元；企业收入泰铢，借的钱是美元。汇率一动，缺口会放大。错配不一定马上出事，但遇到本币快速贬值，压力会集中出现。</li>
+<li><strong>本币偏好</strong>：人更愿意持有自己熟悉的货币资产。人民币存款、人民币理财、A股基金，看得懂，操作方便。外币资产要换汇、要理解海外市场，麻烦。本币偏好有合理性，过度了会把全部资产押在一个货币上。</li>
+<li><strong>全球资产配置</strong>：把钱分到不同国家、不同币种、不同资产。人民币债券、美元股票、黄金、海外债券，各占一部分。目的不是追求某一年最高收益，而是让收益来源不押在一个国家、一个币种上。按比例分配，定期再平衡。</li>
+</ol>
+<h3>算一笔账：10万元家庭资金的汇率账</h3>
+<p>假设王先生家有10万元可投资金。两年后孩子留学，确定要付5万美元。现在汇率是1美元=7.10元人民币。他做了个简单组合：8万元买人民币短债基金，2万元买人民币计价的QDII基金，底层是美元资产。</p>
+<p><strong>第一步，算美元敞口。</strong></p>
+<p>2万元人民币按7.10换，等于2万÷7.10=2816.90美元。王先生的美元资产敞口是2816.90美元。未来5万美元学费是美元支出，缺口=50000-2816.90=47183.10美元。如果10万元全放人民币资产，美元资产敞口就是0，缺口是5万美元。货币错配很明显：资产几乎全是人民币，未来支出是美元。</p>
+<p><strong>第二步，算美元资产涨8%后的两种汇率结果。</strong></p>
+<p>2816.90美元×1.08=3042.25美元。</p>
+<p>人民币升值到6.90：3042.25×6.90=20991.5元。2万元变20991.5元，收益991.5元，收益率4.96%。</p>
+<p>人民币贬值到7.50：3042.25×7.50=22816.9元。收益2816.9元，收益率14.08%。</p>
+<p>同一个美元资产，美元收益都是8%，换回人民币后，结果从4.96%变到14.08%。差距来自汇率敞口。</p>
+<p><strong>第三步，算学费变贵多少。</strong></p>
+<p>5万美元×7.10=35.5万元。</p>
+<p>人民币升值到6.90：5万美元×6.90=34.5万元，少花1万元。</p>
+<p>人民币贬值到7.50：5万美元×7.50=37.5万元，多花2万元。</p>
+<p>王先生的人民币资产没有变，学费的人民币价格变了。这就是货币错配的痛点。</p>
+<p><strong>第四步，把组合收益合起来看。</strong></p>
+<p>8万元短债基金假设年化2.5%，一年收益=80000×2.5%=2000元。</p>
+<p>人民币升值到6.90：总收益=2000+991.5=2991.5元，总收益率2.99%。</p>
+<p>人民币贬值到7.50：总收益=2000+2816.9=4816.9元，总收益率4.82%。</p>
+<p>2万元美元资产占组合20%，汇率变化把总收益拉动了约1.8个百分点。比例不大，账已经能看见。</p>
+<p><strong>第五步，看全球资产配置的作用。</strong></p>
+<p>如果王先生把2万元美元资产换成黄金ETF或海外债券基金，汇率敞口仍在，但资产涨跌来源不同。人民币短债、美元股票、黄金，三者的波动不完全同步。相关性低一些，组合回撤通常小一些。这是简化模型：真实市场里，危机时相关性会升高，分散效果会打折。配置比例仍要跟风险承受能力匹配。</p>
+<h3>真实世界的历史例子：汇率一动，账本变脸</h3>
+<p><strong>例子一：2015年到2016年，人民币兑美元从6.2附近走到6.94附近。</strong></p>
+<p>2015年8月11日，央行公布人民币兑美元中间价（央行每天公布的人民币对美元参考价）报6.2298，前一日是6.1162，一天贬值约1.9%。到2016年末，汇率在6.94附近。从6.2到6.94，人民币兑美元贬值约12%。</p>
+<p>一家中国出口企业有100万美元应收账款。2015年8月前按6.2算，值620万元人民币；2016年末按6.94算，值694万元人民币。多出74万元。出口企业资产是美元，成本是人民币，美元升值带来汇兑损益（汇率变化带来的那部分盈亏）。</p>
+<p>一家进口企业有100万美元应付账款。同样从620万元变成694万元，多付74万元。进口企业收入人民币，负债美元，这是典型货币错配。汇率敞口没有好坏，关键看它在资产端还是负债端。</p>
+<p><strong>例子二：1997年泰铢贬值与泰国企业的美元债。</strong></p>
+<p>1996年底，1美元约兑25.8泰铢。1997年7月2日，泰国让泰铢不再固定盯住美元（不再按固定比例兑换美元），泰铢快速贬值。到1998年1月，1美元约兑56泰铢。</p>
+<p>一家泰国企业借了1亿美元债。1996年底，这笔债折25.8亿泰铢；1998年1月，折56亿泰铢。债务多出30.2亿泰铢。企业收入是泰铢，负债是美元，货币错配被汇率放大。泰国不少企业当时觉得美元利率低，借美元债便宜。资产和收入却留在泰铢。泰铢一贬，还债压力冲上来。</p>
+<p>普通家庭也有本币偏好：存款、股票、房子都在泰铢资产里，外币资产很少。本币贬值时，进口商品变贵，美元债压力上升，组合里没有另一种货币来缓冲。全球资产配置不能消灭风险，但能让风险不集中在一种货币上。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“我买的是人民币份额，就没有汇率风险。”</strong></li>
+</ul>
+<p>QDII基金用人民币申赎，底层资产是美元股票。净值要先把美元资产折成人民币。美元资产涨8%，人民币升值2.8%，人民币收益约5%。汇率风险藏在净值里。看基金时，要分清楚底层资产涨跌和汇兑损益。</p>
+<ul>
+<li><strong>误解二：“外币资产一定更安全。”</strong></li>
+</ul>
+<p>外币资产自身会波动。2017年人民币兑美元从6.95附近升到6.50附近，升值约6.5%。假设美元存款利息1.5%，换回人民币收益≈1.015×(6.50÷6.95)-1≈-5.1%。美元存款没亏利息，人民币计价却亏了。外币资产避险有前提：本币贬值或资产本身上涨。两个条件不成立，它也会回撤。</p>
+<ul>
+<li><strong>误解三：“全球资产配置就是多换点美元存款。”</strong></li>
+</ul>
+<p>美元存款是单一货币、单一资产。全球资产配置要分到不同国家、不同币种、不同资产，比如人民币债券、美元股票、黄金。买三只跟踪同一美股指数的QDII基金，底层资产高度相关，分散效果有限。配置看的是底层资产和币种比例，不是基金只数。</p>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>汇率敞口</td><td>你持有的外币资产或负债，因汇率变动导致人民币价值变化的金额。</td></tr>
+<tr><td>货币错配</td><td>资产、收入用一种货币，负债或未来支出用另一种货币，汇率一动缺口放大。</td></tr>
+<tr><td>本币偏好</td><td>更愿意持有本国货币资产，觉得熟悉方便，结果资产过度集中在本币。</td></tr>
+<tr><td>全球资产配置</td><td>把钱分到不同国家、不同币种、不同资产，降低单一市场依赖。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜出海的三条合法通道——QDII额度、购汇额度与股息预扣税</h2>
+<p>小陈每月工资到账，先扣房租，再留生活费，剩下 10 万元想买点海外资产。手机银行写着“个人年度购汇额度 5 万美元”，基金 App 又写“QDII 基金单日限购 1000 元”。他一下子糊涂了：买 QDII 基金要不要占这 5 万美元？去香港换人民币算不算出海？港股分红为什么到手少一截？这三个问题，对应三道门：QDII 额度、个人购汇额度、离岸人民币；还有一道收费站：股息预扣税。合法通道都在规则内。把额度、汇率、税三层分开，10 万元就能算清。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>QDII 额度</strong>：基金公司等机构去境外买股票、债券的外汇额度。个人买 QDII 基金，用的是基金公司的额度，不占自己的 5 万美元购汇额度。额度紧张时，基金公司会限购，比如一天只让买 1000 元。</li>
+<li><strong>个人购汇额度</strong>：境内个人每年方便换外汇的额度，目前是 5 万美元。额度内，银行直接办。用途要真实。超过 5 万美元，可以凭留学、旅游、就医等材料办理。它是便利化额度，不是“人生换汇上限”。</li>
+<li><strong>离岸人民币</strong>：在中国境外市场交易的人民币。同一个人民币，在境内一个价，在境外一个价。境外市场的人民币报价常写 CNH（境外人民币报价），境内报价常写 CNY（境内人民币报价）。两个价格有差价，换汇时就是成本。</li>
+<li><strong>股息预扣税</strong>：公司发股息前，当地税务先扣一笔税，投资者收到税后金额。内地个人通过港股通买 H 股（在香港上市的内地公司股票），股息按 20% 先扣。看到股息率 8%，到手可能只有 6.4%。</li>
+</ol>
+<h3>算一笔账：10 万元走三道门，各扣多少</h3>
+<p><strong>第一步，走 QDII 基金。</strong> 小陈拿 10 万元买一只 QDII 基金。基金公司单日限购 1000 元。10 万元 ÷ 1000 元 = 100 天。每周 5 个交易日，约 20 周才能买完。这 10 万元不占小陈的个人购汇额度。基金公司用它的 QDII 额度换外汇，再买标普 500 等境外资产。基金公司额度用完，会暂停申购或限购。小陈的钱没出境，是基金公司的额度在出境。</p>
+<p><strong>第二步，走个人购汇。</strong> 小陈直接拿 10 万元去银行换美元。在岸汇率按 1 美元 = 7.20 元算：100000 ÷ 7.20 = 13888.89 美元。5 万美元额度用掉：13888.89 ÷ 50000 = 27.78%。还剩 36111.11 美元。若在香港离岸市场按 1 美元 = 7.22 元换：100000 ÷ 7.22 = 13850.42 美元。两边差：13888.89 - 13850.42 = 38.47 美元。按 7.20 换回人民币，约 277 元。这 277 元就是离岸与在岸价差成本。银行还有买卖价差，实际成本略多。</p>
+<p><strong>第三步，走港股通买高股息。</strong> 小陈拿 10 万元通过港股通买 H 股，股息率 5%。一年现金分红：100000 × 5% = 5000 元。股息预扣税：5000 × 20% = 1000 元。到手：5000 - 1000 = 4000 元。实际股息率：4000 ÷ 100000 = 4%。股价不涨不跌，一年回报就是 4%。若股息率 8%，8% ×（1 - 20%）= 6.4%。</p>
+<p><strong>第四步，三条路对比。</strong> QDII 基金 10 万元，不占个人购汇额度。港股通 10 万元，也不占个人购汇额度，因为用人民币买卖。直接购汇 10 万元，占 1.39 万美元个人额度。股息预扣税在分红时收。QDII 基金在境外收到股息，也可能被当地先扣税，基金净资产值会反映这笔成本。</p>
+<h3>真实世界的历史例子：2007年QDII配售与2024年港股通红利税</h3>
+<p><strong>2007 年 9 月，南方全球精选配置基金成立。</strong> 这只 QDII 基金卖出约 299.98 亿元。买的人太多，最终认购确认比例约 61.32%。也就是说，有人拿 10 万元去买，最后约 6.13 万元确认成功。当时投资者抢着出海，基金公司拿到的 QDII 额度有限，不能无限换外汇。额度成了阀门。基金有额度，个人才能借道买海外资产。这个例子说明：QDII 额度是机构的“出海外汇配额”，个人买 QDII 基金不占个人 5 万美元。</p>
+<p><strong>2024 年 12 月，财政部、税务总局、证监会发布公告，延续沪港通、深港通个人所得税政策至 2027 年 12 月 31 日。</strong> 内地个人通过港股通取得 H 股股息，按 20% 税率先扣个人所得税（对个人收入征的税）。2024 年港股高股息策略受关注。一只 H 股股息率 8%，内地个人到手股息率是 8% ×（1 - 20%）= 6.4%。10 万元一年分红 8000 元，先扣 1600 元，到手 6400 元。股息预扣税不看你是否卖出。只要分红，就先扣。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“买 QDII 基金要占我每年 5 万美元购汇额度。”</strong> 不占。QDII 基金用基金公司的 QDII 额度。个人 5 万美元是个人购汇额度。小陈拿 10 万元买 QDII 基金，他的个人购汇额度仍是 5 万美元。基金限购 1000 元一天，原因在基金公司额度，不在小陈的购汇额度。</li>
+<li><strong>误解二：“个人购汇额度 5 万美元，超过就违法。”</strong> 5 万美元是年度便利化额度。真实用途超过 5 万美元，可以凭留学、旅游、就医等材料办理。额度内银行直接办，超额度走材料审核。它管的是真实用途，不是把每个人锁在 5 万美元。</li>
+<li><strong>误解三：“股息预扣税可以选不交，或者只扣一点点。”</strong> 股息预扣税在分红时先扣。港股通 H 股，内地个人按 20% 扣。10 万元、股息率 5%，分红 5000 元，扣 1000 元，到手 4000 元。QDII 基金在境外收到股息，也可能被当地先扣税，基金净值已经反映。看到高股息，要算税后股息率。</li>
+</ul>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>QDII额度</td><td>基金公司等机构去境外买资产的外汇额度，个人买QDII基金不占个人购汇额度。</td></tr>
+<tr><td>个人购汇额度</td><td>境内个人每年方便换外汇的额度，目前5万美元，真实用途超额度可凭材料办理。</td></tr>
+<tr><td>离岸人民币</td><td>在中国境外市场交易的人民币，汇率由境外供需定，常与在岸价有差价。</td></tr>
+<tr><td>股息预扣税</td><td>公司发股息前由当地税务先扣的税，港股通H股内地个人按20%扣。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜对冲到底值不值——对冲成本、抵补利率平价与税收抵免的算账</h2>
+<p>2026年12月，老周拿到年终奖，打开手机银行看了一眼：一年期美国国债收益率约4%，人民币一年期定期存款1.5%。他掏出计算器：10万元换美元吃4%，一年就多2.5个百分点，白赚2500元。他把这个想法发给我，让我帮他看看。我回他一句话：你再往下看看，银行页面上写着“远期贴水2.4%”。老周没看懂这四个字，也没搞清2500元到底是真赚还是空欢喜。这篇就把这笔账从头算到底。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>对冲成本</strong>：把汇率提前锁死要付的价钱。锁死以后汇率涨跌都跟你无关了，代价是收益被先扣掉一截。这个价钱的多少，就是今天汇率和远期汇率的差，折成年化。10万元做一年，这个价大约2.4%，也就是2400元。</li>
+<li><strong>远期贴水</strong>：约定未来换的汇率比今天便宜，就叫贴水。美元今天换7.10，一年后锁定换6.93，便宜0.17元，贴水幅度约2.4%。反过来，远期比今天贵，叫升水。</li>
+<li><strong>抵补利率平价</strong>：把汇率提前锁死以后，两国的无风险收益换算成同一种货币，结果大致相等。美元4%、人民币1.5%，锁完汇率美元变成约1.5%。一句话：利差已经被远期汇率扣过了。</li>
+<li><strong>税收抵免</strong>：税在境外先被扣过一遍，回到境内算税时，拿已经缴掉的那部分来抵。抵掉的部分不重复收，没抵掉的部分照交。只免一次，不是全免。</li>
+</ol>
+<h3>算一笔账：10万元买美元国债，锁上汇率还剩多少</h3>
+<p><strong>第一步，把人民币换成美元。</strong></p>
+<p>今天就能成交的汇率（即期汇率）是7.10。</p>
+<p>100000元 ÷ 7.10 ≈ 14084.51美元。</p>
+<p><strong>第二步，算一年后的美元本息。</strong></p>
+<p>一年期美国国债票面利率4%。</p>
+<p>利息 = 14084.51 × 4% ≈ 563.38美元。</p>
+<p>本息合计 = 14084.51 + 563.38 = 14647.89美元。</p>
+<p><strong>第三步，把一年后的汇率现在就定下来。</strong></p>
+<p>银行给一年后交割的汇率（远期汇率）报价6.93。</p>
+<p>这个6.93怎么来的？由两国利率决定：</p>
+<p>7.10 × (1 + 1.5%) ÷ (1 + 4%) = 7.10 × 0.9760 ≈ 6.93。</p>
+<p>美元在远期上便宜了：（7.10 − 6.93）÷ 7.10 ≈ 2.4%。</p>
+<p>这2.4%就是远期贴水，也是你的对冲成本。</p>
+<p><strong>第四步，锁死汇率后的人民币收入。</strong></p>
+<p>14647.89 × 6.93 ≈ 101500元。</p>
+<p>对照：不换汇，直接存人民币一年定期：100000 × 1.015 = 101500元。</p>
+<p><strong>第五步，两边一样，这就是抵补利率平价。</strong></p>
+<p>用减法看得更清楚：美元收益4% − 对冲成本2.4% ≈ 1.6%，再扣掉微小的复利尾差，落到1.5%。</p>
+<p>利差2.5个百分点，锁汇这一步扣掉2.4个点，剩下约0.1个百分点。</p>
+<p><strong>第六步，税收抵免在这里插一笔。</strong></p>
+<p>假设这10万元里有1万元买了美股指数基金，一年收到股息100元。</p>
+<p>股息预扣税美国先扣10%，到手90元。</p>
+<p>境内按20%税率算：应纳税额 = 100 × 20% = 20元。</p>
+<p>已在美国缴的10元可以抵免：补缴 = 20 − 10 = 10元。</p>
+<p>最终到手 = 100 − 10 − 10 = 80元。</p>
+<p>如果不抵免：90 × (1 − 20%) = 72元，少8元。</p>
+<p>抵免没让你少交税。20%一分不少，只是同一笔钱没有被收两遍。</p>
+<p><strong>第七步，不锁汇率会怎样。</strong></p>
+<p>一年后美元兑人民币跌到6.80：14647.89 × 6.80 ≈ 99606元，比锁汇后少1894元。</p>
+<p>升到7.20：14647.89 × 7.20 ≈ 105465元，比锁汇后多3965元。</p>
+<p>锁汇把这笔收入从“可能99606、也可能105465”换成确定的101500元。</p>
+<p>你付出的价，就是放弃这3965元的可能性。</p>
+<h3>真实世界的历史例子：日元套息平仓与811汇改</h3>
+<p><strong>例子一：2024年8月的日元套息交易平仓。</strong></p>
+<p>2024年7月31日，日本央行把政策利率从0到0.1%上调到0.25%。</p>
+<p>当时美国联邦基金利率是5.25%到5.5%。利差5个百分点，看着很肥。</p>
+<p>2024年7月初美元兑日元还在161附近，8月5日升到141到142，日元一个多月升值约12%。</p>
+<p>一种典型做法是套息交易（借低利率货币、买高利率资产，赚利差）。</p>
+<p>日本投资者拿美元资产赚4%到5%，但要付对冲成本，按利差算也是4%到5%。</p>
+<p>抵补利率平价把话说明白了：利差早就被远期汇率扣走了。</p>
+<p>锁汇，净收益接近零；不锁汇，汇率一动还要倒亏本金。</p>
+<p>2024年8月5日，日经225指数单日跌4451点，收31458点，跌幅12.4%，是史上最大单日点数跌幅。</p>
+<p>利差不是白捡的，它在远期那一头等着收钱。</p>
+<p><strong>例子二：2015年8月11日的汇率中间价改革。</strong></p>
+<p>2015年8月11日，人民币对美元中间价（每天公布的基准汇率）由6.1162调到6.2298，单日贬值约1.9%。</p>
+<p>到8月13日约6.4010，三天累计贬约4.7%。</p>
+<p>摆进一家出口企业：6月签下100万美元订单，约定8月底收款，公司没做汇率对冲。</p>
+<p>汇改前按6.12算，收612万元；汇改后按6.40算，收640万元，多出28万元。</p>
+<p>同一时间，进口100万美元的工厂付款成本也从612万涨到640万，多付28万元。</p>
+<p>没锁汇，等于让企业把汇率波动原样吞下。</p>
+<p>锁汇的成本，指的是把这项不确定的支出换成一个固定数字。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“利差就是白赚的，2.5个百分点落袋为安。”</strong></li>
+</ul>
+<p>纠偏：即期和远期的差价会把利差提前扣走。10万元那笔账，锁汇后两边都落在101500元。不锁汇时你赚的是汇率方向，不是利差：赌对了多拿约3965元，赌错了少拿约1894元。</p>
+<ul>
+<li><strong>误解二：“对冲了就没风险，稳赚不赔。”</strong></li>
+</ul>
+<p>纠偏：对冲只锁汇率这一项。2.4%的成本先扣掉，剩下的1.5%还要照常面对利率和信用波动。另外，远期合同签了就不能反悔，提前砍单可能要赔违约金。</p>
+<ul>
+<li><strong>误解三：“税收抵免就是免税。”</strong></li>
+</ul>
+<p>纠偏：抵免只抵已经缴过的那部分。100元股息，美国扣10元，境内应纳税20元，补缴10元，到手还是80元。20%一分没少，只是没被收两遍。多缴的部分可以往后结转，额度不会凭空变多。</p>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>对冲成本</td><td>把汇率提前锁死要付的价，数约等于即期与远期汇率的差，按年计算。</td></tr>
+<tr><td>抵补利率平价</td><td>锁死汇率后，两国无风险收益换成同一种货币大致相等，利差被汇率补平。</td></tr>
+<tr><td>远期贴水</td><td>未来约定换的汇率比今天便宜。美元7.10变6.93，贴水约2.4%，就是成本。</td></tr>
+<tr><td>税收抵免</td><td>境外先缴过的税，回境内算税时可以抵掉，抵掉的部分不重复收。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今日市场动态导读（2026 年 12 月 26 日 · 用学过的词看新闻）</h2>
+<p>今天三条新闻，串起利率、流动性、股市情绪三件事。用学过的词拆开看，会清楚很多。</p>
+<h3>一、央行 2000 亿元 MLF 与“充足流动性”</h3>
+<p>据东方财富 12 月 24 日报道，央行 12 月 25 日开展 2000 亿元 MLF 操作。MLF（中期借贷便利，央行向银行放钱的工具）不等于降准，也不等于降息。它给银行体系补充基础货币。银行拿到钱，未必马上放贷，但银行间市场资金会松一些。</p>
+<p>财新 12 月 25 日报道，央行提出完善资本市场稳市机制，提供充足流动性保障。这里的“流动性”，就是资产能顺利换成现金、市场不缺买家。货币基金、短债基金的收益可能跟着市场资金利率走。资金宽裕，利率往下；资金紧张，利率往上。这是简化模型。流动性是条件，不是保证。不要把它直接理解成“股市必涨”。</p>
+<h3>二、美联储降息喊话、PCE 与美元八周连涨</h3>
+<p>据证券时报 12 月 21 日报道，特朗普再催美联储（美国的央行）降息 3 个百分点，并称十年可带来 20 万亿美元收益。这是政治喊话，不是美联储决议。</p>
+<p>21 财经 12 月 24 日报道，关键通胀数据公布后，市场讨论美联储加息（把利率往上调）的可能。PCE（美国版 CPI，衡量物价涨跌的指标）是美联储看重的通胀数据之一。CME Group 12 月 23 日报道，美元八周连涨后迎 PCE 考验，主要央行政策分化（有的加息，有的降息）延续。</p>
+<p>翻译一下：美国通胀高，降息就难；降息预期弱，美元指数容易走强；美元强，人民币汇率和跨境 ETF 的汇兑损益会受影响。市场真正交易的是实际结果和预期之间的差，也就是“预期差”。日本方面，财联社 12 月 25 日报道，高盛预判日本央行（日本的央行）明年 3 月和 6 月加息。两国利率差变窄，资金流向可能变。但报道也说，美日利率差难以快速收窄。所以这是“可能”，不是“已经发生”。</p>
+<h3>三、A 股“地量”与估值跷跷板</h3>
+<p>同花顺财经 12 月 23 日报道，A 股（中国内地股票市场）出现“地量”行情。“地量”（成交量很低）说明买卖双方都不急。它本身不是涨跌信号。成交低，常见原因是资金观望、风险偏好（愿意承担风险的程度）低。</p>
+<p>用学过的词说：市场波动没消失，只是交易变少；换手率下降，流动性变弱。这个时候，估值跷跷板更容易摆动：利率预期一松，成长风格估值有支撑；利率预期一紧，高估值先承压。注意，估值不是买卖按钮。市盈率 PE、历史估值分位只能说明“贵不贵”，不能说明“明天涨不涨”。地量之后可能放量（成交量变大）上涨，也可能继续在低位反复。公开报道没有给出可核实的当日收盘点位，这里只讲机制。对普通投资者，先看自己的风险承受能力，再看股票仓位。应急备用金和活钱管理，不要被股市情绪带着走。</p>
+<hr>
+<h2 id="sec-5">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<p><strong>练习一：算一只跨境ETF的折溢价率。</strong> 打开支付宝、微信理财通或券商App，搜「标普500ETF」或「纳斯达克100ETF」，找到盘中现价和基金份额参考净值（App 上一般标为 IOPV，或者叫参考净值）。现价除以参考净值，减 1，得到折溢价率。再记一下单日成交额。你重点看一眼基金公司有没有发过「提示溢价风险」的公告；如果有的品种，那说明买入时溢价可能已经很高。</p>
+<p><strong>练习二：看人民币的两个价格。</strong> 打开任意财经App，查两个数字：美元兑人民币在岸价（代码一般是 USD/CNY）和离岸人民币（USD/CNH，中间价）。用离岸价除以在岸价，再减 1，得到价差。这个价差平时只有几十个基点，在岸和离岸之间出现明显分歧时才会拉大。再打开手机银行的「结售汇」页面，看美元现汇的银行买入价和卖出价，两者之差就是银行赚的点差，也构成你换汇的实际成本。</p>
+<p><strong>练习三：查你的个人购汇额度。</strong> 打开手机银行 App 的「结售汇 / 外汇」页面，看「年度便利化额度」那一行，显示每人每年等值 5 万美元。查看剩余额度，以及常见的加价提示：购汇用途要勾选、当日超额要留凭证。这一步是让你确认：这个通道在有需要时确实存在，平时放在那里就行，日常买入跨境ETF 或 QDII 基金时，并不用马上动用这笔额度。</p>
+<h3>间隔复习题（第 24 天）</h3>
+<p><strong>第 1 题（1 天前·REITs）</strong> 某产权类REITs 的基金净资产值是每份 5.00 元，二级市场收在 5.60 元。折溢价率是多少？如果公告写明强制分红比例不低于可供分配金额的 90%，现金分派率按份额净值 5.00 元算出来是 6%，那按 5.60 元的市价买入的人，实际拿到的分派率是多少？</p>
+<p><em>(参考答案：折溢价率 = 5.60 / 5.00 − 1 = +12%，溢价买入。市价买入的现金分派率 = 6% × 5.00 / 5.60 ≈ 5.36%。也就是说，同样一笔分红，买得贵，分派率摊薄了。)</em></p>
+<p><strong>第 2 题（3 天前·债券）</strong> 一只债券的修正久期是 5，你持有 100 万元。市场收益率上行 20 个基点（0.20%），价格大约变化多少？如果收益率从 2.5% 上到 3.5%，同时曲线陡峭化，你的票息缓冲够不够填？</p>
+<p><em>(参考答案：基点价值 = 5 × 0.01% = 0.05%，100 万组合每上 1 个基点约亏 500 元；20 个基点约亏 1 万元，约 1%。票息每年 2.5%，即 2.5 万元，一年内能覆盖约 5 个 20 基点的冲击。曲线陡峭化意味着长端涨得更多，久期越长的部分跌得越狠。)</em></p>
+<p><strong>第 3 题（7 天前·汇率基础）</strong> 直接标价法下，美元兑人民币从 7.10 走到 7.30。人民币对美元贬值了多少？你手里有一只美元计价的跨境ETF，不动汇率对冲，这期间汇率给你帮了多少忙？</p>
+<p><em>(参考答案：7.30 / 7.10 − 1 ≈ 2.82%，人民币贬值约 2.8%。你的美元资产折算成人民币，汇率部分额外贡献约 +2.8% 的汇兑损益。)</em></p>
+<p><strong>第 4 题（今日巩固）</strong> 某QDII基金一年以美元计价涨了 10%。同期人民币对美元升值 2%。你的人民币收益大约多少？如果这只基金做全额汇率对冲，美元利率 5%、人民币利率 3%，按抵补利率平价推一遍，对冲成本大概是多少，还能留下多少收益？</p>
+<p><em>(参考答案：不对冲，约为 10% − 2% = 8%（简化模型）。全额对冲成本约等于两国利差，约 2% 一年（美元远期贴水），把 8% 中的大部分抹掉；再加上股息预扣税，海外配置的实际收益要多算几笔账。)</em></p>
+<h3>明日预告</h3>
+<p>明天开始进入进阶实战与市场解读部分。第一个模块会讲一只基金为什么会在同一天里出现两个价格：很多人只看软件上的那个数字，却不知道另一个，结果第一次下单就买贵了。明天还会讲清一条很多人搞反的线：涨得最猛的时候，往往不是风险最小的时候。把明天的三小节看完，你会知道该看哪三个数。</p>
+</article>
+<nav class="pager">
+  <a href="day_23.html">← 上一课（第 23 天）</a>
+  <a href="glossary.html">去复习金融词典 →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一：为什么组合里要有另一种货币——汇率敞口、货币错配与本币偏好</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜出海的三条合法通道——QDII额度、购汇额度与股息预扣税</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜对冲到底值不值——对冲成本、抵补利率平价与税收抵免的算账</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今日市场动态导读（2026 年 12 月 26 日 · 用学过的词看新闻）</a></li>
+<li><a href="#sec-5" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

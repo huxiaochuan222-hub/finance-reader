@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 18 天｜第18天：黄金与大宗商品——乱世避险的定价逻辑，与普通人的参与姿势</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_18">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 18 天｜第18天：黄金与大宗商品——乱世避险的定价逻辑，与普通人的参与姿势</h1>
+<div class="meta-strip">
+  <span>📝 约 8,643 字</span>
+  <span>⏱ 预计 25 分钟</span>
+  <span>📑 共 5 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<blockquote>
+<p><strong>今日导读</strong>：今天是周日，除了正课的三个模块，文末附有一份<strong>本周市场动态与延伸阅读周报</strong>，严格只用我们已经学过的词来拆解最近一周的真实市场波动。</p>
+</blockquote>
+<p>昨天你用汇率这把尺子，把一部分钱放到了国门外。可纸币的购买力每年都在被通胀悄悄削薄。有没有一种东西，不看任何政府的脸色，自己就能跟通胀对着干？答案藏在金库、油罐和铜矿里。今天要解决的，就是这个最接地气的疑问——钱往哪儿躲。</p>
+<ul>
+<li><strong>模块一</strong>：黄金凭什么抗通胀。拆开金价的定价逻辑：实际利率（扣掉通胀后的真实利息）、美元指数、央行购金，到底谁在推着金价走。</li>
+<li><strong>模块二</strong>：大宗商品为什么被叫周期的脉搏。用原油、工业金属和库存周期，讲清工厂开工、货车跑起来时，价格先从哪儿响。</li>
+<li><strong>模块三</strong>：普通人怎么“买金”。黄金ETF、积存金、期货保证金和展期成本，哪个省心、哪个是坑，动手前先把账算明白。</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜黄金为什么能抗通胀：金价的定价逻辑</h2>
+<p>发工资那天，你打开手机银行，看见一年期定存利率1.5%。楼下超市的鸡蛋比去年贵了一点，手机新闻又说金价创了新高。朋友劝你买点黄金，说“黄金抗通胀”。你心里打鼓：黄金不生利息，放着还要找地方保管，它凭什么抗通胀？如果金价也会跌，那“抗通胀”到底是什么意思？先别急着下单。把黄金放回它真正的定价环境里看：一边是实际利率，一边是美元指数，还有一股大力量叫央行购金。把这三样拆开，你就能明白金价为什么涨、为什么跌，也能明白黄金抗通胀的边界在哪里。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>黄金</strong>：一种不生利息的贵金属。它不能像存款那样每年给你利息，也不能像股票那样分红。它的作用主要是长期保值，市场害怕时也会被资金拿来躲一躲（避险：市场害怕时资金躲进黄金）。价格会涨，也会跌。</li>
+<li><strong>实际利率</strong>：名义利率减去CPI同比。存款利率1.5%、CPI同比2.5%，实际利率就是1.5%-2.5%=-1%。它衡量钱存银行后，购买力是变多还是变少。对黄金来说，实际利率是持有黄金的机会成本（把钱放别处能拿到的收益）。实际利率低，拿着黄金少赚的利息少；实际利率高，拿着黄金少赚的利息多。</li>
+<li><strong>美元指数</strong>：用一篮子货币衡量美元强弱的指数。篮子里有欧元、日元、英镑等货币。美元指数上涨，说明美元相对这一篮子货币变强。国际黄金主要用美元标价，美元强，黄金对非美元买家变贵，需求容易受压制。</li>
+<li><strong>央行购金</strong>：各国央行买入黄金，增加自己的黄金储备（央行存的家底）。央行买金是黄金需求里的一块。买入增加需求，卖出或暂停买入会减少支撑。</li>
+</ol>
+<h3>算一笔账：10万元放一年，存款和黄金各剩多少购买力</h3>
+<p>假设你手里有10万元，CPI同比2.5%，一年期定存利率1.5%。再假设黄金价格480元/克，一年后500元/克。这是简化模型，只为看清算术。</p>
+<p><strong>第一步，算存款的名义本息。</strong></p>
+<p>10万元×（1+1.5%）=101500元。你账面上多了1500元利息。</p>
+<p><strong>第二步，算存款的实际利率和购买力。</strong></p>
+<p>实际利率=1.5%-2.5%=-1%。</p>
+<p>101500÷1.025≈99024元。</p>
+<p>按一年前的物价水平折算，这101500元只相当于99024元的购买力。实际收益≈99024-100000=-976元。</p>
+<p>账面上赚了1500元利息，购买力却少了约976元。</p>
+<p><strong>第三步，算买黄金的名义收益。</strong></p>
+<p>10万元÷480元/克≈208.33克。</p>
+<p>一年后500元/克卖出：208.33×500≈104167元。</p>
+<p>名义收益=104167-100000=4167元。</p>
+<p>名义收益率=4167÷100000≈4.17%。</p>
+<p><strong>第四步，算黄金的实际购买力。</strong></p>
+<p>104167÷1.025≈101626元。</p>
+<p>实际收益≈101626-100000=1626元。</p>
+<p>实际收益率≈1.63%。</p>
+<p>这一回，黄金跑赢了2.5%的CPI。</p>
+<p><strong>第五步，换一个金价方向。</strong></p>
+<p>如果一年后金价跌到460元/克：208.33×460≈95833元。</p>
+<p>名义亏损=100000-95833=4167元。</p>
+<p>95833÷1.025≈93496元。</p>
+<p>实际亏损≈100000-93496=6504元，实际收益率约-6.5%。</p>
+<p>黄金抗通胀，靠的是金价上涨；金价下跌时，它照样亏购买力。</p>
+<p><strong>第六步，看实际利率怎么改变吸引力。</strong></p>
+<p>如果存款利率升到4%，CPI仍是2%，实际利率=4%-2%=2%。10万元存款一年本息104000元，实际购买力104000÷1.02≈101961元，实际收益约1961元。黄金没有利息，拿着它的机会成本（把钱放别处能拿到的收益）变高，金价就少了一股支撑。</p>
+<p><strong>再看美元指数和央行购金。</strong></p>
+<p>假设美元指数从100涨到105，美元强了5%。国际金价用美元标价，假设美元金价不变，非美元买家换美元买金要多付约5%，需求容易降温。人民币金价还要看人民币对美元汇率，汇率变了，人民币金价不一定跟着美元指数一比一变化。</p>
+<p>假设全球一年矿产金约3600吨，央行买1000吨，1000÷3600≈27.8%。只拿矿产金做分母，央行购金占了近三成。需求多出这一块，金价下方多一层支撑。央行也会暂停买入，支撑不是永久的。</p>
+<h3>真实世界的历史例子：1970年代美国与2022—2024年全球央行购金</h3>
+<p><strong>例子一：1970年代美国，实际利率为负，金价大涨。</strong></p>
+<p>1970年代美国出现滞胀（经济停滞和通胀一起出现）。CPI同比1974年约11.0%，1980年约13.5%。存款利率常低于CPI，实际利率为负。钱存银行，账面有利息，购买力却缩水。黄金不生利息，但纸币购买力缩水时，黄金价格用纸币标出来就往上走。国际金价从1971年的35美元/盎司附近，涨到1980年初的850美元/盎司附近。盎司是称黄金的重量单位，1盎司约31.1克。这是简化模型；当时美国宣布美元不再按固定价格换黄金，也推了金价一把。</p>
+<p><strong>例子二：2022—2024年，全球央行购金连续三年超1000吨。</strong></p>
+<p>世界黄金协会数据：2022年全球央行净购金（买入减卖出）约1082吨，2023年约1037吨，2024年约1045吨，连续三年超过1000吨。中国央行从2022年11月到2024年4月连续18个月增持黄金，黄金储备从6264万盎司增至7280万盎司，约增加316吨。2024年5月暂停，2024年11月恢复增持。那几年实际利率一度上升，金价却在2024年涨了约27%。央行购金和避险需求，给金价添了实际利率之外的推力。这也说明：实际利率是重要变量，不是唯一变量。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“黄金抗通胀，所以每年都能跑赢CPI。”</strong></li>
+</ul>
+<p>黄金长期有保值功能，短期价格由实际利率、美元指数、央行购金、避险需求一起决定。2011年9月国际金价约1920美元/盎司，2015年底约1060美元/盎司，跌了约45%。那几年CPI仍在正增长，黄金没有每年跑赢CPI。</p>
+<ul>
+<li><strong>误解二：“实际利率一降，金价马上涨。”</strong></li>
+</ul>
+<p>实际利率下降，持有黄金的机会成本降低，金价多一股支撑。但金价还看美元指数、央行购金和避险需求。2022—2024年实际利率上升，央行购金仍把金价推高。变量同向时金价走得顺，变量打架时金价会震荡。</p>
+<ul>
+<li><strong>误解三：“美元指数一涨，金价一定跌。”</strong></li>
+</ul>
+<p>美元指数衡量美元对一篮子货币。国际金价用美元标价，美元强通常压制金价。人民币金价还受人民币对美元汇率影响。假设国际金价不变，美元对人民币从7.0升到7.2，人民币金价约涨2.86%。美元指数涨，人民币金价未必同步跌。</p>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>黄金</td><td>一种不生利息的贵金属，长期被当作保值和避险工具；价格会涨也会跌。</td></tr>
+<tr><td>实际利率</td><td>名义利率减CPI同比。存款利率1.5%、CPI 2.5%，实际利率就是-1%。</td></tr>
+<tr><td>美元指数</td><td>用一篮子货币衡量美元强弱的指数。美元强，美元计价的黄金通常承压。</td></tr>
+<tr><td>央行购金</td><td>各国央行买入黄金增加储备。买入增加需求，是金价的一股力量。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜大宗商品：原油、工业金属与周期的脉搏</h2>
+<p>月底发完工资，你打开手机看新闻。第一条说国际油价一周涨了 6%，第二条说铜价创了年内新高。你抬头看看工资条，再看看楼下加油站的价牌——92 号汽油每升又贵了两毛。你心里冒出一个问题：这些远在天边的“油”和“铜”，跟我的工资卡有什么关系？</p>
+<p>关系比你想象得近。你上班开的车烧油，你点的外卖用塑料餐盒，你手机里的电路板是铜做的，你租的房子旁边工地上的钢筋是铁做的。这些东西的价格一起动，就会一层一层传到你的账单上。今天讲三样东西：原油、工业金属，还有把它们串在一起的那根绳——库存周期。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>大宗商品</strong>：就是可以成批买卖、规格统一、拿去当原料的东西。原油、铜、铝、铁矿石、大豆、小麦都算。它们不在超市货架上摆着，但每件商品的成本里都藏着它们。判断标准很简单：同名同规格，谁买都一样，可以一船一船、一车一车地交易。</li>
+<li><strong>原油</strong>：从地下采出来、还没炼过的石油。炼过之后变成汽油、柴油、塑料、化纤、化肥。价格按“桶”报，1 桶大约 159 升。全球最常被引用的两个价钱是伦敦布伦特和美国 WTI，它们就是国际油价的“标价牌”。</li>
+<li><strong>工业金属</strong>：工厂拿来造东西的金属，铜、铝、锌、镍、钢铁都在里面。铜最像一支体温计，因为电线、空调、汽车、电网都要用它。铜价持续上涨，通常说明工厂在加班；铜价趴着不动，说明工地和车间都闲。</li>
+<li><strong>库存周期</strong>：企业存货“堆起来、清出去、再堆起来”的循环，大致三到四年一轮。货堆多了、订单少了，企业就降价清货；货清空了、订单多了，企业又抢着补货，价格被推上去。这根绳子，就是理解大宗商品涨跌的骨架。</li>
+</ol>
+<h3>算一笔账：一家小五金厂的铜价生死线</h3>
+<p>老陈在县城开了一家小五金厂，做一种接线端子，卖给电网施工队。</p>
+<p><strong>第一步，先算正常年景。</strong></p>
+<p>每件端子卖 100 元。每件用铜 0.5 公斤。铜价 5 万元一吨，1 吨是 1000 公斤，所以每公斤 50 元。</p>
+<p>每件铜成本 = 0.5 × 50 = 25 元。</p>
+<p>人工、电费、包装、运费合起来，每件 55 元。</p>
+<p>每件利润 = 100 − 25 − 55 = 20 元。</p>
+<p>一年卖 10 万件，全年用铜 = 0.5 公斤 × 10 万 = 5 万公斤 = 50 吨。全年买铜花掉 50 吨 × 5 万元 = 250 万元。全年利润 200 万元。</p>
+<p><strong>第二步，铜价涨到 8 万元一吨。</strong></p>
+<p>每公斤变成 80 元。每件铜成本 = 0.5 × 80 = 40 元。其他成本还是 55 元。</p>
+<p>每件利润 = 100 − 40 − 55 = 5 元。全年利润只剩 50 万元，少了 150 万元。</p>
+<p>想保住每件 20 元的利润，售价要提到 115 元。可客户不一定接受。这就是成本传导的难处：原料涨价，工厂最先挨刀。</p>
+<p><strong>第三步，如果年初就囤了铜。</strong></p>
+<p>假设老陈在铜价 5 万元时，一次买下全年要用的 50 吨，花 250 万元。半年后铜价涨到 8 万元，这 50 吨铜值 50 × 8 万 = 400 万元，账面上多出 150 万元。150 ÷ 250 = 60%，等于本金的六成。</p>
+<p>这 150 万元，刚好补上第二步少赚的 150 万元。</p>
+<p>可要是铜价跌到 3 万元一吨呢？50 吨只值 150 万元，亏掉 100 万元，亏掉本金的 40%。而全厂一年才赚 200 万元。囤错一次，半年白干。</p>
+<p>囤货不是稳赚，是拿本金去赌价格。</p>
+<p><strong>第四步，把整行业放进来看。</strong></p>
+<p>假设全行业每月用铜 10 万吨，正常库存够用 1 个月，也就是 10 万吨。</p>
+<p>某个月订单少了一半，每月只用 5 万吨。手里那 10 万吨，从够用 1 个月变成够用 2 个月。所有厂都想先把库存用掉再买新货，于是新订单从每月 10 万吨掉到 5 万吨以下，铜价被砸下来。</p>
+<p>等订单回来，库存又降到不够用，全行业一起补货，价格再被抬上去。这就是库存周期的脉搏：存货多、订单少，跌；存货少、订单多，涨。</p>
+<p><strong>第五步，再看油价怎么渗进来。</strong></p>
+<p>老陈的货车跑 500 公里，耗柴油 150 升。柴油 7 元一升，一趟油钱 150 × 7 = 1050 元。油价涨两成，柴油变成 8.4 元一升，一趟 1260 元，多花 210 元。</p>
+<p>一车装 1000 件端子，每件多摊 0.21 元。单看不多，可塑料外壳、纸箱、电费、快递费里都含着油钱，加起来就不是两毛钱了。</p>
+<h3>真实世界的历史例子：从 147 美元一桶，到 1600 元一吨钢</h3>
+<p><strong>案例一：2008 年的原油。</strong></p>
+<p>2008 年 7 月 11 日，美国 WTI 原油盘中冲到每桶 147.27 美元。当时市场担心油不够用，资金一拥而上。</p>
+<p>五个月后，2008 年 12 月，油价跌到 30 美元出头。从 147 到 30，少了 117 美元，跌幅约八成。</p>
+<p>这正是库存周期在发作。油价太高，企业和家庭开始省油；随后全球金融体系出问题，银行不敢借钱，工厂订单下滑。油卖不动，库存堆起来，价格一路下坠。2008 年 12 月 19 日，国内也跟着下调成品油价格，汽油每吨降 900 元。</p>
+<p><strong>案例二：2015 到 2016 年的中国钢材。</strong></p>
+<p>2015 年底，螺纹钢期货（一份写着“几个月后按约定价交货”的合同）跌到每吨 1600 元上下。那一年，重点统计的钢铁企业合计亏损超过 600 亿元。钢厂卖一吨钢赚不到什么钱，库存压在仓库里。</p>
+<p>2016 年 2 月，国务院发布钢铁行业化解过剩产能的意见，计划用 5 年压减粗钢产能 1 亿到 1.5 亿吨。关掉一部分过剩产能，加上工地和基建需求回暖，库存开始下降，价格开始回升。</p>
+<p>从 1600 元到 2016 年底的 3000 元上下，涨幅约 87.5%。同一批钢厂，一年之间从亏损到盈利。变的不是炉子，是库存和订单的方向。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“大宗商品涨价，我手里的股票和基金一定跟着涨。”</strong></li>
+</ul>
+<p>要看谁卖原料、谁买原料。铜价涨，铜矿公司多赚，买铜的电线厂少赚。宽基指数里两种公司都有，互相抵消。股价看的是预期差，看的是“明年会不会比大家想的更好”，不是“今天铜价多高”。铜价已经涨了一年，大家早就知道了。</p>
+<ul>
+<li><strong>误解二：“原油只是开车人的事，跟我关系不大。”</strong></li>
+</ul>
+<p>按上面第五步算，柴油涨两成，一车 1000 件货每件多 0.21 元。再往上看，塑料、化肥、快递、航空燃油都跟着动。这些东西进了 CPI，就会影响你手里货币基金和债券基金的收益率。油价不动，你可能感觉不到；油价翻倍，账单上每一行都会动。</p>
+<ul>
+<li><strong>误解三：“库存多就是坏事，库存少就是好事。”</strong></li>
+</ul>
+<p>库存要跟销量一起看。10 万吨库存、每月卖 10 万吨，是 1 个月；每月只卖 5 万吨，就是 2 个月。需求好时，库存下降才健康；需求垮时，库存下降可能只是没人要。2015 年钢材库存高、价格低，是坏事；2016 年库存降、订单增，才是好事。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>大宗商品</td><td>规格统一、可成批买卖的原料，如原油、铜、铁矿石、大豆，藏在每件商品的成本里。</td></tr>
+<tr><td>原油</td><td>从地下采出、还没炼过的石油，炼成汽油、柴油、塑料；油价按桶报，1 桶约 159 升。</td></tr>
+<tr><td>工业金属</td><td>工厂用来造东西的金属，铜、铝、锌、镍、钢铁；铜价常被看作工厂忙不忙的体温计。</td></tr>
+<tr><td>库存周期</td><td>企业存货“堆起来、清出去、再堆起来”的循环，三到四年一轮，牵着大宗商品价格走。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜普通人怎么买：黄金ETF、积存金与期货的坑</h2>
+<p>12 月中旬，小陈拿到年终奖 10 万元。手机银行弹窗写着：“积存金，按克买黄金，攒够还能提金条。”券商 App 里，黄金 ETF 又红了一天。朋友群里有人发截图：“黄金期货才叫刺激，10 万元能玩 90 万元的黄金。”</p>
+<p>同一样东西——黄金，三条路摆在他面前。买哪个成本最低？哪个涨得最多？哪个亏起来最狠？</p>
+<p>先把三条道说清楚：一条是在交易所买基金份额，一条是在银行按克记账，一条是在期货市场交押金。同一块金，三种买法，费用结构和亏损上限完全不同。</p>
+<p>下面算账。</p>
+<h3>先用大白话认清这几个新词</h3>
+<p><strong>1. 黄金ETF</strong></p>
+<p>它就是一只在交易所挂牌的基金，像买股票那样买卖。你买的是一份份额，背后对应金库里实实在在的金条，一份通常对应 0.01 克左右的黄金，具体看基金公告。金价涨，份额净值跟着涨。</p>
+<p>它的成本有两层。第一层是交易时的券商佣金，通常万分之几，买卖 ETF 一般不收印花税。第二层是每年从净值里直接扣的管理费加托管费，黄金 ETF 大约 0.5% 加 0.1%，合计 0.6% 一年。</p>
+<p>还有一个坑叫“场内溢价率”：买卖时你付的价格，可能高于份额背后的真实黄金价值。溢价 3% 买进去，等于当天先亏 3%。</p>
+<p><strong>2. 积存金</strong></p>
+<p>这是银行推出的一种按克买黄金的业务。银行每天挂一个买入价、一个卖出价，你按克数买，账户里攒着克数，攒够一定数量可以去柜台提实物金条。</p>
+<p>关键在“买入价”和“卖出价”之间的差额——行话叫点差。常见在 1 到 3 元每克，偶尔更宽。你买进按高的价，赎回按低的价。这个差额就是你一进一出的固定成本。</p>
+<p><strong>3. 期货保证金</strong></p>
+<p>黄金期货不需要你付全款，只交一笔押金就行。上海期货交易所的黄金期货，一手是 1000 克。</p>
+<p>假设金价 900 元一克，一手面值就是 90 万元。交易所要求的保证金比例大约在 8% 到 10%，按 10% 算，你交 9 万元，就能控制这 90 万元的黄金。</p>
+<p>金价的涨跌按 1000 克的全额算，而不是按你交的 9 万元算。金价涨 10%，账面赚 9 万元，本金翻倍；金价跌 10%，账面亏 9 万元，本金归零。用一小笔押金撬动整份合约、涨跌都按全额结算，这就叫杠杆（拿押金当本金用，盈亏全都放大的机制）。</p>
+<p><strong>4. 展期成本</strong></p>
+<p>期货合约有到期月份。散户不会真的去交割金条，所以在到期前必须卖掉近月合约、买入远月合约，把持仓续上。这叫移仓。</p>
+<p>如果远月合约比近月贵，卖出便宜的、买入贵的，差价就是你贴出去的钱。这个差价行话叫升水（远月价高于近月价的那部分）。一年要移仓六到十二次，次数一多，贴出去的钱就不是小数。</p>
+<h3>算一笔账：10 万元买黄金，三条路各花多少钱</h3>
+<p>设定一个干净的前提：金价 900 元每克，持有一年，金价不动，只看成本。</p>
+<p><strong>第一步：黄金ETF这条道</strong></p>
+<p>10 万元能买到的黄金当量 = 100000 ÷ 900 ≈ 111.1 克。</p>
+<p>交易费用：券商佣金按万分之三算，10 万元 × 0.03% = 30 元。买卖 ETF 一般免印花税。</p>
+<p>持有费用：管理费加托管费 0.6% 一年，10 万元 × 0.6% = 600 元。这笔钱每天从净值里扣，不用你另外掏。</p>
+<p>一年总成本 = 600 + 30 = 630 元，约 0.63%。</p>
+<p><strong>第二步：积存金这条道</strong></p>
+<p>10 万元 ÷ 900 = 111.1 克。</p>
+<p>假设点差是 3 元每克，一进一出贴掉 111.1 × 3 ≈ 333 元。</p>
+<p>如果后面要提实物金条，还有加工费和运费，按克收，常见每克几元。</p>
+<p>一年总成本 ≈ 333 元起，约 0.33%。看着比 ETF 低，但提实物的加工费一加上去，成本就反超了。</p>
+<p><strong>第三步：期货这条道</strong></p>
+<p>一手 1000 克，按 900 元每克算，合约面值 90 万元。保证金按 10%，需要 9 万元。</p>
+<p>你只有 10 万元，交了 9 万元保证金，剩 1 万元当缓冲。账户里还藏着一句提醒：亏到不够，期货公司会喊你补钱，这叫追保；不补就把仓位卖掉止损，叫强平。</p>
+<p>现在看价格跌 10%：</p>
+<p>900 × 10% = 90 元每克；90 × 1000 克 = 9 万元亏损。</p>
+<p>9 万元保证金，一分不剩。</p>
+<p>价格跌 11%：</p>
+<p>亏损 9.9 万元，超过保证金，你不光赔光 9 万元，还倒欠一笔，这叫穿仓（亏到保证金不够赔，反而欠机构的钱）。</p>
+<p>再算展期。假设远月比近月贵 1%，一年移仓十二次：</p>
+<p>12 × 1% = 12% 的年度贴钱。</p>
+<p>哪怕金价一年涨 10%，扣掉 12% 的展期成本，你还是亏的。</p>
+<p><strong>第四步：同一个 10 万元，三条道的差别</strong></p>
+<p>ETF 买 111.1 克黄金。</p>
+<p>期货一手对应 1000 克，接近 9 倍。</p>
+<p>金价一年跌 15%：</p>
+<p>ETF：10 万元变成 8.5 万元，亏 1.5 万元。</p>
+<p>期货：按 1000 克算亏 13.5 万元，9 万元保证金全没，还倒欠约 4.5 万元。</p>
+<p>同一块金，同一段行情，两条路的结局不在一个量级。</p>
+<h3>真实世界的历史例子：两次黄金大行情留下的教训</h3>
+<p><strong>1980 年：杠杆玩家被清出局</strong></p>
+<p>1980 年 1 月 21 日，伦敦金价盘中冲到约 850 美元每盎司（1 盎司约 31.1 克）。当时美国 1979 年的 CPI 涨幅是 13.3%，名义利率追不上物价，实际利率为负——钱存银行，购买力在缩水。黄金成了人们心里的唯一出口。</p>
+<p>接下来美联储主席沃尔克把利率一路加到 20% 附近，实际利率转正，持有黄金的机会成本一下子高了起来。同时交易所连续提高期货保证金要求，杠杆玩家补不上钱，被迫平仓。</p>
+<p>金价在 1982 年中跌到约 300 美元，1999 年 8 月低到约 252 美元。1980 年高点买进去的人，要等到 2007 年才重新看到 850 美元——中间隔了将近 28 年。</p>
+<p>这个案例里有两笔账：一笔是保证金一提高，用杠杆的人最先被请出场；另一笔是时间成本，没有利息的黄金在高利率年代持有近三十年。</p>
+<p><strong>2013 年：中国大妈抢金与六年解套</strong></p>
+<p>2013 年 4 月 12 日和 15 日，国际金价两个交易日跌了约 13%，4 月 15 日单日跌幅 9.3%，是 1980 年以来罕见的单日跌幅。</p>
+<p>国内金店被挤爆。上海、北京、广州的柜台前排起长队，大量中年女性成批买金条、金饰，外媒给她们起了个名字。中国黄金协会的数据显示，2013 年全国黄金消费量首次突破 1000 吨，达到约 1176 吨，同比增幅超过四成。</p>
+<p>当时的买入成本大约在 280 到 300 元每克。到 2015 年底，国内金价跌到约 220 元每克——账面回撤约 27%。要从 220 回到 300，需要上涨 36%。这批人的解套时点，大约在 2019 年。</p>
+<p>再看费用：她们买的多是金条和首饰，价格里含加工费，每一步的差价都是成本。同一时间如果走黄金 ETF，一年持有成本只有 0.6% 左右，价格跟着上海金走，不夹加工费。</p>
+<p>抢金的人并不是判断错方向，只是买进去之后，回撤、回本、时间三件事同时压着，谁也没提前算过。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“黄金ETF、积存金、期货买的都是黄金，成本差不多。”</strong></li>
+</ul>
+<p>三者的费用结构不一样。ETF 每年 0.6% 加上交易佣金；积存金靠 1 到 3 元每克的点差；期货一年要移仓十二次，升水累计可能到 5% 到 12%。同一个 10 万元，期货一年的持有成本能吃掉本金的十分之一。另外，场内溢价 3% 买 ETF，当天就先亏 3%，这笔钱也不是所有人都会看一眼。</p>
+<ul>
+<li><strong>误解二：“交了保证金，亏最多就是保证金。”</strong></li>
+</ul>
+<p>9 万元保证金控制的是 90 万元的合约。金价跌 11%，亏损 9.9 万元，超过保证金。期货公司会喊你补钱，不补就强平，极端情况下还会穿仓、倒欠。亏钱没有上限，这是保证金制度和买基金最根本的区别。</p>
+<ul>
+<li><strong>误解三：“黄金期货用 10 万元能买十倍黄金，涨起来赚得多。”</strong></li>
+</ul>
+<p>杠杆放大的是两边。同样 10 万元，金价跌 10%，ETF 账户还剩 9 万元，期货的保证金归零。而且跌到 11% 时你倒欠 0.9 万元。上涨时它确实快，但普通人的第一性问题通常是“能不能扛住回撤”，收益排在后面。</p>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>黄金ETF</td><td>在交易所像买股票一样买的黄金基金，份额对应金库里的黄金，净值随金价走。</td></tr>
+<tr><td>积存金</td><td>银行按克卖给你的存金业务，买进价和赎回价之间有差额，攒够可以提实物金条。</td></tr>
+<tr><td>期货保证金</td><td>买黄金期货只交一小笔押金就能控整份合约，涨跌都按全额结算，盈亏被放大。</td></tr>
+<tr><td>展期成本</td><td>期货到期前要卖近月、买远月把仓位续上，远月比近月贵出的差价一年累计不小。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">本周市场动态与延伸阅读周报（截至 2026 年 12 月 20 日 · 周日特辑）</h2>
+<p>本周是年内最后一个“超级央行周”。欧洲央行和日本央行加息，英国央行按兵不动，美联储一边重启买债、一边被喊话降息。几件事都离你的存折不远。</p>
+<h3>一、超级央行周：外面的“无风险利率”在往上挪</h3>
+<p>公开报道显示，欧洲央行 12 月 17 日上调三大关键利率各 25 个基点（一个基点等于 0.01%，25 个基点就是 0.25%）。同周日本央行加息，英国央行维持利率不变。财新与 21 财经把这一轮概括为“同向不同源”。</p>
+<p>翻成人话：欧洲和日本的政策利率往上走了。利率是所有钱的价格。它一抬，存款、债券、贷款、汇率都要重新标价。</p>
+<p>三条传导线值得你记住：</p>
+<p><strong>债券。</strong> 债券价格和利率反向走。利率上升，存量债券价格下跌，久期越长跌得越多，这就是利率风险。持有中长债基金的人，这周净值大概率不好看；短债基金久期短，受伤轻。</p>
+<p><strong>汇率。</strong> 一国利率高，资金就往那边走。外边利率抬高，人民币汇率要在新位置上找平衡，你手里的外币资产也要重算汇兑损益。</p>
+<p><strong>黄金。</strong> 黄金本身不付利息。实际利率（名义利率减去通货膨胀）越高，拿着黄金的机会成本越大。这也是加息周期里黄金常常走不动的原因。</p>
+<p>再看美国。央广财经报道，12 月 14 日起美联储重启“购债”。这是央行直接买入国债、向市场投放基础货币，跟降息是两件事，发生在年末流动性偏紧的时候。财新同日报道提到，加息的影响正传导至实体经济。隔天到 18 日，特朗普连续表态称美联储应降息（财联社、国际金融报）。</p>
+<p>这里有一个常见误读要拆开：政治人物喊话，不等于政策转向。货币政策盯的是通胀和就业数据。公开报道里这些表态，说明的是市场预期差在扩大。而预期差会先落到价格上：大家以为未来利率往下，债券先涨，黄金先涨，成长风格（愿意为未来利润多付钱的股票）先涨。预判一落空，回撤来得一样快。</p>
+<h3>二、国债供给加码：财政部出手“做市”，跷跷板两头一起动</h3>
+<p>12 月 15 日，财政部开展国债做市支持操作，公开报道的说法是“增加国债供给”。</p>
+<p>做市支持操作，就是财政部用自己的账户买卖国债、给债券交易补流动性。它相当于债市的一个调节阀。</p>
+<p>顺着机制往下推：国债多发，市场上债券供给变多，价格往下压，到期收益率往上抬。收益率上行，对你手里已有的债券是坏消息；对新买的场外债基反而有用，因为能买到更便宜的票息。这就是债市跷跷板。</p>
+<p>国债的钱去了哪里？北京市政府门户网站 12 月 17 日提到，靠国债资金支持，北京累计更新住宅老旧电梯 1.7 万余台，惠及 70 余万户居民。这是财政政策（政府花钱的办法）在落地。修电梯的钱流向电梯厂、施工队、检验机构，再变成这些人的营业收入和工资。它属于逆周期调节里“政府先掏钱”的那一类。</p>
+<p>提醒一句预期：设备更新类项目招标周期长、资金拨付慢，别指望它立刻显现在 CPI 上。</p>
+<h3>三、A 股与人民币：估值跷跷板靠哪一条腿撑着</h3>
+<p>新蓝网等媒体本周提到，人民币和 A 股走势在这一轮“超级央行周”里受关注。这里不猜点位，只看机制。</p>
+<p><strong>第一条腿是国内。</strong> 资金有两个去处，一边债券、一边股票。债券到期收益率一旦变高，股票的估值（愿意为每 1 元利润或净资产付多少钱）就更容易被压住。看股债利差 ERP（股票盈利收益率减国债收益率，差越大股票越便宜）就够了。</p>
+<p><strong>第二条腿是外边。</strong> 全球无风险利率（几乎没有违约风险的存款或国债利率）抬升，市场的耐心就被压缩。现金分红稳、自由现金流稳、股东回报明确的公司，对耐心的要求更低。靠估值扩张撑着的公司，先挨打。</p>
+<p><strong>人民币这条线</strong>则要盯住利差：外面利率高，跨境资金更愿意待在那边，汇率的波动就会放大。对要做长期投资的人来说，汇率风险该摊到资产配置里算，别当成一次性事件。</p>
+<hr>
+<h2 id="sec-5">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<p><strong>练习一：打开手机银行，找积存金</strong></p>
+<p>打开你的手机银行 App，在搜索框输入“积存金”或“黄金积存”。</p>
+<p>看三样东西：当前每克报价、买入手续费、卖出时要收什么费。</p>
+<p>记下报价。再打开本地金店官网或小程序，看足金首饰每克挂牌价。</p>
+<p>用金店价减去银行积存金报价。差价里有工艺费、品牌溢价和渠道成本。</p>
+<p>这一步验证一件事：同一块黄金，你从哪里买，成本差得比你想象的多。</p>
+<p><strong>练习二：打开支付宝或理财通，搜黄金ETF</strong></p>
+<p>在支付宝“理财”或微信理财通里搜“黄金ETF”。</p>
+<p>点开一只产品，找到 A 类份额和 C 类份额。</p>
+<p>找三个数字：买入费率、销售服务费（每年按比例收的持有费）、持有 7 天内赎回的费率。</p>
+<p>再看近 1 个月涨跌幅和跟踪的指数。</p>
+<p>记下同一个方向上，两个份额收费不一样。持有时间长短，决定哪个更省。</p>
+<p>这一步验证一件事：黄金ETF不是“零成本”，费用藏在比例里。</p>
+<p><strong>练习三：查央行购金，别只看新闻标题</strong></p>
+<p>打开中国人民银行官网，找“官方储备资产”表。</p>
+<p>看最近 3 个月的“黄金储备”一栏，单位通常是万盎司。</p>
+<p>看数字是增加、持平还是减少。再看同一张表里的外汇储备。</p>
+<p>如果黄金储备增加、外汇储备变化不大，就是央行在买入。</p>
+<p>这一步验证一件事：央行购金是公布出来的数字，不是听来的观点。</p>
+<h3>间隔复习题（第 18 天）</h3>
+<p><strong>1. 1 天前（汇率）</strong> 小王手里有 5 万美元存款。直接标价法下，汇率从 7.20 变成 7.30。他的人民币账面资产多了多少？如果他用远期锁汇把汇率锁定在 7.20，这笔浮盈还算不算？</p>
+<p><em>(参考答案：50000×0.10=5000 元人民币。账面浮盈 5000 元。锁汇后，汇率风险被对冲，这 5000 元浮盈不再归他，他换来的是一份确定性。)</em></p>
+<p><strong>2. 3 天前（财报）</strong> 某公司营业收入 200 亿元，营业成本 120 亿元，期间费用 40 亿元。毛利率是多少？若应收账款从 30 亿元涨到 50 亿元，销售回款约 180 亿元，收现比是多少？这说明什么？</p>
+<p><em>(参考答案：毛利率=(200-120)÷200=40%。收现比=180÷200=90%。收入里有 10% 没收到现金，还压在应收账款里，利润含金量要打折扣。)</em></p>
+<p><strong>3. 7 天前（基金份额）</strong> 小李准备持有 3 个月。A 类份额申购费 1.5%，平台打一折后 0.15%；C 类份额销售服务费每年 0.5%，管理费、托管费相同。哪类费低？如果他持有 5 天就赎回呢？</p>
+<p><em>(参考答案：C 类 3 个月费用为 0.5%×0.25=0.125%，比 A 类 0.15% 略低。持有 5 天赎回，要付惩罚性赎回费，通常 1.5%，短期进出成本很高。)</em></p>
+<p><strong>4. 今日巩固（黄金定价）</strong> 名义利率 5%，通胀预期 3%，实际利率为多少？若名义利率降到 3%，通胀预期仍是 3%，实际利率变多少？持有黄金的机会成本上升还是下降？</p>
+<p><em>(参考答案：实际利率约为 2%，降息后约为 0。实际利率下降，持有黄金的机会成本下降，黄金更有吸引力。)</em></p>
+<h3>明日预告</h3>
+<p>明日进入下一课：进阶实战与市场解读。</p>
+<p>同一条新闻，为什么有人加仓，有人清仓？</p>
+<p>金价、油价、汇率、利率，四个屏幕上的数字，谁在牵着谁走？</p>
+<p>明天把这几天的零件装成一台机器，再拆一张真实行情表，看哪些涨跌只是噪音。</p>
+</article>
+<nav class="pager">
+  <a href="day_17.html">← 上一课（第 17 天）</a>
+  <a href="day_19.html">下一课（第 19 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜黄金为什么能抗通胀：金价的定价逻辑</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜大宗商品：原油、工业金属与周期的脉搏</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜普通人怎么买：黄金ETF、积存金与期货的坑</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">本周市场动态与延伸阅读周报（截至 2026 年 12 月 20 日 · 周日特辑）</a></li>
+<li><a href="#sec-5" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

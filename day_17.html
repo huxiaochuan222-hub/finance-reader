@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 17 天｜第17天：汇率与海外配置——看懂汇率波动，做好全球分散</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_17">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 17 天｜第17天：汇率与海外配置——看懂汇率波动，做好全球分散</h1>
+<div class="meta-strip">
+  <span>📝 约 7,963 字</span>
+  <span>⏱ 预计 23 分钟</span>
+  <span>📑 共 5 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<blockquote>
+<p><strong>今日导读</strong>：进入进阶阶段后，除了三个核心模块，文末还会附上<strong>今日市场动态导读</strong>，用已学概念读懂最新财经要闻。</p>
+</blockquote>
+<p>昨天你算清了买房那本账：一套房押上六个钱包，收租回报还很薄。今天换个问法：同一笔钱，换成美元、日元或欧元，账面数字为什么会晃动？</p>
+<ul>
+<li><strong>模块一</strong>：同一件商品，为什么有的国家标「1 美元换 7 元」，有的标「1 元换 20 日元」？人民币升了还是跌了，新闻里两种说法为什么听起来是反的？今天先把看汇率的标价方式讲清楚。</li>
+<li><strong>模块二</strong>：汇率不是随机跳的。什么东西在往它身上推或拉？物价、利率、央行的外汇储备各占哪一头？为什么汇率波动本身就是一种风险？</li>
+<li><strong>模块三</strong>：想买点海外资产，手里有哪些现成工具？钱赚到了，但换回人民币时少了，这笔账记在哪里？有没有办法把这层汇率波动挡在门外？</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一：汇率基础——标价方式与升贬值语言</h2>
+<p>年底了，小陈拿到了 8.2 万元年终奖。他打算明年送孩子出国读书，想先换点美元。打开手机银行，屏幕上滚着两行字：一行写着“美元兑人民币 7.24”，另一行写着“1 人民币 ≈ 21.6 日元”。他盯了半天，忽然卡住：数字涨了，到底是人民币更值钱，还是美元更值钱？他翻出去年截图，去年写的是“7.10”。今年数字变大，他判断是人民币升值了，兴冲冲跑去告诉老婆，结果被在银行上班的邻居一句话点破：“说反了。”</p>
+<p>这类糊涂账，每个跟外币打交道的人都遇到过。出国旅游换钱、给孩子交学费、买只跟踪美国指数的 QDII 基金，甚至你货架上那瓶进口牛奶的价格，背后都是同一个东西在动。它就是我们今天要认清的核心。先把方向搞对，再谈怎么算。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>汇率</strong>：一种货币换成另一种货币时的数量比例。注意关键词是“比例”，不是“价格”。它描述的是两者之间的关系，像跷跷板，一头动，另一头必然跟着动。我在这里把一个真实世界的复杂点先简化掉：银行买入价和卖出价其实不一样，咱们先假设它们相等，这是简化模型，第 18 天再讲那个差价。</li>
+</ol>
+<ol>
+<li><strong>外汇</strong>：你手里那些不是人民币的外国钱，加上放在国外银行的外币存款、外币汇票等，统统叫外汇。美元、欧元、日元，只要不是咱们的人民币，都是外汇。个人换汇、外币存款，都属于这个范畴。人民币本身不是外汇。</li>
+</ol>
+<ol>
+<li><strong>直接标价法</strong>：用本国货币给一单位外国货币标价，形式是“1 单位外币等于多少元人民币”。中国就是这么写的：1 美元 = 7.24 元人民币。这个写法的妙处在于，数字变大就代表外币更贵、人民币更便宜。习惯上看到数字往上走，你就该反应：人民币在贬值。</li>
+</ol>
+<ol>
+<li><strong>间接标价法</strong>：反过来，用外国货币给一单位本国货币标价，形式是“1 元人民币等于多少单位外币”。比如“1 元人民币 ≈ 0.138 美元”或者“1 元人民币 ≈ 21.6 日元”。英国、欧元区用的就是这套思路。</li>
+</ol>
+<p>记法：直接标价法的数字，盯的是外币的价钱；间接标价法的数字，盯的是本币的价钱。方法本身没有高下，只是把跷跷板哪一头摆在“1”的位置上。</p>
+<h3>算一笔账：10 万元换成美元，怎么一会儿多一会儿少</h3>
+<p>假设一个三口之家，账上躺着 10 万元人民币，准备换美元，汇率假设银行买卖同价。</p>
+<p><strong>第一步：按 1 美元 = 7.20 元人民币换。</strong></p>
+<p>10 万元 ÷ 7.20 = 13,888.89 美元。这是你家换到手的外币数量。拿不到整数部分，那是因为汇率是小数，正常。</p>
+<p><strong>第二步：过了半年，汇率变成 1 美元 = 7.30 元人民币。</strong></p>
+<p>同样 10 万元 ÷ 7.30 = 13,698.63 美元。</p>
+<p>跟你半年前换的比，少拿了 190.26 美元。反向验证：7.30 × 190.26 = 1,388.90 元。也就是说，这 190 美元，折成人民币大约是 1,389 元。一个家庭半年白忙活了一部扫地机器人。</p>
+<p><strong>第三步：把方向说清楚。</strong></p>
+<p>7.20 → 7.30，看的是直接标价法，数字变大。这意味着：<strong>1 美元能换更多人民币，美元对人民币升值；反过来，1 美元需要更多人民币，人民币对美元贬值。</strong></p>
+<p><strong>第四步：反过来持有人手里的美元。</strong></p>
+<p>同样这半年，手里有 13,888.89 美元的人，按 7.20 折成人民币大约是 10 万元。现在按 7.30 折，变成 101,388.90 元。账面上多了 1,389 元。这就是“外币存款户笑了，要出国的人皱眉了”的真实含义。</p>
+<p><strong>第五步：用日元验证“方向必须说清楚”。</strong></p>
+<p>同一天，屏幕显示：1 日元 = 0.047 元人民币（直接标价法）；1 元人民币 ≈ 21.28 日元（间接标价法）。这两句话说的是同一件事，只是用了互为倒数的两个数：1 ÷ 0.047 ≈ 21.28。</p>
+<p>假设历史上日元兑人民币从 0.0500 变成 0.0467，数字变小，意味着 1 日元换到的人民币变少，日元对人民币贬值；同时 1 元人民币能换到的日元，从 20.0 升到 21.4，人民币对日元升值。说“人民币升值”的时候，一定要加一句“对日元”。因为人民币对美元可能同时在贬。<strong>升贬值是相对的，脱离参照物就是一句空话。</strong></p>
+<h3>真实世界的历史例子：把承诺守住和守不住的那一天</h3>
+<p><strong>例子一：1997 年泰铢，直接标价法上的“25”被撕开。</strong></p>
+<p>泰国当年把汇率定得很死：大约 1 美元换 25 泰铢，政府承诺随时按这个数换。这是直接标价法下一个固定值。</p>
+<p>1997 年之前，市面上已经有人看出这个数守不住，借来大量泰铢，换成美元，等泰铢跌。1997 年 7 月 2 日，泰国宣布不再守这个数。当天泰铢就对美元大幅走弱，到年底约 1 美元换 50 泰铢上下。同一个“直接标价法”，数字从 25 涨到接近 50，意味着美元对泰铢升了大约一倍，泰铢对美元贬值了大约一半。</p>
+<p>算术验证：100 美元，年初能换 2,500 泰铢，年底能换 5,000 泰铢。同样 100 美元，能买的东西翻倍。这背后不只是数字游戏，是外汇交易方向、资金规模和国际市场预期的合流。固定汇率是标价牌，守得住才叫承诺。</p>
+<p><strong>例子二：2005 年 7 月 21 日，人民币汇率制度的一步调整。</strong></p>
+<p>那天中国宣布人民币汇率不再只盯住美元来定，改为参考一篮子货币，进行有管理的浮动。当天美元兑人民币的数字从 8.2765 变成 8.1100。看直接标价法，数字变小，意味着 1 美元需要的人民币更少，人民币对美元升值大约 2%。算法：(8.2765 - 8.1100) ÷ 8.2765 ≈ 2.01%。</p>
+<p>这一天的意义不在于 2% 这个数大不大，而在于一个更基础的事：汇率数字不是物理常数，是制度安排。它可以调，而且每一次调整，都直接影响到外贸企业、留学家庭和持有外币资产的人。同一种货币，对不同币种可以同时升和降；不同时点，涨跌方向也可能完全颠倒。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“7.10 涨到 7.24，人民币升值了。”</strong></li>
+</ul>
+<p>错。在直接标价法下，数字变大意味着 1 美元换到更多人民币，是外币升值、人民币对美元贬值。想判断人民币强弱的正确口诀：<strong>直接标价法，数字变小，人民币升；数字变大，人民币贬。</strong>反过来用间接标价法，结论相反。</p>
+<ul>
+<li><strong>误解二：“汇率只跟出国旅游的人有关。”</strong></li>
+</ul>
+<p>错。进口一瓶 100 美元的商品，汇率 7.10 时成本约 710 元；汇率 7.24 时变成 724 元。差价会走进你购买的牛奶、药、电子产品的标签里。反过来，出口企业拿到的美元换成人民币更多，利润表上会好看一点。<strong>汇率变化，最后是通过价格和成本，落到普通人肩膀上的。</strong></p>
+<ul>
+<li><strong>误解三：“人民币对日元升值了，就等于人民币一直在升值。”</strong></li>
+</ul>
+<p>错。人民币可以同时对日元升、对美元贬。两个方向同时发生，逻辑上完全允许。判断强弱必须带参照物。看到任何汇率数字，第一件事问：<strong>数字是“1 单位外币换多少本币”这个方向，还是“1 单位本币换多少外币”的方向？</strong>搞反了，结论就全反了。</p>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>汇率</td><td>一种货币换成另一种货币的数量比例，像跷跷板，一头动另一头跟着动</td></tr>
+<tr><td>外汇</td><td>你手里所有不是人民币的外国钱，包括外币现金和外币存款等</td></tr>
+<tr><td>直接标价法</td><td>用本币给 1 单位外币标价，写成“1 美元 = 7.24 元人民币”</td></tr>
+<tr><td>间接标价法</td><td>用外币给 1 单位本币标价，写成“1 元人民币 ≈ 0.138 美元”</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜汇率由什么决定——平价条件与汇率风险</h2>
+<p>2026年12月的一个周二，老周在食堂刷到一条推送：人民币对美元中间价报7.08（银行间市场每天早上的官方参考价），比昨天低了0.13%。他抬头问同事：这算涨了还是跌了？</p>
+<p>同事也说不太清。老周只知道家里有10万元闲钱，微信里总有人劝他“换点美元放着”。他算了算：人民币存一年定期大概1.5%，美元存一年有3.5%左右，多出2个百分点，看着挺香。</p>
+<p>可他又想起一桩事。三年前有朋友换了美元，后来汇率从6.9摆回7.3，赚了；也有人换完就放在账上，一年后汇率跌回6.7，利息没赚到，本金还少了一截。</p>
+<p>那到底是谁决定汇率？新闻里那句“美国利率高、美元就强”，是实话还是顺口溜？国家手里那三万亿外汇储备，又是拿来干什么的？</p>
+<p>这个模块把四笔账算清楚。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>购买力平价</strong>：同一篮子东西，在中国卖多少钱，在美国卖多少钱，两边的比值就是理论上合理的汇率。长期看，两国物价涨幅的差，决定了汇率的大方向。谁的物价涨得慢，谁的钱长期更值钱。</li>
+<li><strong>利率平价</strong>：同一笔钱，存中国和存美国，利息不一样。这中间的利率差，会被市场对汇率的预期一次抹平。哪国利率高，哪国货币通常被预期走弱；否则钱会一直往高息那边跑。</li>
+<li><strong>外汇储备</strong>：一国央行手里的外币资产，主要是美元、欧元和黄金。它像国家的应急备用金，用来在市场上买本币、稳住汇率，也用来付进口货款、还外债。</li>
+<li><strong>汇率风险</strong>：你把钱换成别国货币后，除了原本的利息，还得承担汇率涨跌带来的意外。汇率一变，名义收益可能被吃掉，甚至反而倒亏本金。</li>
+</ol>
+<h3>算一笔账：10万元存一年，2个点的利差能不能落袋</h3>
+<p>设定一个具体场景，都用方便算的假设数字。2026年12月：人民币一年期定期利率1.5%，美元一年期存款利率3.5%，今天汇率1美元=7.10元人民币。老周手里10万元人民币。</p>
+<p><strong>第一步，算不换美元的收益。</strong></p>
+<p>10万 × 1.5% = 1500元利息。一年后拿到101500元。这笔钱是确定的。</p>
+<p><strong>第二步，换成美元。</strong></p>
+<p>100000 ÷ 7.10 = 14084.5美元。存一年，利息14084.5 × 3.5% = 492.96美元。一年后账户里有14577.5美元。</p>
+<p><strong>第三步，换回人民币，关键看汇率。</strong></p>
+<ul>
+<li>汇率还是7.10：14577.5 × 7.10 = 103500元，正常收益3.5%。</li>
+<li>汇率跌到6.80（人民币升值）：14577.5 × 6.80 = 99127元，比10万本金还少873元，白存一年还亏。</li>
+<li>汇率涨到7.50（人民币贬值）：14577.5 × 7.50 = 109331元，收益9.3%。</li>
+</ul>
+<p><strong>第四步，找打平的临界点。</strong></p>
+<p>想让美元存款和人民币存款收益一样，需要14577.5 × 汇率 = 101500，即汇率 = 101500 ÷ 14577.5 ≈ 6.963。</p>
+<p>从7.10跌到6.963，幅度 = (7.10 − 6.963) ÷ 7.10 ≈ 1.93%。</p>
+<p>1.93%，几乎就是利差2个百分点。换句话说，汇率只要反向变动不到2%，多出来的利息就被全部吃掉。这就是利率平价的算术样子：利息差不是白给的，市场会用汇率预期把它填平。7.10 × (1 − 1.93%) ≈ 6.96，市场要相信一年后大约能换到6.96，才会觉得两边一样划算。</p>
+<p><strong>第五步，换个算法：购买力平价怎么说。</strong></p>
+<p>假设中国一年CPI同比涨2%，美国涨3%。按相对购买力平价，一年后理论汇率 = 7.10 × (1.02 ÷ 1.03) ≈ 7.03。从7.10到7.03，数字变小，意味着人民币升值约1%，美元走弱约1%。</p>
+<p>两个平价都指向同一个方向：人民币对美元倾向于升值，只是幅度一个约2%、一个约1%。但方向一致不等于时间确定。购买力平价是长期参照，年限一拉长越有效；利率平价是短中期的牵引，市场情绪一变，汇率可能离7.03很远。这是简化模型，现实中还要加进去资金流动、政策调节和预期这三条变量。</p>
+<h3>真实世界的历史例子：2015年汇改和1997年泰铢</h3>
+<p><strong>例子一：2015年8月11日，中国调整中间价报价。</strong></p>
+<p>那之前，人民币对美元中间价长期钉在6.11附近，而境外市场的价格已经在6.2到6.3。2015年8月11日，中间价从6.1162一次调到6.2298，一天变动1.86%；到8月13日报6.4010，三天累计变动约4.7%。之后一年，人民币继续走弱，2016年末跌到6.95附近。</p>
+<p>同一段时间，外汇储备在减少。2014年6月末，中国外汇储备达到峰值3.99万亿美元；2016年末降到3.01万亿；2017年1月末报2.9982万亿，第一次跌破3万亿门槛。减少的近1万亿美元里，有相当一部分是央行在市场里卖出美元、买回人民币，用外汇储备“接盘”，把走弱的速度放慢；另一部分来自非美元资产折算成美元后的估值变化。</p>
+<p>这一例说明两件事：外汇储备能减缓汇率方向的变动，但改不了方向；汇率一旦动起来，变动幅度早已超出那2个点的利差。</p>
+<p><strong>例子二：1997年，泰国放弃固定汇率。</strong></p>
+<p>1990年代，泰国把泰铢钉在1美元兑25泰铢上下，外资大举涌入，短期美元借款越堆越高。1997年上半年，一批国际资金先借泰铢、换成美元，等泰铢跌下去再用更便宜的美元买回泰铢还债，赚中间差价。泰国央行为了托住价格，不断卖出美元、买回泰铢，同时把泰铢短期利率往上抬，一度抬到20%以上。</p>
+<p>结果是：1997年7月2日，泰国央行宣布放弃固定汇率。泰铢当天大跌，到1998年初一度接近1美元兑56泰铢，比25泰铢跌掉一半多。外汇储备几乎用尽，高利率还压垮了国内借钱的企业：借的是美元，还的却要更多泰铢，这就是汇率风险落到企业账上的样子。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“美元利息高，换美元就一定划算。”</strong></li>
+</ul>
+<p>上面算过：利差2个点，汇率只要反向变动1.93%，收益全被吃掉。2015年8月按6.4换美元的人，如果在2016年末按6.95换回，账面是对的；但如果一路拿到2017年末6.5附近，赚的利差和汇率收益又吐回去了。高息只是名义收益，扣掉汇率变化才是实际收益。</p>
+<ul>
+<li><strong>误解二：“外汇储备3万亿美元，汇率就不会跌。”</strong></li>
+</ul>
+<p>2014年到2017年，外汇储备从3.99万亿降到3.0万亿，人民币从6.1走到6.95。储备的用途也有约束：企业要还外债、个人换汇受每人每年5万美元便利化额度限制，储备还要对应央行的负债。外汇储备是市场的参与者，不是价格的裁判。它能让变动慢一点，不能让变动消失。</p>
+<ul>
+<li><strong>误解三：“购买力平价能算出明年的汇率。”</strong></li>
+</ul>
+<p>1994年，中国CPI同比涨24.1%，美国当年通胀约2.6%。按购买力平价，人民币那年该弱下去一大截；但1994年1月汇率并轨后，人民币对美元从8.7附近反而走到1995年底的8.3附近，小幅走强。原因是出口猛增、外资流入、换取外汇的人多。物价差给的是长期参照，拉长到五年、十年，它的说法才慢慢兑现；拿它预测一年后的价格，会经常出错。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>购买力平价</td><td>同一篮子商品在两国的售价之比就是理论汇率；长期看，两国物价涨幅差决定汇率走向。</td></tr>
+<tr><td>利率平价</td><td>两国利率的差，会被市场对汇率的预期抹平；高息货币通常被预期走弱。</td></tr>
+<tr><td>外汇储备</td><td>央行手里的外币资产，像国家的应急备用金，用来稳汇率、付进口和还外债。</td></tr>
+<tr><td>汇率风险</td><td>换了别国货币，汇率一变动，利息收益可能被吃掉，甚至倒亏本金。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜海外配置工具——跨境ETF、汇兑损益与汇率对冲</h2>
+<p>2026年12月，年终奖到账。朋友说，别只盯着沪深300，买点纳斯达克100跨境ETF，等于把一部分钱放到海外。你打开交易软件，看到场内价格1.20元，IOPV参考净值1.00元。多出的0.20元是什么？是基金赚的，还是买贵了？手机又弹出一条汇率新闻：人民币兑美元又动了。你开始犯嘀咕：海外资产涨了，人民币也涨了，最后到底赚不赚？如果我想把汇率锁住，要花多少钱？这三个问题，正好对应今天要讲的四个词：跨境ETF、外币资产、汇兑损益、汇率对冲。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>跨境ETF</strong>：在境内交易所用人民币买卖、跟踪境外市场指数的基金。像在小区门口买“进口水果拼盘”，人民币付款，里面装的是海外股票。它的场内价格可能高于或低于基金份额参考净值，不是想买多少就有多少。</li>
+<li><strong>汇兑损益</strong>：因为汇率变化，把外币资产折回人民币时多出或少掉的那部分钱。资产本身没涨没跌，是“秤”变了。美元资产涨5%，人民币升值3%，折回人民币可能只剩约2%。</li>
+<li><strong>汇率对冲</strong>：用锁价工具提前固定未来汇率，把汇率波动从收益里拿掉。像给外币资产买一张“汇率锁价单”，但锁价不免费，成本会吃掉一部分收益。</li>
+<li><strong>外币资产</strong>：以美元、欧元、日元等非人民币计价的资产。外币存款、外币债券、海外股票、QDII基金都算。它们折算成人民币时，会随汇率变动。</li>
+</ol>
+<h3>算一笔账：10万元买跨境ETF，收益里有多少是汇率</h3>
+<p>假设2026年12月，一个家庭拿出10万元闲钱，配置美元计价的标普500指数基金。为看清汇率，先做简化模型：忽略管理费、托管费、跟踪误差和交易价差。假设初始汇率是1美元兑7.20元人民币。</p>
+<p><strong>第一步，换成本金对应的美元。</strong></p>
+<p>10万元 ÷ 7.20 = 13,888.89美元。</p>
+<p>这10万元变成了一笔外币资产。</p>
+<p><strong>第二步，假设美元资产一年涨5%。</strong></p>
+<p>13,888.89 × 1.05 = 14,583.33美元。</p>
+<p>资产本身赚了694.44美元。</p>
+<p><strong>第三步，看汇率怎么变。</strong></p>
+<p>如果人民币升值到1美元兑7.00元：</p>
+<p>14,583.33 × 7.00 = 102,083.33元。</p>
+<p>人民币收益 = 102,083.33 - 100,000 = 2,083.33元，收益率2.08%。</p>
+<p>资产涨了5%，但汇兑损益是：14,583.33 ×（7.00 - 7.20）= -2,916.67元。</p>
+<p>5%的资产收益，被汇率吃掉近3个百分点。</p>
+<p>如果人民币贬值到1美元兑7.40元：</p>
+<p>14,583.33 × 7.40 = 107,916.67元。</p>
+<p>人民币收益7,916.67元，收益率7.92%。</p>
+<p>其中资产收益约5,000元，汇兑收益约2,916.67元。</p>
+<p>同一个5%的美元资产收益，人民币升值时只剩2.08%，贬值时变成7.92%。</p>
+<p><strong>第四步，做汇率对冲。</strong></p>
+<p>假设用远期外汇合约（提前锁定未来汇率的合同）把汇率锁在7.20，对冲成本按年化2%算。</p>
+<p>10万元 × 2% = 2,000元。</p>
+<p>锁住后，人民币收益约5,000 - 2,000 = 3,000元，收益率约3%。</p>
+<p>人民币升值到7.00时，不对冲赚2.08%，对冲赚3%；人民币贬到7.40时，不对冲赚7.92%，对冲只赚3%。</p>
+<p>对冲不是提高收益，是把“不确定”换成“确定”，并付一笔成本。</p>
+<p><strong>第五步，看场内溢价。</strong></p>
+<p>假设跨境ETF的IOPV参考净值是1.00元，场内价格被买到1.10元，溢价率10%。</p>
+<p>10万元 ÷ 1.10 = 90,909份。</p>
+<p>如果溢价回到0，价格回到1.00元，市值=90,909元，亏9,091元，约9.1%。</p>
+<p>即使基金净值后来涨5%，价格从1.10元回到1.05元，市值=95,454.45元，仍亏4.55%。</p>
+<p>买贵的那部分，要靠净值上涨来填坑。</p>
+<p><strong>第六步，把三层收益分开。</strong></p>
+<p>人民币收益 ≈ 资产涨跌 + 汇兑损益 - 溢价回归损失 - 费用。</p>
+<p>资产涨5%不等于你赚5%。汇率、溢价、费用，每一层都动你的本金。这是简化模型，但方向就是这样。</p>
+<h3>真实世界的历史例子：溢价30%与三天贬值4.66%</h3>
+<p><strong>例子一：2024年1月，跨境ETF高溢价。</strong></p>
+<p>2024年1月，易方达MSCI美国50ETF（513850）连续大涨，场内价格相对IOPV参考净值的溢价率一度超过30%。基金公司多次发布溢价风险提示，并临时停牌。为什么？海外投资额度有限，场内买盘又多，价格被推高。假设IOPV是1.00元，场内价格1.30元，你花10万元只能买到76,923份。溢价一旦回到0，市值=76,923元，亏23.1%。基金净值没跌，买价先亏。跨境ETF的场内溢价率，是买之前必须看的数字。</p>
+<p><strong>例子二：2015年8月11日，人民币汇率中间价调整。</strong></p>
+<p>2015年8月11日，央行完善人民币兑美元汇率中间价（每天官方公布的汇率参考价）报价机制。当天中间价报6.2298，前一日是6.1162，人民币兑美元贬值约1.86%。到8月13日，中间价报6.4010，三天累计贬值约4.66%。假设一家企业持有10万美元应收账款：8月10日折人民币611,620元，8月13日折640,100元，多出28,480元，汇兑收益约4.66%。反过来，有美元负债的企业，成本上升。持有外币资产的人，资产没变，折成人民币的账面价值变了。这就是汇兑损益。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“买跨境ETF就是买海外资产，人民币涨跌跟我无关。”</strong></li>
+</ul>
+<p>跨境ETF在境内用人民币交易，但底层是外币资产。人民币升值会吃掉美元收益。美元资产涨5%，人民币升值2.78%，人民币收益只有约2.08%。人民币升值超过5%，资产涨5%也可能不赚钱。</p>
+<ul>
+<li><strong>误解二：“场内价格涨得猛，说明基金赚得多。”</strong></li>
+</ul>
+<p>场内价格涨，可能是溢价率在涨。2024年1月美国50ETF溢价率一度超过30%，价格回归时，即使净值没跌，买贵的人也会亏。看跨境ETF，先看IOPV参考净值和场内溢价率，再看指数涨跌。</p>
+<ul>
+<li><strong>误解三：“汇率对冲能提高收益，应该一直做。”</strong></li>
+</ul>
+<p>对冲是去掉汇率波动，不是白捡钱。对冲成本按年化2%算，会吃掉一部分资产收益。人民币贬值时，不对冲反而有汇兑收益；人民币升值时，对冲才显出保护作用。做不做对冲，取决于你能否承受汇率波动，以及成本划不划算。</p>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>跨境ETF</td><td>在境内交易所用人民币买卖、跟踪境外市场指数的基金，价格可能偏离净值。</td></tr>
+<tr><td>汇兑损益</td><td>汇率变化让外币资产折成人民币时多出或少掉的那部分钱。</td></tr>
+<tr><td>汇率对冲</td><td>用锁价工具提前固定未来汇率，把汇率波动从收益里拿掉，通常有成本。</td></tr>
+<tr><td>外币资产</td><td>以美元、欧元、日元等非人民币计价的存款、债券、股票和基金。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今日市场动态导读（2026 年 12 月 18 日 · 用学过的词看新闻）</h2>
+<h3>一、“超级央行周”：海外加息，抬高了国内的钱的价格底线</h3>
+<p>本周，欧洲央行、英国央行、日本央行相继公布利率决议。公开报道显示，欧洲央行已于 12 月 17 日上调三大关键利率 25 个基点。财新在 12 月 14 日的报道中写道，美联储加息已经落地，高利率正向实体经济传导。</p>
+<p>这句话可以直接拆成四个已学过的词：<strong>加息等于无风险利率上抬，进而推高融资成本，最后使企业的借款变贵、投资变少</strong>。</p>
+<p>这和我们有什么关系？全球资金可以自由流动。海外无风险利率抬升，中国国债的相对吸引力随之变化，10 年期国债收益率因此承压。财联社 12 月 17 日收盘报道称，10 年期国债收益率已回到 1.50% 下方；21 财经 12 月 14 日也提到，资金面在托底，多空围绕这条关口博弈。</p>
+<p>翻译成人话：<strong>你想从债上拿到的利息正在变薄</strong>。对普通持有人来说，长债的久期越长，利率风险越敏感，价格波动也越大。</p>
+<h3>二、A 股：同一个交易日，两类股票走出两个方向</h3>
+<p>12 月 15 日的 A 股收盘情况很典型。《国际金融报》的报道写明：超过 3200 只个股飘绿，沪指收跌，深指、创业板指收涨；半导体上涨，保险、餐饮旅游、软件下跌。</p>
+<p>指数有涨有跌，个股也有涨有跌，但绝大多数股票在下跌。这说明资金没有撤退，而是换了地方：卖掉一部分资产，买入另一部分资产，也就是<strong>估值跷跷板</strong>。跷跷板的一端是保险、餐饮旅游这类偏传统行业的股票，另一端是半导体这类成长风格股票。买盘集中到一端，另一端的估值就受到压制。</p>
+<p>再看美联储方面：12 月 17 日财联社报道，“三号人物”暗示明年可能再加息，并点名 AI 热潮成为通胀推手。这条消息看的是<strong>预期差</strong>：如果全球利率预期抬高，那么按市盈率 PE 给高成长资产定价时，分母变大，估值就容易收缩。这也是成长风格对利率格外敏感的原因。</p>
+<h3>三、国内财政和债市：供给增加，价格与收益反向变动</h3>
+<p>中国日报网 12 月 15 日报道，财政部当天开展国债做市支持操作，增加国债供给。供给多了，价格怎么走、收益率怎么走，用<strong>债市跷跷板</strong>就能看清：债券价格与到期收益率反向变动。10 年期国债收益率跌到 1.50% 下方，对应价格上行。</p>
+<p>同日，北京市政府门户网站的消息是另一条线：国债资金支持老旧电梯更新，累计更新住宅老旧电梯 1.7 万余台，惠及 70 余万户居民。这是财政政策的落地方式：发债筹钱，投到具体项目，进入消费和投资环节。</p>
+<p>把两件事放在一起看：债券供给增加和资金面托底同时出现，说明央行在维持流动性；基础货币与货币乘数共同把市场资金维持在不过紧、也不过松的状态。</p>
+<p><strong>一句话总结今天的市场</strong>：海外的钱变贵，国内的债变“薄”，股票换赛道。看新闻时想清楚三件事就够了：利率往哪走，估值往哪摆，财政的钱落到哪。</p>
+<hr>
+<h2 id="sec-5">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<p><strong>练习1：查一次真实汇率，看懂两个数。</strong> 打开任意一家银行的手机App，进“结售汇”或“外汇牌价”页，找到美元兑人民币。记下两个数：银行买入价和银行卖出价。前一个数是银行从你手里收美元的价格，后一个数是银行卖给你美元的价格。中间的差，就是银行收的手续费。再看支付宝的汇率换算，同一天在岸价与银行牌价差多少。中国报“1美元=7.2元”，这叫直接标价法：一单位外币值多少人民币。</p>
+<p><strong>练习2：打开一只跨境ETF，看三个数。</strong> 在任意财经App里搜“跨境ETF”（投海外市场、在A股场内交易的基金），比如跟踪纳斯达克100或恒生指数的产品。记下三个数：最新市场价、IOPV参考净值（基金每份资产的实时估值）、成交量。拿市场价除以IOPV，判断市场价是贵还是便宜。市场价1.05元、IOPV 1.03元，溢价约1.9%。这1.9%是你追高时多付的钱。再点“基金档案”，看一下跟踪误差。</p>
+<p><strong>练习3：给自己算一份外币资产占比。</strong> 打开银行App和支付宝、微信理财通的资产页，搜“美元定存”“外币”“QDII基金”。把以外币计价的份额全部加起来，除以你的金融资产总额。如果你的答案是0%，说明你的资产100%押在人民币上，汇率这一侧的波动你完全没分散。再上网查一次国家外汇管理局公布的外汇储备数字。这一步只查数据，不急着买。</p>
+<h3>间隔复习题（第 17 天）</h3>
+<p><strong>1.（1天前 · 第16天）</strong> 一套房总价300万元，家庭年收入20万元。房价收入比是多少？若月租金5000元，租售比多少？靠租金多少年收回总价？</p>
+<p><em>(参考答案：300÷20=15倍；年租金6万元，6÷300=2%；300÷6=50年。租售比2%，靠租金回本要半个世纪。买房出租押的是房价上涨，而房地产周期有下行段。)</em></p>
+<p><strong>2.（3天前 · 第14天）</strong> 你持有60万股票、40万债券。年底股票涨到72万，债券还是40万。目标仍是股六债四，怎么动态再平衡？若你年初认定“股票每年必须赚20%”，涨15%还加仓，这是什么偏差？</p>
+<p><em>(参考答案：总资产112万，目标股票67.2万、债券44.8万。卖出股票4.8万，买入债券4.8万，回到六四。死盯“20%”这个数去行动，是锚定效应。)</em></p>
+<p><strong>3.（7天前 · 第10天）</strong> 某ETF场内市场价2.10元，IOPV参考净值2.015元。场内溢价率是多少？产品要求的跟踪误差是0.5%，实际是2%，这意味着什么？</p>
+<p><em>(参考答案：2.10÷2.015-1≈4.2%，多付约4.2%。实际跟踪误差2%，是指数基金的复制能力差，跟指数跑偏了；按溢价4.2%买进，溢价一收窄，亏损直接落在你头上。)</em></p>
+<p><strong>4.（今日巩固 · 第17天）</strong> 你用10万元人民币买了跟踪标普500的QDII基金。买入时1美元=7元，一年后1美元=7.3元，基金美元净值涨5%。你的总收益是多少？</p>
+<p><em>(参考答案：人民币计价收益=1.05×7.3÷7-1≈9.5%。其中净值涨5%，汇兑损益约4.3%。汇率反过来跌，同样会吃掉这部分收益。)</em></p>
+<h3>明日预告</h3>
+<p>把今天查到的汇率页面留在手机里。明天进入下一课「进阶实战与市场解读」第一站，三个模块：全球的钱正在往哪里挪、央行手里那张表在讲什么、普通人看到新闻的第一反应为什么总是慢半拍。第一模块先解决一件事：同一笔钱在两个国家的利息不一样，中间那笔差价最后被谁赚走。</p>
+</article>
+<nav class="pager">
+  <a href="day_16.html">← 上一课（第 16 天）</a>
+  <a href="day_18.html">下一课（第 18 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一：汇率基础——标价方式与升贬值语言</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜汇率由什么决定——平价条件与汇率风险</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜海外配置工具——跨境ETF、汇兑损益与汇率对冲</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今日市场动态导读（2026 年 12 月 18 日 · 用学过的词看新闻）</a></li>
+<li><a href="#sec-5" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

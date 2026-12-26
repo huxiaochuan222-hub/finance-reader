@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 21 天｜第21天：债券久期进阶——利率一动，你的债基涨跌多少？</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_21">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 21 天｜第21天：债券久期进阶——利率一动，你的债基涨跌多少？</h1>
+<div class="meta-strip">
+  <span>📝 约 8,688 字</span>
+  <span>⏱ 预计 25 分钟</span>
+  <span>📑 共 5 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<blockquote>
+<p><strong>今日导读</strong>：进入进阶阶段后，除了三个核心模块，文末还会附上<strong>今日市场动态导读</strong>，用已学概念读懂最新财经要闻。</p>
+</blockquote>
+<p>昨天你看到，杠杆放大收益，也放大挤兑；一家机构倒下，能拖垮一串账户。今天把镜头拉近，看一个离你更近的问题：你手里的债基，利率一动，到底涨多少、跌多少？</p>
+<p>很多人以为债券“稳”，买进去就不看。可利率每动一小步，债基净值当天就会反应。反应多大？取决于它身上挂着一根弹簧。</p>
+<ul>
+<li><strong>模块一</strong>：债券价格的“弹簧”——修正久期（衡量利率每动 1%，债券价格大致动多少的倍数）、凸性（弹簧被压过头后的非线性补偿）、基点价值（利率动 0.01% 时持仓值多少钱）、票息缓冲（利息垫子能挡多少价格跌幅）。先弄懂一只债的“弹性”从哪来。</li>
+<li><strong>模块二</strong>：收益率曲线与骑乘效应——曲线怎么画、曲线陡峭化（长短期利差拉大）意味着什么、骑乘效应（顺着曲线下滑，持仓自然赚价差）、再投资风险（利息到期后，只能按更低利率再买）。解决你持仓在曲线哪一段最舒服。</li>
+<li><strong>模块三</strong>：债基实战——识别一只债基的久期暴露，判断回撤能不能扛；看懂信用下沉（为多赚利息，去买评级更低的债）、杠杆套息（借钱放大收益）、国债期货（用来对冲利率方向）、久期匹配（让资产和资金期限对得上）。管住回撤，也管住信用风险。</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜债券价格的“弹簧”——修正久期、凸性与基点价值</h2>
+<p>2026年12月的一个周二，工资刚到账，你打开手机银行，看到持有的中长债基金净值跌了0.17%。客户经理发来一句：今天10年期国债到期收益率上了3个基点。你盯着“3个基点”发愣：0.03%的变化，怎么让10万元账户少了170元？更奇怪的是，新闻里天天说央行降息，债价应该涨，账户却绿了。问题不在“债”本身，而在你还没看清债券价格这根弹簧：利率动一点，价格弹多少；动得大了，弹簧会不会越拉越硬；票面利息又能垫住多少。今天把这四个新词拆成街头算术：修正久期、凸性、基点价值、票息缓冲。算完你就能自己回答：10万元的中长债组合，利率上25个基点，账户大概会少多少钱。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>修正久期</strong>：把“利率变一点，债券价格变多少”量成一把尺子。已学的久期是粗尺，修正久期更贴近实际价格。修正久期5.5，到期收益率上行1个百分点（100个基点），价格大约跌5.5%；上行0.25个百分点，大约跌1.375%。这是直线估算，后头用凸性修补。</li>
+</ol>
+<ol>
+<li><strong>凸性</strong>：价格和到期收益率的关系带弯，弯的程度叫凸性。修正久期画直线，凸性负责修补直线和真实曲线的差距。凸性30的10万元组合，收益率动25个基点时，修补值约9元。利率下行时多涨一点，上行时少跌一点。</li>
+</ol>
+<ol>
+<li><strong>基点价值</strong>：到期收益率动1个基点（0.01%）时，持仓价值动多少钱。10万元、修正久期5.5，基点价值=10万×5.5×0.0001=55元。这个数把“利率变化”翻译成“账户里多少钱”。</li>
+</ol>
+<ol>
+<li><strong>票息缓冲</strong>：票面利息给价格下跌垫的一块安全垫。票息（票面利息）3.8%的10万元组合，一年收3800元利息。价格因利率上行跌了1366元，利息能盖住；利率上行100个基点跌5350元，3800元只盖七成。票息越高、持有越久，缓冲越厚。票息缓冲是简化说法，不保证不亏。</li>
+</ol>
+<h3>算一笔账：10万元中长债组合，利率动25个基点会怎样</h3>
+<p>假设你拿出10万元，买一只中长债基金，组合修正久期5.5，凸性30，票面利率3.8%。先把这三个数放在桌上。</p>
+<p>第一步，算基点价值。公式：本金×修正久期×0.0001。10万×5.5×0.0001=55元。意思是到期收益率每动1个基点，账户价值大约动55元。</p>
+<p>第二步，到期收益率上行25个基点。25个基点就是0.25%。直线估算跌幅=5.5×0.25%=1.375%。10万×1.375%=1375元。账户先按直线少1375元。</p>
+<p>第三步，用凸性修补。修补值=0.5×凸性×（收益率变化）²×本金。0.5×30×0.0025²×10万=9.38元。实际跌幅=1375-9.38=1365.6元。账户从10万元变成98634.4元。凸性让下跌少了一点。</p>
+<p>第四步，换成下行25个基点。直线涨幅还是1375元，凸性修补仍为9.38元，这次加到涨幅上：1375+9.38=1384.4元。账户约101384.4元。同一个25个基点，下行时多涨约9元，上行时少跌约9元，这就是凸性的“弯”。</p>
+<p>第五步，看票息缓冲。票面利率3.8%，10万元一年利息=10万×3.8%=3800元。若收益率上行25个基点，价格跌1365.6元，一年利息3800元盖住后，账户总变动约+2434.4元。若收益率上行100个基点，直线跌5.5%，即5500元；凸性修补=0.5×30×0.01²×10万=150元；实际跌5350元。3800元利息缓冲后，净变动约-1550元。票息缓冲盖住约71%。把票面利率换成5%，一年利息5000元，同样跌5350元，净变动约-350元。缓冲变厚，亏损变薄。</p>
+<h3>真实世界的历史例子：2013年中国“钱荒”和2022年美国快速加息</h3>
+<p>2013年6月，中国银行间市场（银行之间互相借短期资金的市场）资金突然紧张，银行之间借一天的钱，利率一度冲到13%以上。10年期国债到期收益率从2013年5月末约3.4%，升到11月约4.7%，上行约130个基点。10年期国债修正久期约8，直线跌幅≈8×1.3%=10.4%。凸性让实际跌幅略小，票面利息3%到4%的缓冲盖不住。很多中长债基金在那几个月出现明显回撤。这里没有违约，国债照常还本付息，跌的是价格。利率这根弹簧被拉长，修正久期把“涨了多少利率”翻译成“价格跌多少”。</p>
+<p>2022年，美国央行（美联储）从3月到12月把短期利率从0附近提高到4.25%—4.5%。美国10年期国债到期收益率从2022年初约1.5%，升到10月约4.2%，上行约270个基点。10年期美债修正久期约8，10万美元面值，基点价值=10万×8×0.0001=80美元。270个基点，直线跌约80×270=21600美元。凸性修补后，实际跌幅约18%到19%，约1.8万美元。美国国债整体价格2022年跌约12%。当时票面利率约1.5%到2%，一年利息只有1500到2000美元，票息缓冲很薄。利率快速上行，长债价格像被压下去的弹簧，久期越长，压得越深。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“修正久期就是债券还剩几年到期。”</strong> 修正久期和到期时间有关，但不能直接当成年限。同样5年到期的两只债，一只票面利率2%，一只5%，修正久期不一样，价格敏感度也不一样。到期时间只说明多久还本，修正久期说明利率动1个百分点价格动多少。</li>
+</ul>
+<ul>
+<li><strong>误解二：“票息缓冲能抵消所有利率上涨。”</strong> 3.8%的票息，配上5.5的修正久期，收益率上行100个基点，价格跌约5.35%，利息3.8%，还差约1.55%。上行200个基点，价格直线跌11%，凸性修补后仍跌约10.7%，3.8%的利息只盖住三成多。票息缓冲是安全垫，垫子有厚度。</li>
+</ul>
+<ul>
+<li><strong>误解三：“基点价值55元很小，可以忽略。”</strong> 10万元、修正久期5.5，1个基点55元；1000万元就是550元。25个基点，10万元账户动约1375元，1000万元账户动约13750元。若修正久期8，1000万元每基点800元，100个基点就是8万元。本金越大、久期越长，基点价值越大。</li>
+</ul>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>修正久期</td><td>衡量债券价格对收益率变化有多敏感的尺子；修正久期5.5，收益率上行1个百分点，价格约跌5.5%。</td></tr>
+<tr><td>凸性</td><td>价格和收益率关系带弯的程度；弯曲越大，利率下行多涨一点，上行少跌一点。</td></tr>
+<tr><td>基点价值</td><td>收益率动1个基点（0.01%）时持仓价值动多少钱；10万元、修正久期5.5约55元。</td></tr>
+<tr><td>票息缓冲</td><td>票面利息给价格下跌垫的安全垫；票息越高、持有越久，缓冲越厚。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二：收益率曲线与骑乘效应——利率曲线怎么影响你的持仓</h2>
+<p>12月初，工资到账当天，小陈做了件他坚持了半年的事：把卡里多出来的 3 万元转进一只中长债基金。转完他顺手点开手机，弹出一条推送：“10 年期国债收益率继续下行”。他愣了一下。上半年他买的另一只短债基金，近一年涨了不到 2%；这只中长债基金近三个月就涨了 1.5%。同一个“债”，涨幅差出一大截。他心里冒出三个问题：利率只是一个数字，怎么让债的价格一涨一跌？为什么期限长的债券涨得更多、跌的时候也更疼？我买入之后，除了“拿票息”，还有没有别的钱可赚？</p>
+<p>这三个问题指向同一个东西：同一天里，1 年期国债和 10 年期国债的收益率不是同一个数，把它们按期限排成一条线，就是收益率曲线（同一天把不同到期期限的国债收益率连起来的一条线）。这条线的形状和变化，直接决定了你账户里那串净值的波动幅度。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>收益率曲线</strong>：同一天、同一种发行人（比如都是中国政府发的国债）、不同到期年份的到期收益率，画在一张图上连成一条线。横轴是还剩几年到期，纵轴是到期收益率。正常年份这条线向上斜：借 10 年比借 1 年，要给更高的利息补上更长的时间风险。线的位置高低，代表市场整体利率水平；线的斜度，代表市场愿意给“拉长期限”多少补偿。</li>
+</ol>
+<ol>
+<li><strong>曲线陡峭化</strong>：这条线的两头差距变大。常见两种走法：短端利率往下掉、长端不怎么动；或者短端不动、长端往上抬。无论哪种，1 年和 10 年之间的差都拉开了，线变“陡”了。反过来，两头差距收窄叫变平。陡与平本身不直接告诉你赚钱还是亏钱，它告诉你的是“多熬几年能多拿多少”。</li>
+</ol>
+<ol>
+<li><strong>骑乘效应</strong>：沿着一条向上的曲线往前走一步。你买入 5 年期债券，一年后它只剩 4 年到期。市场给它定价时看的是 4 年那一档的收益率。如果 4 年那一档本来比 5 年低，价格就往上抬了一截。你什么都没做，只因为“剩余期限变短”多拿了一块价差。这是简化模型，前提是曲线期间基本不动。</li>
+</ol>
+<ol>
+<li><strong>再投资风险</strong>：利息或本金拿到手，再去买的时候，市场利率比现在低了，下一笔赚得更少。到期不等于安全，因为“下一站”的利率由未来市场决定，不由你今天锁定的价格决定。滚得越勤，撞上这个风险的次数越多。</li>
+</ol>
+<h3>算一笔账：10万块买5年期国债，一年后的三笔收入</h3>
+<p>先假设 2026 年某天的国债收益率曲线长这样：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>剩余期限</th><th>到期收益率</th></tr></thead><tbody>
+<tr><td>1 年</td><td>2.00%</td></tr>
+<tr><td>2 年</td><td>2.15%</td></tr>
+<tr><td>3 年</td><td>2.30%</td></tr>
+<tr><td>4 年</td><td>2.50%</td></tr>
+<tr><td>5 年</td><td>2.80%</td></tr>
+<tr><td>10 年</td><td>3.20%</td></tr>
+</tbody></table></div>
+<p><strong>第一步：先看曲线有多陡。</strong></p>
+<p>5 年减 1 年：2.80% − 2.00% = 0.80 个百分点。</p>
+<p>5 年减 4 年：2.80% − 2.50% = 0.30 个百分点。</p>
+<p>最后这一段最陡，也是骑乘效应最肥的一段。</p>
+<p><strong>第二步：算票息收入。</strong></p>
+<p>拿 10 万元买入面值 100 元、票面利率 2.80% 的 5 年期国债，到期收益率也是 2.80%。</p>
+<p>一年的票息是：100,000 × 2.80% = 2,800 元。</p>
+<p><strong>第三步：一年后，这只债只剩 4 年到期。</strong></p>
+<p>假设整条曲线纹丝不动，4 年那一档还是 2.50%。市场给这只“剩 4 年、每年发 2.80% 票息”的债定价，就得按 4 年档的收益率折算。</p>
+<p>它的修正久期约 3.7。收益率差是：2.80% − 2.50% = 0.30 个百分点。</p>
+<p>价格涨幅约等于：0.30 × 3.7 ≈ 1.11%。</p>
+<p>10 万元 × 1.11% ≈ 1,100 元。</p>
+<p><strong>第四步：把两笔钱加起来。</strong></p>
+<p>2,800 + 1,100 = 3,900 元。</p>
+<p>年化约 3.9%，比票面 2.80% 多出 1.1 个百分点。这 1,100 元就是骑乘效应带来的价差。注意，它不是这笔债“本该有的利息”，而是“时间把那一段陡坡走完了”的结果。</p>
+<p><strong>第五步：换个买法，看再投资风险。</strong></p>
+<p>同样是 10 万元，这次你买 1 年期，收益率 2.00%。</p>
+<p>第一年利息：100,000 × 2.00% = 2,000 元。到期拿回 102,000 元。</p>
+<p>假设一年后 1 年期利率降到 1.50%。第二年利息：102,000 × 1.50% = 1,530 元。</p>
+<p>两年利息合计 3,530 元。如果利率维持在 2.00%，两年该拿 4,000 元。少了 470 元。</p>
+<p>本金一分没亏，但“下一笔”缩水了。这就是再投资风险，它藏在每一次“到期后再买”的动作里。</p>
+<p><strong>第六步：把两种情况放一起看。</strong></p>
+<p>买 5 年债、一年后卖出：赚票息 2,800 元，加骑乘 1,100 元。</p>
+<p>买 1 年债、一年一滚：赚票息 2,000 元，再投时可能缩水。</p>
+<p>前者多赚的那一块，本质是“你承担了更多利率风险，市场用曲线陡坡给了补偿”。这是简化模型：若持有期间利率整体抬升 0.5 个百分点，按修正久期 3.7 算，价格约跌 1.85%（10 万元亏 1,850 元），会把骑乘的 1,100 元吃干净。</p>
+<h3>真实世界的历史例子：2022年美国加息，和2013年中国“钱荒”</h3>
+<p><strong>2022 年美国：短端被政策猛拉，曲线从陡变平再到倒挂。</strong></p>
+<p>2022 年 3 月，美联储启动加息，到 12 月把政策利率区间从 0—0.25% 提到 4.25%—4.50%，一年加了 425 个基点（1 个基点 = 0.01 个百分点）。短端被直接牵着走：2 年期美债收益率从年初约 0.73% 涨到年底约 4.41%；10 年期从约 1.51% 涨到约 3.88%。短端跑得比长端快，2 年期和 10 年期的差距在 2022 年 4 月一度变成负数，也就是短期限的收益率反而高于长期限，这种形态叫倒挂（短债收益率高于长债收益率）。</p>
+<p>结果落在持仓上：价格下跌，久期越长跌得越多。彭博美国综合债券指数 2022 年全年总回报约 −13%，是该指数有记录以来最差的年份之一。同一年的另一面是：到期资金在 2023 年再投短债，能拿到 5% 左右的收益率。同一个“加息”，对持有老债的人是利率风险，对拿着现金的人是“再投资红利”。再投资风险会随利率环境翻转方向。</p>
+<p><strong>2013 年中国“钱荒”：短端一紧，整条曲线和净值一起抖。</strong></p>
+<p>2013 年 6 月，银行间市场资金突然紧张。6 月 20 日，银行之间互相借钱的隔夜利率（隔夜 Shibor）报 13.44%，平时这一利率多在 2%—4%；7 天回购利率冲到 11% 以上。机构借不到钱，只能卖债换现金，债市跟着调整。当年 5 月底到 6 月底，10 年期国债收益率抬升约 10 个基点，而 1 年期国债收益率涨得更多，曲线被压平。短债基金出现净值回撤，货币基金的万份收益反而跳高。</p>
+<p>这一幕在后来的年份还以另一个版本出现过：货币基金七日年化从 2014 年初的 6% 以上一路下滑到 2016 年的 2.3% 附近。持有人没亏本金，但每天到账的收益变了样。这就是再投资风险的日常面貌——它不制造暴跌，只悄悄改掉你的“下一笔”。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“收益率曲线往上斜，说明债要跌，所以长债不能碰。”</strong></li>
+</ul>
+<p>曲线形状说的是不同期限之间的利率差，不是明天的涨跌信号。真正决定你账户盈亏的，是你持有期间到期收益率的变化方向。若买完后曲线整体下移 0.5 个百分点，即便线还向上斜，5 年债价格照样涨（按修正久期 3.7 算，约涨 1.85%）。斜度给你的信息是“骑乘空间有多大”，不是“马上要跌”。</p>
+<ul>
+<li><strong>误解二：“短债基金稳，所以长期滚短债最省心。”</strong></li>
+</ul>
+<p>短债基金久期短、回撤小，但它正是再投资风险最集中的地方。用上面的数字：10 万元买 1 年期 2.00%，第一年利息 2,000 元；到期若利率降到 1.50%，第二年只拿 1,530 元。两年合计 3,530 元，而不是 4,000 元。滚得越频繁，撞上低利率的次数越多。稳的是净值波动，不稳的是“每一轮能锁定多少收益”。</p>
+<ul>
+<li><strong>误解三：“骑乘效应是白捡的钱，无风险。”</strong></li>
+</ul>
+<p>骑乘效应建立在“曲线期间基本不动”的假设上。若持有的一年里收益率整体上升 0.5 个百分点，5 年债按修正久期 3.7 算跌约 1.85%，10 万元亏 1,850 元，比骑乘的 1,100 元多亏 750 元。骑乘是规律，不是保证。你得同时接受一件事：你为了多赚那段价差，已经把仓位放到了对利率变化更敏感的位置上。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>收益率曲线</td><td>同一天把 1 年期到 30 年期的债券收益率按期限排成一条线，线的位置和斜度反映资金松紧与预期。</td></tr>
+<tr><td>曲线陡峭化</td><td>这条线两头差距扩大的过程，短端和长端的利率差被拉开，常见于短端下行或长端上行。</td></tr>
+<tr><td>骑乘效应</td><td>买入较长债后持有一段时间，剩余期限变短、按更低收益率定价，于是多拿一块价格收益。</td></tr>
+<tr><td>再投资风险</td><td>利息或本金到期后，市场利率已降，下一笔投出去赚得更少的风险，本金可以不亏、收益会缩。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜模块三：债基实战——识别久期暴露，管住回撤与信用风险</h2>
+<p>2026年12月中旬，小张在手机上翻自己那只中长债基金。前十一个月累计赚了3.4%，12月这一周掉了0.9%。他有点想不通：新闻里说今年没加息，债市怎么还跌？他打开基金季报，看到几个词——“组合杠杆率130%”“信用债占比三成”“久期4.2年”“运用国债期货进行套期保值”。每个字都认识，连在一起却看不懂。钱到底是怎么亏的？涨的时候又是怎么赚的？这一模块就把债基的“三块暗劲”拆开：信用下沉、杠杆套息、国债期货与久期匹配。算完三笔账，你就知道自己买的债基在赌什么。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>信用下沉</strong>：把钱借给“信用差一点”的借钱人，换更高的利息。比如少买一点国债（政府向老百姓借钱的欠条），多买几家二线城投或民营企业的债（企业打的欠条），票面利率能多出0.5%到1%。多出来的这部分，就是已经学过的“信用利差”。下沉的意思很直白：往水浅、石头多的方向走，脚下风险大，还多拿了几个百分点。</li>
+</ol>
+<ol>
+<li><strong>杠杆套息</strong>：把手里的债券押出去借钱，再拿借来的钱买债券，赚“债券利息”减去“借钱的利息”。比如债券票息2.8%，把债券押给别人借钱，年化成本1.5%，中间的1.3个点就是白赚的差价。这是债基里最常见的加杠杆办法，操作叫“质押式回购”（把债押给别人换一笔短钱，约定几天后连本带息买回来）。假设有100元本金、借30元，就是1.3倍杠杆。</li>
+</ol>
+<ol>
+<li><strong>国债期货</strong>：交易所里一种“约定未来某天按某个价格买卖国债”的标准化合约。买方不掏全额，只交一笔保证金（押金，通常合约面值的百分之一点几）。债基买它，常见目的是对冲：手里的债跌了，期货那边赚回来，两边抵消一部分。它不是额外的收益来源，更像一把反方向的伞。</li>
+</ol>
+<ol>
+<li><strong>久期匹配</strong>：让你的债的“久期”和你的“用钱时间”对得上。久期已经学过，它衡量债价对利率的敏感度：久期4年，利率上行1个百分点，价格约跌4%。你要3年后买房，就该主要拿久期1年以内的短债；你要10年后养老，才能拿久期4、5年的中长债。用钱时间短、拿的债久期长，就是错配。</li>
+</ol>
+<h3>算一笔账：10万块放进一只中长债基，一年怎么走</h3>
+<p>假设2026年12月，小张投入10万元，买一只中长债基金。基金的季报写着：组合杠杆率130%，信用债占三成，修正久期约4年。</p>
+<p><strong>第一步：先算“什么都不发生”时的静态票息。</strong></p>
+<ul>
+<li>10万元本金，加30%杠杆，实际持有债券 10万 × 130% = <strong>13万元</strong>。</li>
+<li>借来的3万元，融资成本（借钱的利息）按1.5%算：3万 × 1.5% = <strong>450元</strong>。</li>
+<li>组合平均票息：利率债（国债、政策性金融债这类）约2.0%，加三成信用债多拿0.8%的信用利差，平均约 <strong>2.8%</strong>。</li>
+<li>一年票息：13万 × 2.8% = <strong>3640元</strong>。</li>
+<li>减掉借钱成本：3640 − 450 = <strong>3190元</strong>。</li>
+<li>对10万元本金，静态收益率 <strong>3.19%</strong>。</li>
+</ul>
+<p>这3.19%是“利率不动、信用不违约”的理想值。也是很多债基宣传时最爱展示的数字。</p>
+<p><strong>第二步：利率上行50个基点，票息吃掉多少。</strong></p>
+<p>修正久期4年，利率上行50个基点（一个基点=0.01%，50个基点=0.5%）：</p>
+<ul>
+<li>价格变动 ≈ −4 × 0.5% = <strong>−2.0%</strong>。</li>
+<li>13万元持仓跌掉：13万 × 2.0% = <strong>2600元</strong>。</li>
+<li>一年净收益：3190 − 2600 = <strong>590元</strong>。</li>
+<li>对10万元本金，全年收益 <strong>0.59%</strong>，比货币基金还低。</li>
+</ul>
+<p>如果上行80个基点：13万 × 4 × 0.8% = <strong>4160元</strong>，全年净收益变成 3190 − 4160 = <strong>−970元</strong>。利率只动了0.8个百分点，一年白干，还倒贴。</p>
+<p><strong>第三步：信用下沉的反面，一只债违约。</strong></p>
+<p>13万元持仓里，三成是信用债，即3.9万元。假设其中1.3万元的债违约（到期不还钱），按40%回收（破产清算后每100元拿回40元）：</p>
+<ul>
+<li>损失：1.3万 × 60% = <strong>7800元</strong>。</li>
+<li>对10万元本金，亏损 <strong>7.8%</strong>。</li>
+</ul>
+<p>票息一年只赚3190元，一次违约要两年多的票息来填。这就是信用下沉的代价：你多拿的0.8%利差，是用本金的可能性换来的。</p>
+<p><strong>第四步：如果三年后要用这笔钱，怎么配。</strong></p>
+<p>小张三年后要付30万首付。他如果把20万元放在久期0.7年的短债基金、10万元放在久期4年的中长债基金：</p>
+<ul>
+<li>利率上行50个基点，短债部分跌：20万 × 0.7 × 0.5% = <strong>700元</strong>。</li>
+<li>同样幅度，中长债部分跌：10万 × 1.3 × 4 × 0.5% = <strong>2600元</strong>。</li>
+</ul>
+<p>一边跌700，一边跌2600，敏感度差近四倍。用钱时间近的部分，就该拿久期短的债；时间是杠杆的乘数，也是缓冲垫。</p>
+<h3>真实世界的历史例子：两次债市给过的教训</h3>
+<p><strong>例子一：2016年12月，中国债市的“杠杆套息”被打断。</strong></p>
+<p>2016年8月，10年期国债收益率最低在2.64%附近；到2016年12月，上行到3.37%上下，四个月涨了70个基点。按久期4年估算，价格约跌 4 × 0.7% = <strong>2.8%</strong>。那一波，债券基金普遍回撤，中债总财富指数在两个多月里跌掉2%左右。</p>
+<p>更刺眼的是期货市场。2016年12月15日，10年期国债期货主力合约盘中触及跌停，这是2015年3月上市以来的第一次。国债期货的跌停幅度是2%，合约杠杆约20倍，2%的价格波动就是40%的本金波动。</p>
+<p>背景正是杠杆套息：当时隔夜回购利率低、债券票息高，机构借短钱、买长债，层层加杠杆；银行理财通过委外（委托外部基金公司代为投资）进债市，链条越拉越长。央行一收紧资金面，借钱的利率先涨，杠杆的钱先断，抛债成为唯一选择。那次之后，监管部门给债基的杠杆划了线，公募债基总资产不超过净资产的140%。</p>
+<p><strong>例子二：2022年9月，英国养老金把“久期匹配”做成了杠杆危机。</strong></p>
+<p>英国养老金的管理方用“负债驱动投资”的办法：把未来几十年要付给退休人员的钱算成一笔“负债”，然后用长久期国债和利率掉期（一种互换利率的合约）去匹配。方向是对的，但他们在匹配的同时加了杠杆，抵押品就是国债。</p>
+<p>2022年9月23日，英国公布“迷你预算”减税方案，市场不买账。30年期英国国债收益率从9月22日约3.7%，冲到9月27日约5.1%，五个交易日涨了140个基点。养老金组合的久期在20年以上，20 × 1.4% = <strong>28%</strong>的本金跌幅，要立刻补保证金。拿不出钱，只能抛国债；抛得越多，收益率越高，越要补钱，形成自我强化的循环。</p>
+<p>英国央行9月28日紧急入场，两周内买入约190亿英镑国债，才把链条打断。久期匹配本身没有错，错在匹配的时候没有留下缓冲，又把缓冲押了出去。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“债基是稳的，不会亏钱。”</strong> 债基的“稳”是相对股票，不是绝对保本。久期4年、杠杆1.3倍，利率上行50个基点就跌掉2.6%；再叠一次信用违约，跌到7.8%。2016年12月和2022年11月的债市调整里，中长债基金单月跌幅1%到3%是常见的。</li>
+<li><strong>误解二：“收益率越高的债基，管理人越厉害。”</strong> 收益率高，不一定是管理优秀，可能来自更高的久期、更高的杠杆、更低的信用评级。把这三项加起来，静态收益能从2.5%抬到3.5%，代价是利率涨一点就跌得更狠、违约一次赔得更重。看业绩排名前，先翻季报里的杠杆率和久期。</li>
+<li><strong>误解三：“久期就是到期时间，越短越安全。”</strong> 久期更像利率的“放大镜倍数”，不等于剩余时间。一只国债和一只信用债久期同为4年，价格对利率的反应差不多，但信用债还多一层违约风险。另一个错法是把“久期匹配”理解为只能买短债：期限匹配的目的是让用钱时间和价格敏感度对齐，而不是一味把久期压到零。</li>
+</ul>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>信用下沉</td><td>多买评级低一点的债，拿更高票息，代价是违约概率上升。</td></tr>
+<tr><td>杠杆套息</td><td>押债券借钱再买债，赚票息和借款利息的差价。</td></tr>
+<tr><td>国债期货</td><td>交易所里约定未来买卖国债的合约，交保证金即可，常用来对冲。</td></tr>
+<tr><td>久期匹配</td><td>让债券的利率敏感度和自己的用钱时间对得上。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今日市场动态导读（2026 年 12 月 23 日 · 用学过的词看新闻）</h2>
+<h3>一、全球央行“各行其道”：降息喊话不等于存款利率马上动</h3>
+<p>公开报道显示，12 月 21 日至 22 日，特朗普再次要求美联储降息 3 个百分点，并称十年可带来 20 万亿美元收益。同期，市场对美联储明年的预期方向却是加息：21 财经 12 月 18 日报道称，市场预计明年 3 月前或累计加息 50 个基点。两组消息方向相反，同时出现在一周之内。</p>
+<p>把这件事翻译成人话：美联储的利率是美国银行体系的资金价格，直接影响我们看到的美元指数和汇率；中国央行的降息则决定国内 LPR、存款利率和融资成本。两边的节奏可以背对背，这叫政策周期错位。</p>
+<p>12 月 16 日，21 财经报道 10 年国债到期收益率首次跌破 1.5%。这个数字可以粗略当作国内的无风险利率刻度。无风险利率往下走，普通人手里定期存款、货币基金的收益率通常跟着往下走。如果 CPI 仍在正增长，实际收益就会被进一步压缩。这是第 3 天讲过的概念：实际收益 = 名义收益 − 通货膨胀。</p>
+<p>欧洲方面，新华网 12 月 17 日报道，欧洲央行上调三大关键利率 25 个基点。日本方面，新华网 12 月 18 日报道日本央行年内第三次加息。海外主要经济体利率向上，意味着持有美元、欧元、日元一类外币资产的利率回报抬升，也意味着黄金这类无息资产面临的实际利率压力走高。财新 12 月 22 日一篇文章讨论的“美联储边加息边购债如何影响美元指数”，说的就是这类组合对汇率的拉扯。</p>
+<h3>二、债市跷跷板：收益率跌，长债价格涨，久期越长波动越大</h3>
+<p>10 年国债收益率跌到 1.5% 以下，对应的另一边是债券价格上涨。这就是债市跷跷板：利率下，价格上；利率上，价格下。</p>
+<p>价格往上时，久期越长的债券涨得越猛，回撤时也跌得越狠。这正是利率风险。证券之星 12 月 22 日报道，30 年国债 ETF 鹏扬最新规模 441.64 亿元。30 年货的久期很长，它是一只场内交易的债券指数基金，波动比短债基金大得多。</p>
+<p>资金面也在配合。证券之星 12 月 22 日报道，央行今日开展 2470 亿元隔夜逆回购操作（央行向银行放出一笔极短期资金，第二天收回，用短钱补银行的临时缺口）。这补的是流动性，不是降准，也不等于降息，但它能让短端利率维持低位。</p>
+<p>对普通人的意义：货基七日年化收益率、银行理财的稳健部分都会受这条利率下行通道影响。债券基金不是活期。净值化之后，它会破净，尤其久期长的那一类。风险等级 R1 到 R5 里有自己的位置。</p>
+<h3>三、股市估值跷跷板：无风险利率下行，是分母端的利好，不等于买入理由</h3>
+<p>股价可以拆成“盈利乘以估值”。估值这一端，有一个参照是股债利差 ERP：股票的盈利回报率与国债收益率的差额。国债收益率跌到 1.5% 以下，分式里的分母变小，估值跷跷板就有了往上抬的力气。中证红利这类高股息指数，其股息率与 1.5% 的国债收益率一比，利差在某段时间里会变厚。</p>
+<p>但外部约束在这里。海外主要央行上调利率，美元指数一旦走强，就会经由汇率渠道影响跨境资金流向，进而影响行业指数、成长风格的短期波动。这一端看的是预期差，不是长期趋势本身。</p>
+<p>用前 21 天的词收口：估值在低位高估判断，看的是历史估值分位和市盈率 PE；能不能下手，看的是你的风险承受能力和这笔钱是不是应急备用金之外的长期投资。利率环境宽松，是给长期投资者的顺风；但它不改变一件事——股市波动和最大回撤，永远是你需要提前想清楚的数字。</p>
+<hr>
+<h2 id="sec-5">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<p><strong>动作一：给自己持有的债基算一笔“久期账”。</strong></p>
+<p>打开支付宝或微信理财通，找到你持有的债券基金，点进“基金档案”，找“久期”或“修正久期”这个数字。如果显示4.0，就用它做乘法：4.0×0.2%（市场利率上升0.2个百分点），等于0.8%，代表净值大约会跌0.8%。再去翻这只基金最近某一天的净值跌幅，和你的估算对一对。差得多，多半是凸性在起作用，也可能当天还有别的因素。这是简化模型，但对得快。</p>
+<p><strong>动作二：看贡献“票息缓冲”的人是谁。</strong></p>
+<p>同一页面往下翻，找“持仓债券类型”或“利率债/信用债占比”。如果信用债占比很高，说明这只基金在靠承担更多发行人违约风险多拿利息，也就是信用下沉。占比越高，票息缓冲越厚，但跌破面值的风险也越大。记下这个比例，三天后再看一次。</p>
+<p><strong>动作三：画一画今天的收益率曲线。</strong></p>
+<p>打开中国债券信息网（chinabond.com.cn）或财经App的债券频道，找国债收益率曲线，把1年期和10年期两个数字抄下来，做减法。差值越大，曲线越陡峭化；如果哪天10年期跌得比1年期多，曲线在变平，你手里的长债基金波动会变小。</p>
+<h3>间隔复习题（第 21 天）</h3>
+<p><strong>第1题（1天前·第20天）：</strong> 一套200万的房子，首付30%，贷款140万。房价跌30%后，你的首付还剩多少？这时债主追债，会发生什么？</p>
+<p><em>(参考答案：房价跌到140万，首付60万被清零。杠杆让损失放大，若被迫卖房，房价继续跌，就进入债务通缩螺旋，这正是明斯基时刻的触发机制。)</em></p>
+<p><strong>第2题（3天前·第18天）：</strong> 名义利率3%，通胀从2%升到4%，实际利率怎么变？黄金价格通常怎么动？</p>
+<p><em>(参考答案：实际利率从1%变成-1%。持有黄金的机会成本下降，金价通常上涨。这就是实际利率和黄金的反向关系。)</em></p>
+<p><strong>第3题（7天前·第14天）：</strong> 你用基金定投每跌10%加一次仓，为什么平均成本不会跟着价格一路下降？</p>
+<p><em>(参考答案：因为每次加仓的份额权重不同，价格上涨时投入的份额多、价格低时投入的份额少，形成钝化效应。定投靠的是微笑曲线，而不是每次都买在最低点。)</em></p>
+<p><strong>第4题（今日巩固）：</strong> 一只债基修正久期4.5，10年期国债收益率升了30个基点，净值大约跌多少？如果持仓里有高票息债券，跌幅会更大还是更小？</p>
+<p><em>(参考答案：4.5×0.3%=1.35%，大约跌1.35%。高票息提供票息缓冲，跌幅会比纯低票息组合小一些。凸性会在暴跌时多给一点保护。)</em></p>
+<h3>明日预告</h3>
+<p>利率变动你已经会算了，但真正让投资者难受的，是“净值跌了多久能回来”。明天第22天，进入进阶实战与市场解读模块的第一课，我们拆两个问题：第一，债基跌下来以后，多久回本，有没有一条可以估算的时间线；第二，市场上有一种工具叫国债期货（交易所里买卖的国债合约，可以做多也可以做空），它怎么被用来对冲你手里债券基金的下跌。明天见。</p>
+</article>
+<nav class="pager">
+  <a href="day_20.html">← 上一课（第 20 天）</a>
+  <a href="day_22.html">下一课（第 22 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜债券价格的“弹簧”——修正久期、凸性与基点价值</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二：收益率曲线与骑乘效应——利率曲线怎么影响你的持仓</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜模块三：债基实战——识别久期暴露，管住回撤与信用风险</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今日市场动态导读（2026 年 12 月 23 日 · 用学过的词看新闻）</a></li>
+<li><a href="#sec-5" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

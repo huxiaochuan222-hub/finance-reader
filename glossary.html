@@ -1,0 +1,2548 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的零基础金融词典</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">📖 我的零基础金融词典（共 314 词）</h1>
+<input id="termSearch" class="search-box" type="search" placeholder="输入关键词搜索已学概念，例如：复利、LPR、PMI、M2..." oninput="filterTerms(this.value)">
+<div id="termList">
+<div class="term-item" data-search="税收抵免 境外先缴过的税，回境内算税时可以抵掉，抵掉的部分不重复收。">
+  <div class="term-head">
+    <span class="term-name">税收抵免</span>
+    <span class="term-tag">第 24 天 · 模块 24-3</span>
+  </div>
+  <p class="term-def">境外先缴过的税，回境内算税时可以抵掉，抵掉的部分不重复收。</p>
+</div>
+<div class="term-item" data-search="远期贴水 未来约定换的汇率比今天便宜。美元7.10变6.93，贴水约2.4%，就是成本。">
+  <div class="term-head">
+    <span class="term-name">远期贴水</span>
+    <span class="term-tag">第 24 天 · 模块 24-3</span>
+  </div>
+  <p class="term-def">未来约定换的汇率比今天便宜。美元7.10变6.93，贴水约2.4%，就是成本。</p>
+</div>
+<div class="term-item" data-search="抵补利率平价 锁死汇率后，两国无风险收益换成同一种货币大致相等，利差被汇率补平。">
+  <div class="term-head">
+    <span class="term-name">抵补利率平价</span>
+    <span class="term-tag">第 24 天 · 模块 24-3</span>
+  </div>
+  <p class="term-def">锁死汇率后，两国无风险收益换成同一种货币大致相等，利差被汇率补平。</p>
+</div>
+<div class="term-item" data-search="对冲成本 把汇率提前锁死要付的价，数约等于即期与远期汇率的差，按年计算。">
+  <div class="term-head">
+    <span class="term-name">对冲成本</span>
+    <span class="term-tag">第 24 天 · 模块 24-3</span>
+  </div>
+  <p class="term-def">把汇率提前锁死要付的价，数约等于即期与远期汇率的差，按年计算。</p>
+</div>
+<div class="term-item" data-search="股息预扣税 公司发股息前由当地税务先扣的税，港股通h股内地个人按20%扣。">
+  <div class="term-head">
+    <span class="term-name">股息预扣税</span>
+    <span class="term-tag">第 24 天 · 模块 24-2</span>
+  </div>
+  <p class="term-def">公司发股息前由当地税务先扣的税，港股通H股内地个人按20%扣。</p>
+</div>
+<div class="term-item" data-search="离岸人民币 在中国境外市场交易的人民币，汇率由境外供需定，常与在岸价有差价。">
+  <div class="term-head">
+    <span class="term-name">离岸人民币</span>
+    <span class="term-tag">第 24 天 · 模块 24-2</span>
+  </div>
+  <p class="term-def">在中国境外市场交易的人民币，汇率由境外供需定，常与在岸价有差价。</p>
+</div>
+<div class="term-item" data-search="个人购汇额度 境内个人每年方便换外汇的额度，目前5万美元，真实用途超额度可凭材料办理。">
+  <div class="term-head">
+    <span class="term-name">个人购汇额度</span>
+    <span class="term-tag">第 24 天 · 模块 24-2</span>
+  </div>
+  <p class="term-def">境内个人每年方便换外汇的额度，目前5万美元，真实用途超额度可凭材料办理。</p>
+</div>
+<div class="term-item" data-search="qdii额度 基金公司等机构去境外买资产的外汇额度，个人买qdii基金不占个人购汇额度。">
+  <div class="term-head">
+    <span class="term-name">QDII额度</span>
+    <span class="term-tag">第 24 天 · 模块 24-2</span>
+  </div>
+  <p class="term-def">基金公司等机构去境外买资产的外汇额度，个人买QDII基金不占个人购汇额度。</p>
+</div>
+<div class="term-item" data-search="全球资产配置 把钱分到不同国家、不同币种、不同资产，降低单一市场依赖。">
+  <div class="term-head">
+    <span class="term-name">全球资产配置</span>
+    <span class="term-tag">第 24 天 · 模块 24-1</span>
+  </div>
+  <p class="term-def">把钱分到不同国家、不同币种、不同资产，降低单一市场依赖。</p>
+</div>
+<div class="term-item" data-search="本币偏好 更愿意持有本国货币资产，觉得熟悉方便，结果资产过度集中在本币。">
+  <div class="term-head">
+    <span class="term-name">本币偏好</span>
+    <span class="term-tag">第 24 天 · 模块 24-1</span>
+  </div>
+  <p class="term-def">更愿意持有本国货币资产，觉得熟悉方便，结果资产过度集中在本币。</p>
+</div>
+<div class="term-item" data-search="货币错配 资产、收入用一种货币，负债或未来支出用另一种货币，汇率一动缺口放大。">
+  <div class="term-head">
+    <span class="term-name">货币错配</span>
+    <span class="term-tag">第 24 天 · 模块 24-1</span>
+  </div>
+  <p class="term-def">资产、收入用一种货币，负债或未来支出用另一种货币，汇率一动缺口放大。</p>
+</div>
+<div class="term-item" data-search="汇率敞口 你持有的外币资产或负债，因汇率变动导致人民币价值变化的金额。">
+  <div class="term-head">
+    <span class="term-name">汇率敞口</span>
+    <span class="term-tag">第 24 天 · 模块 24-1</span>
+  </div>
+  <p class="term-def">你持有的外币资产或负债，因汇率变动导致人民币价值变化的金额。</p>
+</div>
+<div class="term-item" data-search="资产评估增值 第三方重估后账面价值比原来记高出的部分，净资产变了，现金没进账。">
+  <div class="term-head">
+    <span class="term-name">资产评估增值</span>
+    <span class="term-tag">第 23 天 · 模块 23-3</span>
+  </div>
+  <p class="term-def">第三方重估后账面价值比原来记高出的部分，净资产变了，现金没进账。</p>
+</div>
+<div class="term-item" data-search="运营管理机构 管招租、收租、修楼的团队，基金当房东、它当管家，收多收少看它。">
+  <div class="term-head">
+    <span class="term-name">运营管理机构</span>
+    <span class="term-tag">第 23 天 · 模块 23-3</span>
+  </div>
+  <p class="term-def">管招租、收租、修楼的团队，基金当房东、它当管家，收多收少看它。</p>
+</div>
+<div class="term-item" data-search="特许经营权类reits 买的是有限年限的收费权，到期资产交回、价值归零，分派里含本金回吐。">
+  <div class="term-head">
+    <span class="term-name">特许经营权类REITs</span>
+    <span class="term-tag">第 23 天 · 模块 23-3</span>
+  </div>
+  <p class="term-def">买的是有限年限的收费权，到期资产交回、价值归零，分派里含本金回吐。</p>
+</div>
+<div class="term-item" data-search="产权类reits 基金真买下房子和地，主要靠收租金分钱，几十年后楼还在、还值钱。">
+  <div class="term-head">
+    <span class="term-name">产权类REITs</span>
+    <span class="term-tag">第 23 天 · 模块 23-3</span>
+  </div>
+  <p class="term-def">基金真买下房子和地，主要靠收租金分钱，几十年后楼还在、还值钱。</p>
+</div>
+<div class="term-item" data-search="强制分红比例 监管要求把年度可分配现金的至少90%分给持有人。">
+  <div class="term-head">
+    <span class="term-name">强制分红比例</span>
+    <span class="term-tag">第 23 天 · 模块 23-2</span>
+  </div>
+  <p class="term-def">监管要求把年度可分配现金的至少90%分给持有人。</p>
+</div>
+<div class="term-item" data-search="扩募 基金上市后再发新份额，募集资金买新资产。">
+  <div class="term-head">
+    <span class="term-name">扩募</span>
+    <span class="term-tag">第 23 天 · 模块 23-2</span>
+  </div>
+  <p class="term-def">基金上市后再发新份额，募集资金买新资产。</p>
+</div>
+<div class="term-item" data-search="折溢价率 场内价格比每份净资产值高多少或低多少的百分比。">
+  <div class="term-head">
+    <span class="term-name">折溢价率</span>
+    <span class="term-tag">第 23 天 · 模块 23-2</span>
+  </div>
+  <p class="term-def">场内价格比每份净资产值高多少或低多少的百分比。</p>
+</div>
+<div class="term-item" data-search="基金净资产值 基金资产减负债后的家底，除以总份额就是每份值多少钱。">
+  <div class="term-head">
+    <span class="term-name">基金净资产值</span>
+    <span class="term-tag">第 23 天 · 模块 23-2</span>
+  </div>
+  <p class="term-def">基金资产减负债后的家底，除以总份额就是每份值多少钱。</p>
+</div>
+<div class="term-item" data-search="租户集中度 前几家大租户占了多少面积或多少租金，用来判断一家租户退租会不会掏空整座园区。">
+  <div class="term-head">
+    <span class="term-name">租户集中度</span>
+    <span class="term-tag">第 23 天 · 模块 23-1</span>
+  </div>
+  <p class="term-def">前几家大租户占了多少面积或多少租金，用来判断一家租户退租会不会掏空整座园区。</p>
+</div>
+<div class="term-item" data-search="加权平均剩余租期 所有租约剩多少年，按面积大小加权平均，告诉你多久要重新谈一轮租金。">
+  <div class="term-head">
+    <span class="term-name">加权平均剩余租期</span>
+    <span class="term-tag">第 23 天 · 模块 23-1</span>
+  </div>
+  <p class="term-def">所有租约剩多少年，按面积大小加权平均，告诉你多久要重新谈一轮租金。</p>
+</div>
+<div class="term-item" data-search="出租率 能租的地方实际租出去的比例，剩下的空置面积会直接吃掉租金收入。">
+  <div class="term-head">
+    <span class="term-name">出租率</span>
+    <span class="term-tag">第 23 天 · 模块 23-1</span>
+  </div>
+  <p class="term-def">能租的地方实际租出去的比例，剩下的空置面积会直接吃掉租金收入。</p>
+</div>
+<div class="term-item" data-search="现金分派率 每份基金一年分到的现金除以每份市价，用来看你花的钱一年能收回多少现金。">
+  <div class="term-head">
+    <span class="term-name">现金分派率</span>
+    <span class="term-tag">第 23 天 · 模块 23-1</span>
+  </div>
+  <p class="term-def">每份基金一年分到的现金除以每份市价，用来看你花的钱一年能收回多少现金。</p>
+</div>
+<div class="term-item" data-search="盈余管理 在规则内挪收入费用的时间点，把某一年的利润做高或做低。">
+  <div class="term-head">
+    <span class="term-name">盈余管理</span>
+    <span class="term-tag">第 22 天 · 模块 22-3</span>
+  </div>
+  <p class="term-def">在规则内挪收入费用的时间点，把某一年的利润做高或做低。</p>
+</div>
+<div class="term-item" data-search="三表勾稽 利润、现金、家底三张表互相核对，加减之后一定咬得上。">
+  <div class="term-head">
+    <span class="term-name">三表勾稽</span>
+    <span class="term-tag">第 22 天 · 模块 22-3</span>
+  </div>
+  <p class="term-def">利润、现金、家底三张表互相核对，加减之后一定咬得上。</p>
+</div>
+<div class="term-item" data-search="收付实现制 只认钱进门、钱出门的那一刻，记账 app 和现金流量表用它。">
+  <div class="term-head">
+    <span class="term-name">收付实现制</span>
+    <span class="term-tag">第 22 天 · 模块 22-3</span>
+  </div>
+  <p class="term-def">只认钱进门、钱出门的那一刻，记账 App 和现金流量表用它。</p>
+</div>
+<div class="term-item" data-search="权责发生制 活干完就算赚到，钱到没到手另说，利润表按这套记账。">
+  <div class="term-head">
+    <span class="term-name">权责发生制</span>
+    <span class="term-tag">第 22 天 · 模块 22-3</span>
+  </div>
+  <p class="term-def">活干完就算赚到，钱到没到手另说，利润表按这套记账。</p>
+</div>
+<div class="term-item" data-search="少数股东权益 子公司不是全资时，合并报表里归其他股东的那份净资产，算上市公司自家家底时要扣掉。">
+  <div class="term-head">
+    <span class="term-name">少数股东权益</span>
+    <span class="term-tag">第 22 天 · 模块 22-2</span>
+  </div>
+  <p class="term-def">子公司不是全资时，合并报表里归其他股东的那份净资产，算上市公司自家家底时要扣掉。</p>
+</div>
+<div class="term-item" data-search="速动比率 把不易急卖的存货拿掉后再算的流动比率，比流动比率更保守，低于0.5说明资金非常紧。">
+  <div class="term-head">
+    <span class="term-name">速动比率</span>
+    <span class="term-tag">第 22 天 · 模块 22-2</span>
+  </div>
+  <p class="term-def">把不易急卖的存货拿掉后再算的流动比率，比流动比率更保守，低于0.5说明资金非常紧。</p>
+</div>
+<div class="term-item" data-search="流动比率 一年内能变成现金的资产 ÷ 一年内要付的钱，小于1就得靠再借钱或变卖长期资产来补。">
+  <div class="term-head">
+    <span class="term-name">流动比率</span>
+    <span class="term-tag">第 22 天 · 模块 22-2</span>
+  </div>
+  <p class="term-def">一年内能变成现金的资产 ÷ 一年内要付的钱，小于1就得靠再借钱或变卖长期资产来补。</p>
+</div>
+<div class="term-item" data-search="有息负债 欠的钱里每天生利息的那部分，主要是银行借款和公司自己发的债，能决定公司一年的固定支出。">
+  <div class="term-head">
+    <span class="term-name">有息负债</span>
+    <span class="term-tag">第 22 天 · 模块 22-2</span>
+  </div>
+  <p class="term-def">欠的钱里每天生利息的那部分，主要是银行借款和公司自己发的债，能决定公司一年的固定支出。</p>
+</div>
+<div class="term-item" data-search="扣非净利润 净利润减掉非经常性损益的税后影响，用来看主业真实赚钱能力。">
+  <div class="term-head">
+    <span class="term-name">扣非净利润</span>
+    <span class="term-tag">第 22 天 · 模块 22-1</span>
+  </div>
+  <p class="term-def">净利润减掉非经常性损益的税后影响，用来看主业真实赚钱能力。</p>
+</div>
+<div class="term-item" data-search="非经常性损益 偶尔发生、跟主业不直接相关的盈亏，如卖房、补助、罚款，按税后算。">
+  <div class="term-head">
+    <span class="term-name">非经常性损益</span>
+    <span class="term-tag">第 22 天 · 模块 22-1</span>
+  </div>
+  <p class="term-def">偶尔发生、跟主业不直接相关的盈亏，如卖房、补助、罚款，按税后算。</p>
+</div>
+<div class="term-item" data-search="利润总额 营业利润加营业外收入减营业外支出，交所得税前的利润。">
+  <div class="term-head">
+    <span class="term-name">利润总额</span>
+    <span class="term-tag">第 22 天 · 模块 22-1</span>
+  </div>
+  <p class="term-def">营业利润加营业外收入减营业外支出，交所得税前的利润。</p>
+</div>
+<div class="term-item" data-search="营业利润 营业收入减营业成本、期间费用等经营开销后的利润，不含营业外收支。">
+  <div class="term-head">
+    <span class="term-name">营业利润</span>
+    <span class="term-tag">第 22 天 · 模块 22-1</span>
+  </div>
+  <p class="term-def">营业收入减营业成本、期间费用等经营开销后的利润，不含营业外收支。</p>
+</div>
+<div class="term-item" data-search="久期匹配 让债券的利率敏感度和自己的用钱时间对得上。">
+  <div class="term-head">
+    <span class="term-name">久期匹配</span>
+    <span class="term-tag">第 21 天 · 模块 21-3</span>
+  </div>
+  <p class="term-def">让债券的利率敏感度和自己的用钱时间对得上。</p>
+</div>
+<div class="term-item" data-search="国债期货 交易所里约定未来买卖国债的合约，交保证金即可，常用来对冲。">
+  <div class="term-head">
+    <span class="term-name">国债期货</span>
+    <span class="term-tag">第 21 天 · 模块 21-3</span>
+  </div>
+  <p class="term-def">交易所里约定未来买卖国债的合约，交保证金即可，常用来对冲。</p>
+</div>
+<div class="term-item" data-search="杠杆套息 押债券借钱再买债，赚票息和借款利息的差价。">
+  <div class="term-head">
+    <span class="term-name">杠杆套息</span>
+    <span class="term-tag">第 21 天 · 模块 21-3</span>
+  </div>
+  <p class="term-def">押债券借钱再买债，赚票息和借款利息的差价。</p>
+</div>
+<div class="term-item" data-search="信用下沉 多买评级低一点的债，拿更高票息，代价是违约概率上升。">
+  <div class="term-head">
+    <span class="term-name">信用下沉</span>
+    <span class="term-tag">第 21 天 · 模块 21-3</span>
+  </div>
+  <p class="term-def">多买评级低一点的债，拿更高票息，代价是违约概率上升。</p>
+</div>
+<div class="term-item" data-search="再投资风险 利息或本金到期后，市场利率已降，下一笔投出去赚得更少的风险，本金可以不亏、收益会缩。">
+  <div class="term-head">
+    <span class="term-name">再投资风险</span>
+    <span class="term-tag">第 21 天 · 模块 21-2</span>
+  </div>
+  <p class="term-def">利息或本金到期后，市场利率已降，下一笔投出去赚得更少的风险，本金可以不亏、收益会缩。</p>
+</div>
+<div class="term-item" data-search="骑乘效应 买入较长债后持有一段时间，剩余期限变短、按更低收益率定价，于是多拿一块价格收益。">
+  <div class="term-head">
+    <span class="term-name">骑乘效应</span>
+    <span class="term-tag">第 21 天 · 模块 21-2</span>
+  </div>
+  <p class="term-def">买入较长债后持有一段时间，剩余期限变短、按更低收益率定价，于是多拿一块价格收益。</p>
+</div>
+<div class="term-item" data-search="曲线陡峭化 这条线两头差距扩大的过程，短端和长端的利率差被拉开，常见于短端下行或长端上行。">
+  <div class="term-head">
+    <span class="term-name">曲线陡峭化</span>
+    <span class="term-tag">第 21 天 · 模块 21-2</span>
+  </div>
+  <p class="term-def">这条线两头差距扩大的过程，短端和长端的利率差被拉开，常见于短端下行或长端上行。</p>
+</div>
+<div class="term-item" data-search="收益率曲线 同一天把 1 年期到 30 年期的债券收益率按期限排成一条线，线的位置和斜度反映资金松紧与预期。">
+  <div class="term-head">
+    <span class="term-name">收益率曲线</span>
+    <span class="term-tag">第 21 天 · 模块 21-2</span>
+  </div>
+  <p class="term-def">同一天把 1 年期到 30 年期的债券收益率按期限排成一条线，线的位置和斜度反映资金松紧与预期。</p>
+</div>
+<div class="term-item" data-search="票息缓冲 票面利息给价格下跌垫的安全垫；票息越高、持有越久，缓冲越厚。">
+  <div class="term-head">
+    <span class="term-name">票息缓冲</span>
+    <span class="term-tag">第 21 天 · 模块 21-1</span>
+  </div>
+  <p class="term-def">票面利息给价格下跌垫的安全垫；票息越高、持有越久，缓冲越厚。</p>
+</div>
+<div class="term-item" data-search="基点价值 收益率动1个基点（0.01%）时持仓价值动多少钱；10万元、修正久期5.5约55元。">
+  <div class="term-head">
+    <span class="term-name">基点价值</span>
+    <span class="term-tag">第 21 天 · 模块 21-1</span>
+  </div>
+  <p class="term-def">收益率动1个基点（0.01%）时持仓价值动多少钱；10万元、修正久期5.5约55元。</p>
+</div>
+<div class="term-item" data-search="凸性 价格和收益率关系带弯的程度；弯曲越大，利率下行多涨一点，上行少跌一点。">
+  <div class="term-head">
+    <span class="term-name">凸性</span>
+    <span class="term-tag">第 21 天 · 模块 21-1</span>
+  </div>
+  <p class="term-def">价格和收益率关系带弯的程度；弯曲越大，利率下行多涨一点，上行少跌一点。</p>
+</div>
+<div class="term-item" data-search="修正久期 衡量债券价格对收益率变化有多敏感的尺子；修正久期5.5，收益率上行1个百分点，价格约跌5.5%。">
+  <div class="term-head">
+    <span class="term-name">修正久期</span>
+    <span class="term-tag">第 21 天 · 模块 21-1</span>
+  </div>
+  <p class="term-def">衡量债券价格对收益率变化有多敏感的尺子；修正久期5.5，收益率上行1个百分点，价格约跌5.5%。</p>
+</div>
+<div class="term-item" data-search="压力测试 先假设收入断掉、市场腰斩，再算手里的钱够不够撑过去。">
+  <div class="term-head">
+    <span class="term-name">压力测试</span>
+    <span class="term-tag">第 20 天 · 模块 20-3</span>
+  </div>
+  <p class="term-def">先假设收入断掉、市场腰斩，再算手里的钱够不够撑过去。</p>
+</div>
+<div class="term-item" data-search="避险资产 恐慌时资金扎堆流向的、跌得少和比较稳的资产，比如国债、黄金。">
+  <div class="term-head">
+    <span class="term-name">避险资产</span>
+    <span class="term-tag">第 20 天 · 模块 20-3</span>
+  </div>
+  <p class="term-def">恐慌时资金扎堆流向的、跌得少和比较稳的资产，比如国债、黄金。</p>
+</div>
+<div class="term-item" data-search="危机传染 一家出问题顺着借贷和交易关系，一户一户牵出连锁亏损。">
+  <div class="term-head">
+    <span class="term-name">危机传染</span>
+    <span class="term-tag">第 20 天 · 模块 20-3</span>
+  </div>
+  <p class="term-def">一家出问题顺着借贷和交易关系，一户一户牵出连锁亏损。</p>
+</div>
+<div class="term-item" data-search="尾部风险 不常发生、一旦发生就伤筋动骨的大亏风险，平时几乎看不见。">
+  <div class="term-head">
+    <span class="term-name">尾部风险</span>
+    <span class="term-tag">第 20 天 · 模块 20-3</span>
+  </div>
+  <p class="term-def">不常发生、一旦发生就伤筋动骨的大亏风险，平时几乎看不见。</p>
+</div>
+<div class="term-item" data-search="主权债务危机 政府还不起债，或市场不信它还得起；常伴随本币大幅贬值、借新债成本跳升，或被迫重组。">
+  <div class="term-head">
+    <span class="term-name">主权债务危机</span>
+    <span class="term-tag">第 20 天 · 模块 20-2</span>
+  </div>
+  <p class="term-def">政府还不起债，或市场不信它还得起；常伴随本币大幅贬值、借新债成本跳升，或被迫重组。</p>
+</div>
+<div class="term-item" data-search="量化宽松 利率降到接近零之后，央行直接印钱买国债等资产，把长期利率压下来并把现金注入市场。">
+  <div class="term-head">
+    <span class="term-name">量化宽松</span>
+    <span class="term-tag">第 20 天 · 模块 20-2</span>
+  </div>
+  <p class="term-def">利率降到接近零之后，央行直接印钱买国债等资产，把长期利率压下来并把现金注入市场。</p>
+</div>
+<div class="term-item" data-search="道德风险 有人兜底，你就容易放松警惕；被保障的一方把风险放大了，代价由兜底的人承担。">
+  <div class="term-head">
+    <span class="term-name">道德风险</span>
+    <span class="term-tag">第 20 天 · 模块 20-2</span>
+  </div>
+  <p class="term-def">有人兜底，你就容易放松警惕；被保障的一方把风险放大了，代价由兜底的人承担。</p>
+</div>
+<div class="term-item" data-search="银行挤兑 很多储户同时怕银行出事、同时去取钱，结果把本来还撑得住的银行取到兑不出来；是“大家都怕”造成的自我实现。">
+  <div class="term-head">
+    <span class="term-name">银行挤兑</span>
+    <span class="term-tag">第 20 天 · 模块 20-2</span>
+  </div>
+  <p class="term-def">很多储户同时怕银行出事、同时去取钱，结果把本来还撑得住的银行取到兑不出来；是“大家都怕”造成的自我实现。</p>
+</div>
+<div class="term-item" data-search="资产负债表衰退 资产缩水负债不变，家庭企业先还债，利率再低也不借。">
+  <div class="term-head">
+    <span class="term-name">资产负债表衰退</span>
+    <span class="term-tag">第 20 天 · 模块 20-1</span>
+  </div>
+  <p class="term-def">资产缩水负债不变，家庭企业先还债，利率再低也不借。</p>
+</div>
+<div class="term-item" data-search="债务通缩螺旋 还债省钱让收入降、物价跌，债务实际变重，再逼人省钱。">
+  <div class="term-head">
+    <span class="term-name">债务通缩螺旋</span>
+    <span class="term-tag">第 20 天 · 模块 20-1</span>
+  </div>
+  <p class="term-def">还债省钱让收入降、物价跌，债务实际变重，再逼人省钱。</p>
+</div>
+<div class="term-item" data-search="明斯基时刻 借新钱接不上的临界点，大家卖资产还债，价格集中下跌。">
+  <div class="term-head">
+    <span class="term-name">明斯基时刻</span>
+    <span class="term-tag">第 20 天 · 模块 20-1</span>
+  </div>
+  <p class="term-def">借新钱接不上的临界点，大家卖资产还债，价格集中下跌。</p>
+</div>
+<div class="term-item" data-search="杠杆 借来的钱放大本金，涨跌都按总资产算，亏光本金还能倒欠。">
+  <div class="term-head">
+    <span class="term-name">杠杆</span>
+    <span class="term-tag">第 20 天 · 模块 20-1</span>
+  </div>
+  <p class="term-def">借来的钱放大本金，涨跌都按总资产算，亏光本金还能倒欠。</p>
+</div>
+<div class="term-item" data-search="递延纳税 缴费时不缴、投资时不缴、领取时按3%缴；税没消失，只是推到将来。">
+  <div class="term-head">
+    <span class="term-name">递延纳税</span>
+    <span class="term-tag">第 19 天 · 模块 19-3</span>
+  </div>
+  <p class="term-def">缴费时不缴、投资时不缴、领取时按3%缴；税没消失，只是推到将来。</p>
+</div>
+<div class="term-item" data-search="超额累进税率 收入分档，每档只对超出部分用更高税率，从3%到45%共七档。">
+  <div class="term-head">
+    <span class="term-name">超额累进税率</span>
+    <span class="term-tag">第 19 天 · 模块 19-3</span>
+  </div>
+  <p class="term-def">收入分档，每档只对超出部分用更高税率，从3%到45%共七档。</p>
+</div>
+<div class="term-item" data-search="专项附加扣除 算税前先减掉养孩子、房贷利息、房租、赡养老人等开支，减的是计税基数。">
+  <div class="term-head">
+    <span class="term-name">专项附加扣除</span>
+    <span class="term-tag">第 19 天 · 模块 19-3</span>
+  </div>
+  <p class="term-def">算税前先减掉养孩子、房贷利息、房租、赡养老人等开支，减的是计税基数。</p>
+</div>
+<div class="term-item" data-search="综合所得年度汇算 把全年工资、讲课费等合并，按年重算一次税，次年3月到6月办理，多退少补。">
+  <div class="term-head">
+    <span class="term-name">综合所得年度汇算</span>
+    <span class="term-tag">第 19 天 · 模块 19-3</span>
+  </div>
+  <p class="term-def">把全年工资、讲课费等合并，按年重算一次税，次年3月到6月办理，多退少补。</p>
+</div>
+<div class="term-item" data-search="跨省转移接续 换城市工作时把社保记录和资金搬过去，个人账户全转，单位部分转12%">
+  <div class="term-head">
+    <span class="term-name">跨省转移接续</span>
+    <span class="term-tag">第 19 天 · 模块 19-2</span>
+  </div>
+  <p class="term-def">换城市工作时把社保记录和资金搬过去，个人账户全转，单位部分转12%</p>
+</div>
+<div class="term-item" data-search="断缴与缓缴 断缴是停了没交，缓缴是政府允许先欠着以后补，后者不算违约">
+  <div class="term-head">
+    <span class="term-name">断缴与缓缴</span>
+    <span class="term-tag">第 19 天 · 模块 19-2</span>
+  </div>
+  <p class="term-def">断缴是停了没交，缓缴是政府允许先欠着以后补，后者不算违约</p>
+</div>
+<div class="term-item" data-search="缴费年限 往社保池子里存钱的总年数，按月累计，换城市也接得上">
+  <div class="term-head">
+    <span class="term-name">缴费年限</span>
+    <span class="term-tag">第 19 天 · 模块 19-2</span>
+  </div>
+  <p class="term-def">往社保池子里存钱的总年数，按月累计，换城市也接得上</p>
+</div>
+<div class="term-item" data-search="缴费基数 社保扣费用的那把尺子，在社平工资60%到300%之间，按工资申报">
+  <div class="term-head">
+    <span class="term-name">缴费基数</span>
+    <span class="term-tag">第 19 天 · 模块 19-2</span>
+  </div>
+  <p class="term-def">社保扣费用的那把尺子，在社平工资60%到300%之间，按工资申报</p>
+</div>
+<div class="term-item" data-search="养老金替代率 退休后每月养老金除以退休前每月工资，数越高退休生活越接近原样。">
+  <div class="term-head">
+    <span class="term-name">养老金替代率</span>
+    <span class="term-tag">第 19 天 · 模块 19-1</span>
+  </div>
+  <p class="term-def">退休后每月养老金除以退休前每月工资，数越高退休生活越接近原样。</p>
+</div>
+<div class="term-item" data-search="第三支柱个人养老金账户 自己开的专用账户，每年最多存 12000 元，当年先不交税，退休前原则上取不出。">
+  <div class="term-head">
+    <span class="term-name">第三支柱个人养老金账户</span>
+    <span class="term-tag">第 19 天 · 模块 19-1</span>
+  </div>
+  <p class="term-def">自己开的专用账户，每年最多存 12000 元，当年先不交税，退休前原则上取不出。</p>
+</div>
+<div class="term-item" data-search="第二支柱企业年金与职业年金 单位额外的补充养老，企业自愿建，机关事业单位必须建，退休时再领。">
+  <div class="term-head">
+    <span class="term-name">第二支柱企业年金与职业年金</span>
+    <span class="term-tag">第 19 天 · 模块 19-1</span>
+  </div>
+  <p class="term-def">单位额外的补充养老，企业自愿建，机关事业单位必须建，退休时再领。</p>
+</div>
+<div class="term-item" data-search="第一支柱基本养老保险 国家强制收发的退休钱，单位和个人按月交，退休按月领，分城镇职工和城乡居民两块。">
+  <div class="term-head">
+    <span class="term-name">第一支柱基本养老保险</span>
+    <span class="term-tag">第 19 天 · 模块 19-1</span>
+  </div>
+  <p class="term-def">国家强制收发的退休钱，单位和个人按月交，退休按月领，分城镇职工和城乡居民两块。</p>
+</div>
+<div class="term-item" data-search="展期成本 期货到期前要卖近月、买远月把仓位续上，远月比近月贵出的差价一年累计不小。">
+  <div class="term-head">
+    <span class="term-name">展期成本</span>
+    <span class="term-tag">第 18 天 · 模块 18-3</span>
+  </div>
+  <p class="term-def">期货到期前要卖近月、买远月把仓位续上，远月比近月贵出的差价一年累计不小。</p>
+</div>
+<div class="term-item" data-search="期货保证金 买黄金期货只交一小笔押金就能控整份合约，涨跌都按全额结算，盈亏被放大。">
+  <div class="term-head">
+    <span class="term-name">期货保证金</span>
+    <span class="term-tag">第 18 天 · 模块 18-3</span>
+  </div>
+  <p class="term-def">买黄金期货只交一小笔押金就能控整份合约，涨跌都按全额结算，盈亏被放大。</p>
+</div>
+<div class="term-item" data-search="积存金 银行按克卖给你的存金业务，买进价和赎回价之间有差额，攒够可以提实物金条。">
+  <div class="term-head">
+    <span class="term-name">积存金</span>
+    <span class="term-tag">第 18 天 · 模块 18-3</span>
+  </div>
+  <p class="term-def">银行按克卖给你的存金业务，买进价和赎回价之间有差额，攒够可以提实物金条。</p>
+</div>
+<div class="term-item" data-search="黄金etf 在交易所像买股票一样买的黄金基金，份额对应金库里的黄金，净值随金价走。">
+  <div class="term-head">
+    <span class="term-name">黄金ETF</span>
+    <span class="term-tag">第 18 天 · 模块 18-3</span>
+  </div>
+  <p class="term-def">在交易所像买股票一样买的黄金基金，份额对应金库里的黄金，净值随金价走。</p>
+</div>
+<div class="term-item" data-search="库存周期 企业存货“堆起来、清出去、再堆起来”的循环，三到四年一轮，牵着大宗商品价格走。">
+  <div class="term-head">
+    <span class="term-name">库存周期</span>
+    <span class="term-tag">第 18 天 · 模块 18-2</span>
+  </div>
+  <p class="term-def">企业存货“堆起来、清出去、再堆起来”的循环，三到四年一轮，牵着大宗商品价格走。</p>
+</div>
+<div class="term-item" data-search="工业金属 工厂用来造东西的金属，铜、铝、锌、镍、钢铁；铜价常被看作工厂忙不忙的体温计。">
+  <div class="term-head">
+    <span class="term-name">工业金属</span>
+    <span class="term-tag">第 18 天 · 模块 18-2</span>
+  </div>
+  <p class="term-def">工厂用来造东西的金属，铜、铝、锌、镍、钢铁；铜价常被看作工厂忙不忙的体温计。</p>
+</div>
+<div class="term-item" data-search="原油 从地下采出、还没炼过的石油，炼成汽油、柴油、塑料；油价按桶报，1 桶约 159 升。">
+  <div class="term-head">
+    <span class="term-name">原油</span>
+    <span class="term-tag">第 18 天 · 模块 18-2</span>
+  </div>
+  <p class="term-def">从地下采出、还没炼过的石油，炼成汽油、柴油、塑料；油价按桶报，1 桶约 159 升。</p>
+</div>
+<div class="term-item" data-search="大宗商品 规格统一、可成批买卖的原料，如原油、铜、铁矿石、大豆，藏在每件商品的成本里。">
+  <div class="term-head">
+    <span class="term-name">大宗商品</span>
+    <span class="term-tag">第 18 天 · 模块 18-2</span>
+  </div>
+  <p class="term-def">规格统一、可成批买卖的原料，如原油、铜、铁矿石、大豆，藏在每件商品的成本里。</p>
+</div>
+<div class="term-item" data-search="央行购金 各国央行买入黄金增加储备。买入增加需求，是金价的一股力量。">
+  <div class="term-head">
+    <span class="term-name">央行购金</span>
+    <span class="term-tag">第 18 天 · 模块 18-1</span>
+  </div>
+  <p class="term-def">各国央行买入黄金增加储备。买入增加需求，是金价的一股力量。</p>
+</div>
+<div class="term-item" data-search="美元指数 用一篮子货币衡量美元强弱的指数。美元强，美元计价的黄金通常承压。">
+  <div class="term-head">
+    <span class="term-name">美元指数</span>
+    <span class="term-tag">第 18 天 · 模块 18-1</span>
+  </div>
+  <p class="term-def">用一篮子货币衡量美元强弱的指数。美元强，美元计价的黄金通常承压。</p>
+</div>
+<div class="term-item" data-search="实际利率 名义利率减cpi同比。存款利率1.5%、cpi 2.5%，实际利率就是-1%。">
+  <div class="term-head">
+    <span class="term-name">实际利率</span>
+    <span class="term-tag">第 18 天 · 模块 18-1</span>
+  </div>
+  <p class="term-def">名义利率减CPI同比。存款利率1.5%、CPI 2.5%，实际利率就是-1%。</p>
+</div>
+<div class="term-item" data-search="黄金 一种不生利息的贵金属，长期被当作保值和避险工具；价格会涨也会跌。">
+  <div class="term-head">
+    <span class="term-name">黄金</span>
+    <span class="term-tag">第 18 天 · 模块 18-1</span>
+  </div>
+  <p class="term-def">一种不生利息的贵金属，长期被当作保值和避险工具；价格会涨也会跌。</p>
+</div>
+<div class="term-item" data-search="外币资产 以美元、欧元、日元等非人民币计价的存款、债券、股票和基金。">
+  <div class="term-head">
+    <span class="term-name">外币资产</span>
+    <span class="term-tag">第 17 天 · 模块 17-3</span>
+  </div>
+  <p class="term-def">以美元、欧元、日元等非人民币计价的存款、债券、股票和基金。</p>
+</div>
+<div class="term-item" data-search="汇率对冲 用锁价工具提前固定未来汇率，把汇率波动从收益里拿掉，通常有成本。">
+  <div class="term-head">
+    <span class="term-name">汇率对冲</span>
+    <span class="term-tag">第 17 天 · 模块 17-3</span>
+  </div>
+  <p class="term-def">用锁价工具提前固定未来汇率，把汇率波动从收益里拿掉，通常有成本。</p>
+</div>
+<div class="term-item" data-search="汇兑损益 汇率变化让外币资产折成人民币时多出或少掉的那部分钱。">
+  <div class="term-head">
+    <span class="term-name">汇兑损益</span>
+    <span class="term-tag">第 17 天 · 模块 17-3</span>
+  </div>
+  <p class="term-def">汇率变化让外币资产折成人民币时多出或少掉的那部分钱。</p>
+</div>
+<div class="term-item" data-search="跨境etf 在境内交易所用人民币买卖、跟踪境外市场指数的基金，价格可能偏离净值。">
+  <div class="term-head">
+    <span class="term-name">跨境ETF</span>
+    <span class="term-tag">第 17 天 · 模块 17-3</span>
+  </div>
+  <p class="term-def">在境内交易所用人民币买卖、跟踪境外市场指数的基金，价格可能偏离净值。</p>
+</div>
+<div class="term-item" data-search="汇率风险 换了别国货币，汇率一变动，利息收益可能被吃掉，甚至倒亏本金。">
+  <div class="term-head">
+    <span class="term-name">汇率风险</span>
+    <span class="term-tag">第 17 天 · 模块 17-2</span>
+  </div>
+  <p class="term-def">换了别国货币，汇率一变动，利息收益可能被吃掉，甚至倒亏本金。</p>
+</div>
+<div class="term-item" data-search="外汇储备 央行手里的外币资产，像国家的应急备用金，用来稳汇率、付进口和还外债。">
+  <div class="term-head">
+    <span class="term-name">外汇储备</span>
+    <span class="term-tag">第 17 天 · 模块 17-2</span>
+  </div>
+  <p class="term-def">央行手里的外币资产，像国家的应急备用金，用来稳汇率、付进口和还外债。</p>
+</div>
+<div class="term-item" data-search="利率平价 两国利率的差，会被市场对汇率的预期抹平；高息货币通常被预期走弱。">
+  <div class="term-head">
+    <span class="term-name">利率平价</span>
+    <span class="term-tag">第 17 天 · 模块 17-2</span>
+  </div>
+  <p class="term-def">两国利率的差，会被市场对汇率的预期抹平；高息货币通常被预期走弱。</p>
+</div>
+<div class="term-item" data-search="购买力平价 同一篮子商品在两国的售价之比就是理论汇率；长期看，两国物价涨幅差决定汇率走向。">
+  <div class="term-head">
+    <span class="term-name">购买力平价</span>
+    <span class="term-tag">第 17 天 · 模块 17-2</span>
+  </div>
+  <p class="term-def">同一篮子商品在两国的售价之比就是理论汇率；长期看，两国物价涨幅差决定汇率走向。</p>
+</div>
+<div class="term-item" data-search="间接标价法 用外币给 1 单位本币标价，写成“1 元人民币 ≈ 0.138 美元”">
+  <div class="term-head">
+    <span class="term-name">间接标价法</span>
+    <span class="term-tag">第 17 天 · 模块 17-1</span>
+  </div>
+  <p class="term-def">用外币给 1 单位本币标价，写成“1 元人民币 ≈ 0.138 美元”</p>
+</div>
+<div class="term-item" data-search="直接标价法 用本币给 1 单位外币标价，写成“1 美元 = 7.24 元人民币”">
+  <div class="term-head">
+    <span class="term-name">直接标价法</span>
+    <span class="term-tag">第 17 天 · 模块 17-1</span>
+  </div>
+  <p class="term-def">用本币给 1 单位外币标价，写成“1 美元 = 7.24 元人民币”</p>
+</div>
+<div class="term-item" data-search="外汇 你手里所有不是人民币的外国钱，包括外币现金和外币存款等">
+  <div class="term-head">
+    <span class="term-name">外汇</span>
+    <span class="term-tag">第 17 天 · 模块 17-1</span>
+  </div>
+  <p class="term-def">你手里所有不是人民币的外国钱，包括外币现金和外币存款等</p>
+</div>
+<div class="term-item" data-search="汇率 一种货币换成另一种货币的数量比例，像跷跷板，一头动另一头跟着动">
+  <div class="term-head">
+    <span class="term-name">汇率</span>
+    <span class="term-tag">第 17 天 · 模块 17-1</span>
+  </div>
+  <p class="term-def">一种货币换成另一种货币的数量比例，像跷跷板，一头动另一头跟着动</p>
+</div>
+<div class="term-item" data-search="资本化率 noi除以资产价格，衡量一座资产每年能产出多少经营收益。">
+  <div class="term-head">
+    <span class="term-name">资本化率</span>
+    <span class="term-tag">第 16 天 · 模块 16-3</span>
+  </div>
+  <p class="term-def">NOI除以资产价格，衡量一座资产每年能产出多少经营收益。</p>
+</div>
+<div class="term-item" data-search="净运营收入noi 一年租金和收费减去保安、保洁、维修、管理等必要成本，剩下的经营现金。">
+  <div class="term-head">
+    <span class="term-name">净运营收入NOI</span>
+    <span class="term-tag">第 16 天 · 模块 16-3</span>
+  </div>
+  <p class="term-def">一年租金和收费减去保安、保洁、维修、管理等必要成本，剩下的经营现金。</p>
+</div>
+<div class="term-item" data-search="底层资产 基金真正买下的那栋楼、那片仓库或那条高速，收入靠它产生。">
+  <div class="term-head">
+    <span class="term-name">底层资产</span>
+    <span class="term-tag">第 16 天 · 模块 16-3</span>
+  </div>
+  <p class="term-def">基金真正买下的那栋楼、那片仓库或那条高速，收入靠它产生。</p>
+</div>
+<div class="term-item" data-search="公募reits 大家一起把钱交给一只基金，买下能收租金或收费的资产，再把经营现金分给份额持有人。">
+  <div class="term-head">
+    <span class="term-name">公募REITs</span>
+    <span class="term-tag">第 16 天 · 模块 16-3</span>
+  </div>
+  <p class="term-def">大家一起把钱交给一只基金，买下能收租金或收费的资产，再把经营现金分给份额持有人。</p>
+</div>
+<div class="term-item" data-search="保交楼 楼盘停工后，政府推动把已经卖出却没交付的房子盖完、交到买房人手里。">
+  <div class="term-head">
+    <span class="term-name">保交楼</span>
+    <span class="term-tag">第 16 天 · 模块 16-2</span>
+  </div>
+  <p class="term-def">楼盘停工后，政府推动把已经卖出却没交付的房子盖完、交到买房人手里。</p>
+</div>
+<div class="term-item" data-search="商品房预售 楼没盖完，买房人先把钱付给开发商，开发商拿这笔钱往后盖楼。">
+  <div class="term-head">
+    <span class="term-name">商品房预售</span>
+    <span class="term-tag">第 16 天 · 模块 16-2</span>
+  </div>
+  <p class="term-def">楼没盖完，买房人先把钱付给开发商，开发商拿这笔钱往后盖楼。</p>
+</div>
+<div class="term-item" data-search="土地财政 地方政府把土地卖给开发商，用这笔钱撑起修路、公交、学校的开支。">
+  <div class="term-head">
+    <span class="term-name">土地财政</span>
+    <span class="term-tag">第 16 天 · 模块 16-2</span>
+  </div>
+  <p class="term-def">地方政府把土地卖给开发商，用这笔钱撑起修路、公交、学校的开支。</p>
+</div>
+<div class="term-item" data-search="房地产周期 一座城的房价、地价、卖房数量像四季起落，走完一轮常要十年以上。">
+  <div class="term-head">
+    <span class="term-name">房地产周期</span>
+    <span class="term-tag">第 16 天 · 模块 16-2</span>
+  </div>
+  <p class="term-def">一座城的房价、地价、卖房数量像四季起落，走完一轮常要十年以上。</p>
+</div>
+<div class="term-item" data-search="等额本金 每月还的本金相同；月供先高后低，总利息更少，前期压力更大。">
+  <div class="term-head">
+    <span class="term-name">等额本金</span>
+    <span class="term-tag">第 16 天 · 模块 16-1</span>
+  </div>
+  <p class="term-def">每月还的本金相同；月供先高后低，总利息更少，前期压力更大。</p>
+</div>
+<div class="term-item" data-search="等额本息 每月还款额固定；先期利息多、本金少，前期压力小、总利息较高。">
+  <div class="term-head">
+    <span class="term-name">等额本息</span>
+    <span class="term-tag">第 16 天 · 模块 16-1</span>
+  </div>
+  <p class="term-def">每月还款额固定；先期利息多、本金少，前期压力小、总利息较高。</p>
+</div>
+<div class="term-item" data-search="租售比 一年租金除以房子总价；看不买房只靠租金收钱，多久回本。">
+  <div class="term-head">
+    <span class="term-name">租售比</span>
+    <span class="term-tag">第 16 天 · 模块 16-1</span>
+  </div>
+  <p class="term-def">一年租金除以房子总价；看不买房只靠租金收钱，多久回本。</p>
+</div>
+<div class="term-item" data-search="房价收入比 房子总价除以家庭一年收入；数值越高，说明房价相对收入越贵。">
+  <div class="term-head">
+    <span class="term-name">房价收入比</span>
+    <span class="term-tag">第 16 天 · 模块 16-1</span>
+  </div>
+  <p class="term-def">房子总价除以家庭一年收入；数值越高，说明房价相对收入越贵。</p>
+</div>
+<div class="term-item" data-search="资本开支 买设备、盖厂房、修门店等长期使用资产花的钱，先花钱后见效。">
+  <div class="term-head">
+    <span class="term-name">资本开支</span>
+    <span class="term-tag">第 15 天 · 模块 15-3</span>
+  </div>
+  <p class="term-def">买设备、盖厂房、修门店等长期使用资产花的钱，先花钱后见效。</p>
+</div>
+<div class="term-item" data-search="净现比 经营活动现金流净额÷净利润，看每1元账面利润背后有多少经营现金。">
+  <div class="term-head">
+    <span class="term-name">净现比</span>
+    <span class="term-tag">第 15 天 · 模块 15-3</span>
+  </div>
+  <p class="term-def">经营活动现金流净额÷净利润，看每1元账面利润背后有多少经营现金。</p>
+</div>
+<div class="term-item" data-search="收现比 销售收到的现金÷营业收入，看每1元收入收回多少现金，长期接近1较健康。">
+  <div class="term-head">
+    <span class="term-name">收现比</span>
+    <span class="term-tag">第 15 天 · 模块 15-3</span>
+  </div>
+  <p class="term-def">销售收到的现金÷营业收入，看每1元收入收回多少现金，长期接近1较健康。</p>
+</div>
+<div class="term-item" data-search="经营活动现金流净额 日常做生意收进来的现金减去日常付出去的现金，正数造血，负数烧钱。">
+  <div class="term-head">
+    <span class="term-name">经营活动现金流净额</span>
+    <span class="term-tag">第 15 天 · 模块 15-3</span>
+  </div>
+  <p class="term-def">日常做生意收进来的现金减去日常付出去的现金，正数造血，负数烧钱。</p>
+</div>
+<div class="term-item" data-search="资产负债率 总负债 ÷ 总资产，公司每 100 元家当有多少是借来的">
+  <div class="term-head">
+    <span class="term-name">资产负债率</span>
+    <span class="term-tag">第 15 天 · 模块 15-2</span>
+  </div>
+  <p class="term-def">总负债 ÷ 总资产，公司每 100 元家当有多少是借来的</p>
+</div>
+<div class="term-item" data-search="商誉 收购别家公司时，多付的那部分钱，为招牌、技术、订单预付的押金">
+  <div class="term-head">
+    <span class="term-name">商誉</span>
+    <span class="term-tag">第 15 天 · 模块 15-2</span>
+  </div>
+  <p class="term-def">收购别家公司时，多付的那部分钱，为招牌、技术、订单预付的押金</p>
+</div>
+<div class="term-item" data-search="存货 仓库里还没卖掉的货或没用完的原料，能换钱但占着钱">
+  <div class="term-head">
+    <span class="term-name">存货</span>
+    <span class="term-tag">第 15 天 · 模块 15-2</span>
+  </div>
+  <p class="term-def">仓库里还没卖掉的货或没用完的原料，能换钱但占着钱</p>
+</div>
+<div class="term-item" data-search="应收账款 货发出了、钱还没到账，账本上记的“别人欠我”">
+  <div class="term-head">
+    <span class="term-name">应收账款</span>
+    <span class="term-tag">第 15 天 · 模块 15-2</span>
+  </div>
+  <p class="term-def">货发出了、钱还没到账，账本上记的“别人欠我”</p>
+</div>
+<div class="term-item" data-search="期间费用 房租、工资、广告、办公等维持公司日常运转的开销，不跟某一次卖货挂钩。">
+  <div class="term-head">
+    <span class="term-name">期间费用</span>
+    <span class="term-tag">第 15 天 · 模块 15-1</span>
+  </div>
+  <p class="term-def">房租、工资、广告、办公等维持公司日常运转的开销，不跟某一次卖货挂钩。</p>
+</div>
+<div class="term-item" data-search="毛利率 每收进 100 元，扣掉直接成本后还剩多少元，用百分比表示。">
+  <div class="term-head">
+    <span class="term-name">毛利率</span>
+    <span class="term-tag">第 15 天 · 模块 15-1</span>
+  </div>
+  <p class="term-def">每收进 100 元，扣掉直接成本后还剩多少元，用百分比表示。</p>
+</div>
+<div class="term-item" data-search="营业成本 把货做出来、卖出去直接花掉的钱，比如原料、电、流水线工人工资。">
+  <div class="term-head">
+    <span class="term-name">营业成本</span>
+    <span class="term-tag">第 15 天 · 模块 15-1</span>
+  </div>
+  <p class="term-def">把货做出来、卖出去直接花掉的钱，比如原料、电、流水线工人工资。</p>
+</div>
+<div class="term-item" data-search="营业收入 公司卖东西、做服务总共收进来的钱，还没扣任何成本。">
+  <div class="term-head">
+    <span class="term-name">营业收入</span>
+    <span class="term-tag">第 15 天 · 模块 15-1</span>
+  </div>
+  <p class="term-def">公司卖东西、做服务总共收进来的钱，还没扣任何成本。</p>
+</div>
+<div class="term-item" data-search="处置效应 赚钱的急着卖，亏钱的舍不得卖。">
+  <div class="term-head">
+    <span class="term-name">处置效应</span>
+    <span class="term-tag">第 14 天 · 模块 14-3</span>
+  </div>
+  <p class="term-def">赚钱的急着卖，亏钱的舍不得卖。</p>
+</div>
+<div class="term-item" data-search="锚定效应 脑子里记住一个高价，之后都拿它当“便宜”的标准。">
+  <div class="term-head">
+    <span class="term-name">锚定效应</span>
+    <span class="term-tag">第 14 天 · 模块 14-3</span>
+  </div>
+  <p class="term-def">脑子里记住一个高价，之后都拿它当“便宜”的标准。</p>
+</div>
+<div class="term-item" data-search="损失厌恶 亏100元的痛，要赚200元才抵得回，人对亏更敏感。">
+  <div class="term-head">
+    <span class="term-name">损失厌恶</span>
+    <span class="term-tag">第 14 天 · 模块 14-3</span>
+  </div>
+  <p class="term-def">亏100元的痛，要赚200元才抵得回，人对亏更敏感。</p>
+</div>
+<div class="term-item" data-search="沉没成本 已经花掉、收不回来的钱，做决定时不该再算它。">
+  <div class="term-head">
+    <span class="term-name">沉没成本</span>
+    <span class="term-tag">第 14 天 · 模块 14-3</span>
+  </div>
+  <p class="term-def">已经花掉、收不回来的钱，做决定时不该再算它。</p>
+</div>
+<div class="term-item" data-search="动态再平衡 事先定好股债比例，行情把比例推偏后，定期卖高买低调回目标。">
+  <div class="term-head">
+    <span class="term-name">动态再平衡</span>
+    <span class="term-tag">第 14 天 · 模块 14-3</span>
+  </div>
+  <p class="term-def">事先定好股债比例，行情把比例推偏后，定期卖高买低调回目标。</p>
+</div>
+<div class="term-item" data-search="目标止盈 定投开始前先定一个收益率目标，达到就卖出落袋，避免收益坐过山车。">
+  <div class="term-head">
+    <span class="term-name">目标止盈</span>
+    <span class="term-tag">第 14 天 · 模块 14-2</span>
+  </div>
+  <p class="term-def">定投开始前先定一个收益率目标，达到就卖出落袋，避免收益坐过山车。</p>
+</div>
+<div class="term-item" data-search="钝化效应 定投越久，新投入的钱占总资金比例越小，对平均成本的拉低越来越弱。">
+  <div class="term-head">
+    <span class="term-name">钝化效应</span>
+    <span class="term-tag">第 14 天 · 模块 14-2</span>
+  </div>
+  <p class="term-def">定投越久，新投入的钱占总资金比例越小，对平均成本的拉低越来越弱。</p>
+</div>
+<div class="term-item" data-search="微笑曲线 净值先跌后涨形成一张笑脸，定投在左半边便宜攒份额，右半边收获。">
+  <div class="term-head">
+    <span class="term-name">微笑曲线</span>
+    <span class="term-tag">第 14 天 · 模块 14-2</span>
+  </div>
+  <p class="term-def">净值先跌后涨形成一张笑脸，定投在左半边便宜攒份额，右半边收获。</p>
+</div>
+<div class="term-item" data-search="基金定投 每隔固定时间、投入固定金额买同一只基金，不猜高低点，机械执行。">
+  <div class="term-head">
+    <span class="term-name">基金定投</span>
+    <span class="term-tag">第 14 天 · 模块 14-2</span>
+  </div>
+  <p class="term-def">每隔固定时间、投入固定金额买同一只基金，不猜高低点，机械执行。</p>
+</div>
+<div class="term-item" data-search="风险平价初识 让每类资产给组合添的波动差不多，股票波动大就少放，债券波动小就多放。">
+  <div class="term-head">
+    <span class="term-name">风险平价初识</span>
+    <span class="term-tag">第 14 天 · 模块 14-1</span>
+  </div>
+  <p class="term-def">让每类资产给组合添的波动差不多，股票波动大就少放，债券波动小就多放。</p>
+</div>
+<div class="term-item" data-search="股债平衡 股票和债券按目标比例搭配，定期再平衡，涨多卖一点、跌多买一点。">
+  <div class="term-head">
+    <span class="term-name">股债平衡</span>
+    <span class="term-tag">第 14 天 · 模块 14-1</span>
+  </div>
+  <p class="term-def">股票和债券按目标比例搭配，定期再平衡，涨多卖一点、跌多买一点。</p>
+</div>
+<div class="term-item" data-search="相关性 两个资产同涨同跌的程度，+1 同步，0 无关，-1 反向，且会变化。">
+  <div class="term-head">
+    <span class="term-name">相关性</span>
+    <span class="term-tag">第 14 天 · 模块 14-1</span>
+  </div>
+  <p class="term-def">两个资产同涨同跌的程度，+1 同步，0 无关，-1 反向，且会变化。</p>
+</div>
+<div class="term-item" data-search="资产配置 先把钱分到股票、债券、存款等篮子并定好比例，再选具体产品。">
+  <div class="term-head">
+    <span class="term-name">资产配置</span>
+    <span class="term-tag">第 14 天 · 模块 14-1</span>
+  </div>
+  <p class="term-def">先把钱分到股票、债券、存款等篮子并定好比例，再选具体产品。</p>
+</div>
+<div class="term-item" data-search="估值陷阱 市盈率看着低，但净利润要下滑，低市盈率很快变高，便宜变成贵。">
+  <div class="term-head">
+    <span class="term-name">估值陷阱</span>
+    <span class="term-tag">第 13 天 · 模块 13-3</span>
+  </div>
+  <p class="term-def">市盈率看着低，但净利润要下滑，低市盈率很快变高，便宜变成贵。</p>
+</div>
+<div class="term-item" data-search="股债利差erp 股票盈利收益率减国债到期收益率，数值越大，股票相对债券越便宜。">
+  <div class="term-head">
+    <span class="term-name">股债利差ERP</span>
+    <span class="term-tag">第 13 天 · 模块 13-3</span>
+  </div>
+  <p class="term-def">股票盈利收益率减国债到期收益率，数值越大，股票相对债券越便宜。</p>
+</div>
+<div class="term-item" data-search="低估与高估 拿价格和利润、利率、历史水平比，便宜叫低估，贵叫高估。">
+  <div class="term-head">
+    <span class="term-name">低估与高估</span>
+    <span class="term-tag">第 13 天 · 模块 13-3</span>
+  </div>
+  <p class="term-def">拿价格和利润、利率、历史水平比，便宜叫低估，贵叫高估。</p>
+</div>
+<div class="term-item" data-search="历史估值分位 把今天的市盈率放进过去多年里排队，看它排在便宜到贵的第几成。">
+  <div class="term-head">
+    <span class="term-name">历史估值分位</span>
+    <span class="term-tag">第 13 天 · 模块 13-3</span>
+  </div>
+  <p class="term-def">把今天的市盈率放进过去多年里排队，看它排在便宜到贵的第几成。</p>
+</div>
+<div class="term-item" data-search="净资产收益率roe 净利润除以净资产，衡量每100元股东的钱一年能赚多少。">
+  <div class="term-head">
+    <span class="term-name">净资产收益率ROE</span>
+    <span class="term-tag">第 13 天 · 模块 13-2</span>
+  </div>
+  <p class="term-def">净利润除以净资产，衡量每100元股东的钱一年能赚多少。</p>
+</div>
+<div class="term-item" data-search="股息率 一年每股现金分红除以每股价格，衡量花100元一年能拿多少现金分红。">
+  <div class="term-head">
+    <span class="term-name">股息率</span>
+    <span class="term-tag">第 13 天 · 模块 13-2</span>
+  </div>
+  <p class="term-def">一年每股现金分红除以每股价格，衡量花100元一年能拿多少现金分红。</p>
+</div>
+<div class="term-item" data-search="市净率pb 每股价格除以每股净资产，衡量你花几元买1元账面净资产。">
+  <div class="term-head">
+    <span class="term-name">市净率PB</span>
+    <span class="term-tag">第 13 天 · 模块 13-2</span>
+  </div>
+  <p class="term-def">每股价格除以每股净资产，衡量你花几元买1元账面净资产。</p>
+</div>
+<div class="term-item" data-search="盈利增速 今年净利润比去年多百分之几，是消化高市盈率的发动机。">
+  <div class="term-head">
+    <span class="term-name">盈利增速</span>
+    <span class="term-tag">第 13 天 · 模块 13-1</span>
+  </div>
+  <p class="term-def">今年净利润比去年多百分之几，是消化高市盈率的发动机。</p>
+</div>
+<div class="term-item" data-search="滚动市盈率ttm 分母换成最近四个季度的净利润，每过一个季度滚动更新一次。">
+  <div class="term-head">
+    <span class="term-name">滚动市盈率TTM</span>
+    <span class="term-tag">第 13 天 · 模块 13-1</span>
+  </div>
+  <p class="term-def">分母换成最近四个季度的净利润，每过一个季度滚动更新一次。</p>
+</div>
+<div class="term-item" data-search="市盈率pe 市值除以净利润，几倍就代表按当前利润几年回本。">
+  <div class="term-head">
+    <span class="term-name">市盈率PE</span>
+    <span class="term-tag">第 13 天 · 模块 13-1</span>
+  </div>
+  <p class="term-def">市值除以净利润，几倍就代表按当前利润几年回本。</p>
+</div>
+<div class="term-item" data-search="估值 给一家公司估价，判断它值多少钱，不是它现在卖多少钱。">
+  <div class="term-head">
+    <span class="term-name">估值</span>
+    <span class="term-tag">第 13 天 · 模块 13-1</span>
+  </div>
+  <p class="term-def">给一家公司估价，判断它值多少钱，不是它现在卖多少钱。</p>
+</div>
+<div class="term-item" data-search="股票仓位 基金总资产中投向股票的比例，仓位越高跟股市绑得越紧，涨跌被放大。">
+  <div class="term-head">
+    <span class="term-name">股票仓位</span>
+    <span class="term-tag">第 12 天 · 模块 12-3</span>
+  </div>
+  <p class="term-def">基金总资产中投向股票的比例，仓位越高跟股市绑得越紧，涨跌被放大。</p>
+</div>
+<div class="term-item" data-search="持仓集中度 前十大重仓股合计占基金资产的比例，越高说明鸡蛋越集中在少数篮子里。">
+  <div class="term-head">
+    <span class="term-name">持仓集中度</span>
+    <span class="term-tag">第 12 天 · 模块 12-3</span>
+  </div>
+  <p class="term-def">前十大重仓股合计占基金资产的比例，越高说明鸡蛋越集中在少数篮子里。</p>
+</div>
+<div class="term-item" data-search="前十大重仓股 季报强制披露的、占基金资产比例最大的十只股票，通常决定基金大半涨跌。">
+  <div class="term-head">
+    <span class="term-name">前十大重仓股</span>
+    <span class="term-tag">第 12 天 · 模块 12-3</span>
+  </div>
+  <p class="term-def">季报强制披露的、占基金资产比例最大的十只股票，通常决定基金大半涨跌。</p>
+</div>
+<div class="term-item" data-search="基金季报 公募基金每三个月必须公开的定期报告，写明规模、持仓、仓位和基金经理操作说明。">
+  <div class="term-head">
+    <span class="term-name">基金季报</span>
+    <span class="term-tag">第 12 天 · 模块 12-3</span>
+  </div>
+  <p class="term-def">公募基金每三个月必须公开的定期报告，写明规模、持仓、仓位和基金经理操作说明。</p>
+</div>
+<div class="term-item" data-search="回撤修复期 从最低点涨回上一个最高点花的时间，越长越熬人。">
+  <div class="term-head">
+    <span class="term-name">回撤修复期</span>
+    <span class="term-tag">第 12 天 · 模块 12-2</span>
+  </div>
+  <p class="term-def">从最低点涨回上一个最高点花的时间，越长越熬人。</p>
+</div>
+<div class="term-item" data-search="卡玛比率 年化收益率除以最大回撤，衡量挨最狠一刀能换多少肉。">
+  <div class="term-head">
+    <span class="term-name">卡玛比率</span>
+    <span class="term-tag">第 12 天 · 模块 12-2</span>
+  </div>
+  <p class="term-def">年化收益率除以最大回撤，衡量挨最狠一刀能换多少肉。</p>
+</div>
+<div class="term-item" data-search="夏普比率 每承担 1 份波动，换来多少超出无风险利率的收益。">
+  <div class="term-head">
+    <span class="term-name">夏普比率</span>
+    <span class="term-tag">第 12 天 · 模块 12-2</span>
+  </div>
+  <p class="term-def">每承担 1 份波动，换来多少超出无风险利率的收益。</p>
+</div>
+<div class="term-item" data-search="年化波动率 把每月涨跌的平均抖动幅度折算成一整年，数字越大车越颠。">
+  <div class="term-head">
+    <span class="term-name">年化波动率</span>
+    <span class="term-tag">第 12 天 · 模块 12-2</span>
+  </div>
+  <p class="term-def">把每月涨跌的平均抖动幅度折算成一整年，数字越大车越颠。</p>
+</div>
+<div class="term-item" data-search="业绩比较基准 基金合同写好的及格线，通常由几条指数收益率按比例相加组成。">
+  <div class="term-head">
+    <span class="term-name">业绩比较基准</span>
+    <span class="term-tag">第 12 天 · 模块 12-1</span>
+  </div>
+  <p class="term-def">基金合同写好的及格线，通常由几条指数收益率按比例相加组成。</p>
+</div>
+<div class="term-item" data-search="任职回报 某位基金经理任期内基金涨跌多少，只算他任内，离任后与他无关。">
+  <div class="term-head">
+    <span class="term-name">任职回报</span>
+    <span class="term-tag">第 12 天 · 模块 12-1</span>
+  </div>
+  <p class="term-def">某位基金经理任期内基金涨跌多少，只算他任内，离任后与他无关。</p>
+</div>
+<div class="term-item" data-search="复权单位净值 假设每次分红都按当天净值再买入份额，算出的净值，看长期真实收益。">
+  <div class="term-head">
+    <span class="term-name">复权单位净值</span>
+    <span class="term-tag">第 12 天 · 模块 12-1</span>
+  </div>
+  <p class="term-def">假设每次分红都按当天净值再买入份额，算出的净值，看长期真实收益。</p>
+</div>
+<div class="term-item" data-search="累计净值 单位净值加上成立以来每份累计分红，记录历史总成绩，卖出仍按单位净值。">
+  <div class="term-head">
+    <span class="term-name">累计净值</span>
+    <span class="term-tag">第 12 天 · 模块 12-1</span>
+  </div>
+  <p class="term-def">单位净值加上成立以来每份累计分红，记录历史总成绩，卖出仍按单位净值。</p>
+</div>
+<div class="term-item" data-search="规模魔咒 钱太多反而难管，大基金买不进小公司、跌的时候也卖不掉，管理费却跟着规模一路涨。">
+  <div class="term-head">
+    <span class="term-name">规模魔咒</span>
+    <span class="term-tag">第 11 天 · 模块 11-3</span>
+  </div>
+  <p class="term-def">钱太多反而难管，大基金买不进小公司、跌的时候也卖不掉，管理费却跟着规模一路涨。</p>
+</div>
+<div class="term-item" data-search="风格漂移 合同写买消费，实际买新能源；名字没变，里面的东西换了，你拿到的风险也跟着换了。">
+  <div class="term-head">
+    <span class="term-name">风格漂移</span>
+    <span class="term-tag">第 11 天 · 模块 11-3</span>
+  </div>
+  <p class="term-def">合同写买消费，实际买新能源；名字没变，里面的东西换了，你拿到的风险也跟着换了。</p>
+</div>
+<div class="term-item" data-search="均值回归 特别好和特别差的年份都会被时间拉回平均水平，但拉回的是基金的均值，不是你的成本价。">
+  <div class="term-head">
+    <span class="term-name">均值回归</span>
+    <span class="term-tag">第 11 天 · 模块 11-3</span>
+  </div>
+  <p class="term-def">特别好和特别差的年份都会被时间拉回平均水平，但拉回的是基金的均值，不是你的成本价。</p>
+</div>
+<div class="term-item" data-search="冠军魔咒 年度排第一的基金，接下来一两年常常跑不动，因为排行榜把最多的钱吸引到最热的那一天。">
+  <div class="term-head">
+    <span class="term-name">冠军魔咒</span>
+    <span class="term-tag">第 11 天 · 模块 11-3</span>
+  </div>
+  <p class="term-def">年度排第一的基金，接下来一两年常常跑不动，因为排行榜把最多的钱吸引到最热的那一天。</p>
+</div>
+<div class="term-item" data-search="惩罚性赎回费 持有不满 7 天就卖，收 1.5% 赎回费，且这笔钱全归基金资产。">
+  <div class="term-head">
+    <span class="term-name">惩罚性赎回费</span>
+    <span class="term-tag">第 11 天 · 模块 11-2</span>
+  </div>
+  <p class="term-def">持有不满 7 天就卖，收 1.5% 赎回费，且这笔钱全归基金资产。</p>
+</div>
+<div class="term-item" data-search="a类份额与c类份额 基金的不同收费份额：a类收申购费、不计销售服务费，c类免申购费但按年收销售服务费。">
+  <div class="term-head">
+    <span class="term-name">A类份额与C类份额</span>
+    <span class="term-tag">第 11 天 · 模块 11-2</span>
+  </div>
+  <p class="term-def">基金的不同收费份额：A类收申购费、不计销售服务费，C类免申购费但按年收销售服务费。</p>
+</div>
+<div class="term-item" data-search="销售服务费 给卖基金渠道的维护费，只有 c 类收，按年从基金资产里扣。">
+  <div class="term-head">
+    <span class="term-name">销售服务费</span>
+    <span class="term-tag">第 11 天 · 模块 11-2</span>
+  </div>
+  <p class="term-def">给卖基金渠道的维护费，只有 C 类收，按年从基金资产里扣。</p>
+</div>
+<div class="term-item" data-search="托管费 托管银行替你看住这笔钱的保管费，按年收，比例通常在 0.2% 上下。">
+  <div class="term-head">
+    <span class="term-name">托管费</span>
+    <span class="term-tag">第 11 天 · 模块 11-2</span>
+  </div>
+  <p class="term-def">托管银行替你看住这笔钱的保管费，按年收，比例通常在 0.2% 上下。</p>
+</div>
+<div class="term-item" data-search="管理费 基金公司替你管钱收的工钱，按年计，每天从基金资产里悄悄扣。">
+  <div class="term-head">
+    <span class="term-name">管理费</span>
+    <span class="term-tag">第 11 天 · 模块 11-2</span>
+  </div>
+  <p class="term-def">基金公司替你管钱收的工钱，按年计，每天从基金资产里悄悄扣。</p>
+</div>
+<div class="term-item" data-search="价值风格 专买估值低、分红稳的公司，赚便宜价差和分红，牛市常跑输。">
+  <div class="term-head">
+    <span class="term-name">价值风格</span>
+    <span class="term-tag">第 11 天 · 模块 11-1</span>
+  </div>
+  <p class="term-def">专买估值低、分红稳的公司，赚便宜价差和分红，牛市常跑输。</p>
+</div>
+<div class="term-item" data-search="成长风格 专买增速快、估值高的公司，赌未来利润，涨得猛跌得也狠。">
+  <div class="term-head">
+    <span class="term-name">成长风格</span>
+    <span class="term-tag">第 11 天 · 模块 11-1</span>
+  </div>
+  <p class="term-def">专买增速快、估值高的公司，赌未来利润，涨得猛跌得也狠。</p>
+</div>
+<div class="term-item" data-search="偏股混合型 基金合同规定股票仓位约60%～95%的混合基金，股市跌起来躲不掉。">
+  <div class="term-head">
+    <span class="term-name">偏股混合型</span>
+    <span class="term-tag">第 11 天 · 模块 11-1</span>
+  </div>
+  <p class="term-def">基金合同规定股票仓位约60%～95%的混合基金，股市跌起来躲不掉。</p>
+</div>
+<div class="term-item" data-search="主动权益基金 基金经理自己挑股票、决定买卖的基金，主要钱放股票上，费率比指数基金贵。">
+  <div class="term-head">
+    <span class="term-name">主动权益基金</span>
+    <span class="term-tag">第 11 天 · 模块 11-1</span>
+  </div>
+  <p class="term-def">基金经理自己挑股票、决定买卖的基金，主要钱放股票上，费率比指数基金贵。</p>
+</div>
+<div class="term-item" data-search="场内溢价率 场内价格比iopv贵出的百分比；溢价买入等于多付钱，回归时会亏。">
+  <div class="term-head">
+    <span class="term-name">场内溢价率</span>
+    <span class="term-tag">第 10 天 · 模块 10-3</span>
+  </div>
+  <p class="term-def">场内价格比IOPV贵出的百分比；溢价买入等于多付钱，回归时会亏。</p>
+</div>
+<div class="term-item" data-search="iopv参考净值 etf盘中的参考净值，通常每15秒更新，用来判断场内价格贵不贵。">
+  <div class="term-head">
+    <span class="term-name">IOPV参考净值</span>
+    <span class="term-tag">第 10 天 · 模块 10-3</span>
+  </div>
+  <p class="term-def">ETF盘中的参考净值，通常每15秒更新，用来判断场内价格贵不贵。</p>
+</div>
+<div class="term-item" data-search="清盘风险 基金规模太小或买的人太少，触发合同终止，按净值退钱，不是归零。">
+  <div class="term-head">
+    <span class="term-name">清盘风险</span>
+    <span class="term-tag">第 10 天 · 模块 10-3</span>
+  </div>
+  <p class="term-def">基金规模太小或买的人太少，触发合同终止，按净值退钱，不是归零。</p>
+</div>
+<div class="term-item" data-search="跟踪误差 指数涨多少，基金跟出多少，中间偏离的幅度；数字越小跟得越紧。">
+  <div class="term-head">
+    <span class="term-name">跟踪误差</span>
+    <span class="term-tag">第 10 天 · 模块 10-3</span>
+  </div>
+  <p class="term-def">指数涨多少，基金跟出多少，中间偏离的幅度；数字越小跟得越紧。</p>
+</div>
+<div class="term-item" data-search="qdii基金 用人民币买、投资境外市场的基金，受外汇额度限制，额度用完会暂停申购。">
+  <div class="term-head">
+    <span class="term-name">QDII基金</span>
+    <span class="term-tag">第 10 天 · 模块 10-2</span>
+  </div>
+  <p class="term-def">用人民币买、投资境外市场的基金，受外汇额度限制，额度用完会暂停申购。</p>
+</div>
+<div class="term-item" data-search="etf联接基金 场外基金，拿你的钱去买对应的 etf，10 元起买，能自动定投。">
+  <div class="term-head">
+    <span class="term-name">ETF联接基金</span>
+    <span class="term-tag">第 10 天 · 模块 10-2</span>
+  </div>
+  <p class="term-def">场外基金，拿你的钱去买对应的 ETF，10 元起买，能自动定投。</p>
+</div>
+<div class="term-item" data-search="etf 在交易所上市交易的指数基金，份额像股票一样挂牌，买一手 100 份起。">
+  <div class="term-head">
+    <span class="term-name">ETF</span>
+    <span class="term-tag">第 10 天 · 模块 10-2</span>
+  </div>
+  <p class="term-def">在交易所上市交易的指数基金，份额像股票一样挂牌，买一手 100 份起。</p>
+</div>
+<div class="term-item" data-search="场外申赎 不经过交易所，直接向基金公司买和卖，一天一个净值，支付宝和银行 app 都走这条路。">
+  <div class="term-head">
+    <span class="term-name">场外申赎</span>
+    <span class="term-tag">第 10 天 · 模块 10-2</span>
+  </div>
+  <p class="term-def">不经过交易所，直接向基金公司买和卖，一天一个净值，支付宝和银行 App 都走这条路。</p>
+</div>
+<div class="term-item" data-search="场内交易 在证券交易所挂牌买卖，价格由买卖双方报价谈出来，实时变动，要先开股票账户。">
+  <div class="term-head">
+    <span class="term-name">场内交易</span>
+    <span class="term-tag">第 10 天 · 模块 10-2</span>
+  </div>
+  <p class="term-def">在证券交易所挂牌买卖，价格由买卖双方报价谈出来，实时变动，要先开股票账户。</p>
+</div>
+<div class="term-item" data-search="零和博弈 有人赚多少就有人亏多少，钱只在桌面换手，桌子本身不长大。">
+  <div class="term-head">
+    <span class="term-name">零和博弈</span>
+    <span class="term-tag">第 10 天 · 模块 10-1</span>
+  </div>
+  <p class="term-def">有人赚多少就有人亏多少，钱只在桌面换手，桌子本身不长大。</p>
+</div>
+<div class="term-item" data-search="幸存者偏差 只统计活下来的成功者，漏掉消失的失败者，算出的平均被抬高。">
+  <div class="term-head">
+    <span class="term-name">幸存者偏差</span>
+    <span class="term-tag">第 10 天 · 模块 10-1</span>
+  </div>
+  <p class="term-def">只统计活下来的成功者，漏掉消失的失败者，算出的平均被抬高。</p>
+</div>
+<div class="term-item" data-search="指数基金 按指数规则打包一篮子成分股的基金，买一次等于买下全部成分股。">
+  <div class="term-head">
+    <span class="term-name">指数基金</span>
+    <span class="term-tag">第 10 天 · 模块 10-1</span>
+  </div>
+  <p class="term-def">按指数规则打包一篮子成分股的基金，买一次等于买下全部成分股。</p>
+</div>
+<div class="term-item" data-search="被动投资 不选股不择时，照指数清单买下整个市场，只求跟上平均成绩。">
+  <div class="term-head">
+    <span class="term-name">被动投资</span>
+    <span class="term-tag">第 10 天 · 模块 10-1</span>
+  </div>
+  <p class="term-def">不选股不择时，照指数清单买下整个市场，只求跟上平均成绩。</p>
+</div>
+<div class="term-item" data-search="红利低波 在中证红利思路里再挑股价波动小的50只，追求分红和稳当。">
+  <div class="term-head">
+    <span class="term-name">红利低波</span>
+    <span class="term-tag">第 9 天 · 模块 9-3</span>
+  </div>
+  <p class="term-def">在中证红利思路里再挑股价波动小的50只，追求分红和稳当。</p>
+</div>
+<div class="term-item" data-search="中证红利 中证公司编的指数，选沪深100只现金分红多且稳定的公司，分红多的权重高。">
+  <div class="term-head">
+    <span class="term-name">中证红利</span>
+    <span class="term-tag">第 9 天 · 模块 9-3</span>
+  </div>
+  <p class="term-def">中证公司编的指数，选沪深100只现金分红多且稳定的公司，分红多的权重高。</p>
+</div>
+<div class="term-item" data-search="策略指数 先定选股规则再装篮子，比如挑分红多或波动小的公司，不只看市值。">
+  <div class="term-head">
+    <span class="term-name">策略指数</span>
+    <span class="term-tag">第 9 天 · 模块 9-3</span>
+  </div>
+  <p class="term-def">先定选股规则再装篮子，比如挑分红多或波动小的公司，不只看市值。</p>
+</div>
+<div class="term-item" data-search="行业指数 把同一行业的上市公司装进一个篮子，按市值加权，涨跌看行业冷暖。">
+  <div class="term-head">
+    <span class="term-name">行业指数</span>
+    <span class="term-tag">第 9 天 · 模块 9-3</span>
+  </div>
+  <p class="term-def">把同一行业的上市公司装进一个篮子，按市值加权，涨跌看行业冷暖。</p>
+</div>
+<div class="term-item" data-search="纳斯达克100 纳斯达克交易所 100 家最大的非金融公司，科技股为主，波动偏大。">
+  <div class="term-head">
+    <span class="term-name">纳斯达克100</span>
+    <span class="term-tag">第 9 天 · 模块 9-2</span>
+  </div>
+  <p class="term-def">纳斯达克交易所 100 家最大的非金融公司，科技股为主，波动偏大。</p>
+</div>
+<div class="term-item" data-search="标普500 美国市值最大的 500 家上市公司，全球跟踪资金最多的股票指数之一。">
+  <div class="term-head">
+    <span class="term-name">标普500</span>
+    <span class="term-tag">第 9 天 · 模块 9-2</span>
+  </div>
+  <p class="term-def">美国市值最大的 500 家上市公司，全球跟踪资金最多的股票指数之一。</p>
+</div>
+<div class="term-item" data-search="中证500 剔除沪深300 后市值靠前的 500 家公司，量中国中盘股，制造业权重高。">
+  <div class="term-head">
+    <span class="term-name">中证500</span>
+    <span class="term-tag">第 9 天 · 模块 9-2</span>
+  </div>
+  <p class="term-def">剔除沪深300 后市值靠前的 500 家公司，量中国中盘股，制造业权重高。</p>
+</div>
+<div class="term-item" data-search="沪深300 沪深两市市值最大的 300 家公司，按自由流通市值加权，量中国大盘股。">
+  <div class="term-head">
+    <span class="term-name">沪深300</span>
+    <span class="term-tag">第 9 天 · 模块 9-2</span>
+  </div>
+  <p class="term-def">沪深两市市值最大的 300 家公司，按自由流通市值加权，量中国大盘股。</p>
+</div>
+<div class="term-item" data-search="宽基指数 一只篮子装几百只股票，跨行业，用来量整个市场，不押单一赛道。">
+  <div class="term-head">
+    <span class="term-name">宽基指数</span>
+    <span class="term-tag">第 9 天 · 模块 9-2</span>
+  </div>
+  <p class="term-def">一只篮子装几百只股票，跨行业，用来量整个市场，不押单一赛道。</p>
+</div>
+<div class="term-item" data-search="定期调样 指数按固定时间换名单，把掉队的换出去，把达标的换进来。">
+  <div class="term-head">
+    <span class="term-name">定期调样</span>
+    <span class="term-tag">第 9 天 · 模块 9-1</span>
+  </div>
+  <p class="term-def">指数按固定时间换名单，把掉队的换出去，把达标的换进来。</p>
+</div>
+<div class="term-item" data-search="自由流通市值加权 分权重时只算能自由买卖的股份，谁的自由流通市值大，谁分量重。">
+  <div class="term-head">
+    <span class="term-name">自由流通市值加权</span>
+    <span class="term-tag">第 9 天 · 模块 9-1</span>
+  </div>
+  <p class="term-def">分权重时只算能自由买卖的股份，谁的自由流通市值大，谁分量重。</p>
+</div>
+<div class="term-item" data-search="成分股 被指数规则选进篮子的股票，只有它们的涨跌影响这条指数。">
+  <div class="term-head">
+    <span class="term-name">成分股</span>
+    <span class="term-tag">第 9 天 · 模块 9-1</span>
+  </div>
+  <p class="term-def">被指数规则选进篮子的股票，只有它们的涨跌影响这条指数。</p>
+</div>
+<div class="term-item" data-search="股票指数 一张选股规则加一套算法，把一篮子股票的涨跌压成一个数字。">
+  <div class="term-head">
+    <span class="term-name">股票指数</span>
+    <span class="term-tag">第 9 天 · 模块 9-1</span>
+  </div>
+  <p class="term-def">一张选股规则加一套算法，把一篮子股票的涨跌压成一个数字。</p>
+</div>
+<div class="term-item" data-search="换手率 一段时间内成交的股数占可交易总股数的比例，衡量市场折腾程度。">
+  <div class="term-head">
+    <span class="term-name">换手率</span>
+    <span class="term-tag">第 8 天 · 模块 8-3</span>
+  </div>
+  <p class="term-def">一段时间内成交的股数占可交易总股数的比例，衡量市场折腾程度。</p>
+</div>
+<div class="term-item" data-search="过户费 股票改户主时中国结算收的登记费，费率 0.001%，买卖双向都收。">
+  <div class="term-head">
+    <span class="term-name">过户费</span>
+    <span class="term-tag">第 8 天 · 模块 8-3</span>
+  </div>
+  <p class="term-def">股票改户主时中国结算收的登记费，费率 0.001%，买卖双向都收。</p>
+</div>
+<div class="term-item" data-search="印花税 国家在股票卖出时收的税，现行税率 0.05%，买入不收，无法减免。">
+  <div class="term-head">
+    <span class="term-name">印花税</span>
+    <span class="term-tag">第 8 天 · 模块 8-3</span>
+  </div>
+  <p class="term-def">国家在股票卖出时收的税，现行税率 0.05%，买入不收，无法减免。</p>
+</div>
+<div class="term-item" data-search="券商佣金 券商帮你下单收的服务费，按成交额万分之几计，有最低收费，可以谈价。">
+  <div class="term-head">
+    <span class="term-name">券商佣金</span>
+    <span class="term-tag">第 8 天 · 模块 8-3</span>
+  </div>
+  <p class="term-def">券商帮你下单收的服务费，按成交额万分之几计，有最低收费，可以谈价。</p>
+</div>
+<div class="term-item" data-search="集合竞价 开盘前9:15到9:25集中报单，按成交量最大的价格定开盘价，9:25后正常交易。">
+  <div class="term-head">
+    <span class="term-name">集合竞价</span>
+    <span class="term-tag">第 8 天 · 模块 8-2</span>
+  </div>
+  <p class="term-def">开盘前9:15到9:25集中报单，按成交量最大的价格定开盘价，9:25后正常交易。</p>
+</div>
+<div class="term-item" data-search="涨跌停限制 交易所给单只股票设当日价格护栏，主板一般前收盘上下10%，创业板科创板一般20%。">
+  <div class="term-head">
+    <span class="term-name">涨跌停限制</span>
+    <span class="term-tag">第 8 天 · 模块 8-2</span>
+  </div>
+  <p class="term-def">交易所给单只股票设当日价格护栏，主板一般前收盘上下10%，创业板科创板一般20%。</p>
+</div>
+<div class="term-item" data-search="t+1制度 今天买的股票下一个交易日才能卖；卖股钱当天可买股，转银行卡通常等下一交易日。">
+  <div class="term-head">
+    <span class="term-name">T+1制度</span>
+    <span class="term-tag">第 8 天 · 模块 8-2</span>
+  </div>
+  <p class="term-def">今天买的股票下一个交易日才能卖；卖股钱当天可买股，转银行卡通常等下一交易日。</p>
+</div>
+<div class="term-item" data-search="一手 a股买入的最小单位，1手=100股；10元股票1手1000元。">
+  <div class="term-head">
+    <span class="term-name">一手</span>
+    <span class="term-tag">第 8 天 · 模块 8-2</span>
+  </div>
+  <p class="term-def">A股买入的最小单位，1手=100股；10元股票1手1000元。</p>
+</div>
+<div class="term-item" data-search="券商 替你开证券账户、接买卖单并送到交易所的证券公司，靠佣金赚钱。">
+  <div class="term-head">
+    <span class="term-name">券商</span>
+    <span class="term-tag">第 8 天 · 模块 8-2</span>
+  </div>
+  <p class="term-def">替你开证券账户、接买卖单并送到交易所的证券公司，靠佣金赚钱。</p>
+</div>
+<div class="term-item" data-search="港股通 内地账户买港股的通道，2014 年开通，日均资产 50 万元才有资格。">
+  <div class="term-head">
+    <span class="term-name">港股通</span>
+    <span class="term-tag">第 8 天 · 模块 8-1</span>
+  </div>
+  <p class="term-def">内地账户买港股的通道，2014 年开通，日均资产 50 万元才有资格。</p>
+</div>
+<div class="term-item" data-search="科创板 上交所专为硬科技公司开的一层，2019 年开市，允许未盈利上市，涨跌幅 20%。">
+  <div class="term-head">
+    <span class="term-name">科创板</span>
+    <span class="term-tag">第 8 天 · 模块 8-1</span>
+  </div>
+  <p class="term-def">上交所专为硬科技公司开的一层，2019 年开市，允许未盈利上市，涨跌幅 20%。</p>
+</div>
+<div class="term-item" data-search="创业板 深交所专为成长型公司开的一层，2009 年开市，门槛低于主板，波动更大。">
+  <div class="term-head">
+    <span class="term-name">创业板</span>
+    <span class="term-tag">第 8 天 · 模块 8-1</span>
+  </div>
+  <p class="term-def">深交所专为成长型公司开的一层，2009 年开市，门槛低于主板，波动更大。</p>
+</div>
+<div class="term-item" data-search="主板 交易所里门槛最高、公司最成熟的一层，查净利润、查营收、查股本。">
+  <div class="term-head">
+    <span class="term-name">主板</span>
+    <span class="term-tag">第 8 天 · 模块 8-1</span>
+  </div>
+  <p class="term-def">交易所里门槛最高、公司最成熟的一层，查净利润、查营收、查股本。</p>
+</div>
+<div class="term-item" data-search="深交所 深圳证券交易所，1990 年开业，中小企业多，下面设有创业板。">
+  <div class="term-head">
+    <span class="term-name">深交所</span>
+    <span class="term-tag">第 8 天 · 模块 8-1</span>
+  </div>
+  <p class="term-def">深圳证券交易所，1990 年开业，中小企业多，下面设有创业板。</p>
+</div>
+<div class="term-item" data-search="上交所 上海证券交易所，1990 年开业，大国企、银行、科创板公司挂牌的地方。">
+  <div class="term-head">
+    <span class="term-name">上交所</span>
+    <span class="term-tag">第 8 天 · 模块 8-1</span>
+  </div>
+  <p class="term-def">上海证券交易所，1990 年开业，大国企、银行、科创板公司挂牌的地方。</p>
+</div>
+<div class="term-item" data-search="保险保障 不赚钱，花小钱挡大损失，防止一场病把其他三笔钱全部推倒。">
+  <div class="term-head">
+    <span class="term-name">保险保障</span>
+    <span class="term-tag">第 7 天 · 模块 7-3</span>
+  </div>
+  <p class="term-def">不赚钱，花小钱挡大损失，防止一场病把其他三笔钱全部推倒。</p>
+</div>
+<div class="term-item" data-search="长期投资 管五年以上才用的钱，靠复利滚大，代价是中途要扛得住回撤不看账户。">
+  <div class="term-head">
+    <span class="term-name">长期投资</span>
+    <span class="term-tag">第 7 天 · 模块 7-3</span>
+  </div>
+  <p class="term-def">管五年以上才用的钱，靠复利滚大，代价是中途要扛得住回撤不看账户。</p>
+</div>
+<div class="term-item" data-search="稳健理财 管一两年内确定要用的钱，要一点收益，也要接受很小的净值波动。">
+  <div class="term-head">
+    <span class="term-name">稳健理财</span>
+    <span class="term-tag">第 7 天 · 模块 7-3</span>
+  </div>
+  <p class="term-def">管一两年内确定要用的钱，要一点收益，也要接受很小的净值波动。</p>
+</div>
+<div class="term-item" data-search="活钱管理 管随时要用的钱，放能随时取、本金不晃的地方，利息少也没关系。">
+  <div class="term-head">
+    <span class="term-name">活钱管理</span>
+    <span class="term-tag">第 7 天 · 模块 7-3</span>
+  </div>
+  <p class="term-def">管随时要用的钱，放能随时取、本金不晃的地方，利息少也没关系。</p>
+</div>
+<div class="term-item" data-search="定期寿险 约定 20 年或保到 60 岁，人在期限内不在了就赔给家人，管房贷、孩子学费、父母养老。">
+  <div class="term-head">
+    <span class="term-name">定期寿险</span>
+    <span class="term-tag">第 7 天 · 模块 7-2</span>
+  </div>
+  <p class="term-def">约定 20 年或保到 60 岁，人在期限内不在了就赔给家人，管房贷、孩子学费、父母养老。</p>
+</div>
+<div class="term-item" data-search="意外险 只赔车祸、摔伤、烫伤这类外来突发事故，一年一百多元能买几十万元保额，生病不赔。">
+  <div class="term-head">
+    <span class="term-name">意外险</span>
+    <span class="term-tag">第 7 天 · 模块 7-2</span>
+  </div>
+  <p class="term-def">只赔车祸、摔伤、烫伤这类外来突发事故，一年一百多元能买几十万元保额，生病不赔。</p>
+</div>
+<div class="term-item" data-search="医疗险 和保险公司约定，住院花的钱超过自付门槛后按比例报销，管医院账单，花多少报多少。">
+  <div class="term-head">
+    <span class="term-name">医疗险</span>
+    <span class="term-tag">第 7 天 · 模块 7-2</span>
+  </div>
+  <p class="term-def">和保险公司约定，住院花的钱超过自付门槛后按比例报销，管医院账单，花多少报多少。</p>
+</div>
+<div class="term-item" data-search="应急备用金 放在手边随时能取的一笔钱，够花 3～6 个月，专门应付失业、生病等突发开支，不指望它赚钱。">
+  <div class="term-head">
+    <span class="term-name">应急备用金</span>
+    <span class="term-tag">第 7 天 · 模块 7-2</span>
+  </div>
+  <p class="term-def">放在手边随时能取的一笔钱，够花 3～6 个月，专门应付失业、生病等突发开支，不指望它赚钱。</p>
+</div>
+<div class="term-item" data-search="自由现金流 一段时间收入减掉全部支出后剩的钱，能自由支配，是负数说明在吃老本。">
+  <div class="term-head">
+    <span class="term-name">自由现金流</span>
+    <span class="term-tag">第 7 天 · 模块 7-1</span>
+  </div>
+  <p class="term-def">一段时间收入减掉全部支出后剩的钱，能自由支配，是负数说明在吃老本。</p>
+</div>
+<div class="term-item" data-search="净资产 资产减负债，真正属于你的家底，房子值两百万但欠一百二十万，净资产只有八十万。">
+  <div class="term-head">
+    <span class="term-name">净资产</span>
+    <span class="term-tag">第 7 天 · 模块 7-1</span>
+  </div>
+  <p class="term-def">资产减负债，真正属于你的家底，房子值两百万但欠一百二十万，净资产只有八十万。</p>
+</div>
+<div class="term-item" data-search="负债 你欠别人的钱，只看当前还没还的余额，房贷车贷信用卡都算，一分不能漏。">
+  <div class="term-head">
+    <span class="term-name">负债</span>
+    <span class="term-tag">第 7 天 · 模块 7-1</span>
+  </div>
+  <p class="term-def">你欠别人的钱，只看当前还没还的余额，房贷车贷信用卡都算，一分不能漏。</p>
+</div>
+<div class="term-item" data-search="资产 你手里能换成钱、能生钱的东西，房子、存款、基金都算，按现在能卖多少钱估。">
+  <div class="term-head">
+    <span class="term-name">资产</span>
+    <span class="term-tag">第 7 天 · 模块 7-1</span>
+  </div>
+  <p class="term-def">你手里能换成钱、能生钱的东西，房子、存款、基金都算，按现在能卖多少钱估。</p>
+</div>
+<div class="term-item" data-search="预期差 市场原先估的数和后来真实的数之间的差，短期股价涨跌主要看这条缝。">
+  <div class="term-head">
+    <span class="term-name">预期差</span>
+    <span class="term-tag">第 6 天 · 模块 6-3</span>
+  </div>
+  <p class="term-def">市场原先估的数和后来真实的数之间的差，短期股价涨跌主要看这条缝。</p>
+</div>
+<div class="term-item" data-search="流通股 总股本里当下真能在市场上买卖的那部分，它越少，同样的钱把价格推得越猛。">
+  <div class="term-head">
+    <span class="term-name">流通股</span>
+    <span class="term-tag">第 6 天 · 模块 6-3</span>
+  </div>
+  <p class="term-def">总股本里当下真能在市场上买卖的那部分，它越少，同样的钱把价格推得越猛。</p>
+</div>
+<div class="term-item" data-search="总股本 公司一共发出的股份总数，等于把公司切成多少份，增发新股就会变大。">
+  <div class="term-head">
+    <span class="term-name">总股本</span>
+    <span class="term-tag">第 6 天 · 模块 6-3</span>
+  </div>
+  <p class="term-def">公司一共发出的股份总数，等于把公司切成多少份，增发新股就会变大。</p>
+</div>
+<div class="term-item" data-search="市值 股价乘上总股本，按今天的成交价给整个公司标的价，不是公司账上的现金。">
+  <div class="term-head">
+    <span class="term-name">市值</span>
+    <span class="term-tag">第 6 天 · 模块 6-3</span>
+  </div>
+  <p class="term-def">股价乘上总股本，按今天的成交价给整个公司标的价，不是公司账上的现金。</p>
+</div>
+<div class="term-item" data-search="资本利得 低买高卖赚的差价；8元买12元卖，4元就是资本利得。">
+  <div class="term-head">
+    <span class="term-name">资本利得</span>
+    <span class="term-tag">第 6 天 · 模块 6-2</span>
+  </div>
+  <p class="term-def">低买高卖赚的差价；8元买12元卖，4元就是资本利得。</p>
+</div>
+<div class="term-item" data-search="填权 除息后股价涨回除息前的价格；涨回去叫填权，涨过头叫超填。">
+  <div class="term-head">
+    <span class="term-name">填权</span>
+    <span class="term-tag">第 6 天 · 模块 6-2</span>
+  </div>
+  <p class="term-def">除息后股价涨回除息前的价格；涨回去叫填权，涨过头叫超填。</p>
+</div>
+<div class="term-item" data-search="除息 分红当天股价按每股分红金额下调，公司账上现金少了，股价跟着减。">
+  <div class="term-head">
+    <span class="term-name">除息</span>
+    <span class="term-tag">第 6 天 · 模块 6-2</span>
+  </div>
+  <p class="term-def">分红当天股价按每股分红金额下调，公司账上现金少了，股价跟着减。</p>
+</div>
+<div class="term-item" data-search="现金分红 公司把净利润的一部分，按持股数发现金给股东，也叫派息。">
+  <div class="term-head">
+    <span class="term-name">现金分红</span>
+    <span class="term-tag">第 6 天 · 模块 6-2</span>
+  </div>
+  <p class="term-def">公司把净利润的一部分，按持股数发现金给股东，也叫派息。</p>
+</div>
+<div class="term-item" data-search="净利润 公司一年收入减掉成本、费用和税，最后剩下的钱；负数就是亏损。">
+  <div class="term-head">
+    <span class="term-name">净利润</span>
+    <span class="term-tag">第 6 天 · 模块 6-2</span>
+  </div>
+  <p class="term-def">公司一年收入减掉成本、费用和税，最后剩下的钱；负数就是亏损。</p>
+</div>
+<div class="term-item" data-search="上市公司 股票在交易所挂牌、谁都能买卖的公司，要定期公开年报季报，账本摊开给所有人看。">
+  <div class="term-head">
+    <span class="term-name">上市公司</span>
+    <span class="term-tag">第 6 天 · 模块 6-1</span>
+  </div>
+  <p class="term-def">股票在交易所挂牌、谁都能买卖的公司，要定期公开年报季报，账本摊开给所有人看。</p>
+</div>
+<div class="term-item" data-search="ipo 公司第一次把股票卖给不认识的公众，并申请到交易所挂牌，卖股票的钱进公司账户。">
+  <div class="term-head">
+    <span class="term-name">IPO</span>
+    <span class="term-tag">第 6 天 · 模块 6-1</span>
+  </div>
+  <p class="term-def">公司第一次把股票卖给不认识的公众，并申请到交易所挂牌，卖股票的钱进公司账户。</p>
+</div>
+<div class="term-item" data-search="股权 股票背后那套权利的总称：分红权、投票权、剩余财产分配权，一股一份。">
+  <div class="term-head">
+    <span class="term-name">股权</span>
+    <span class="term-tag">第 6 天 · 模块 6-1</span>
+  </div>
+  <p class="term-def">股票背后那套权利的总称：分红权、投票权、剩余财产分配权，一股一份。</p>
+</div>
+<div class="term-item" data-search="股东 手里有股票的人，按股数分利润、投票、分公司清算后剩下的家底。">
+  <div class="term-head">
+    <span class="term-name">股东</span>
+    <span class="term-tag">第 6 天 · 模块 6-1</span>
+  </div>
+  <p class="term-def">手里有股票的人，按股数分利润、投票、分公司清算后剩下的家底。</p>
+</div>
+<div class="term-item" data-search="股票 把公司切成等份，一份就是一股；买了就是买下公司一小片，不能退，只能转手卖给别人。">
+  <div class="term-head">
+    <span class="term-name">股票</span>
+    <span class="term-tag">第 6 天 · 模块 6-1</span>
+  </div>
+  <p class="term-def">把公司切成等份，一份就是一股；买了就是买下公司一小片，不能退，只能转手卖给别人。</p>
+</div>
+<div class="term-item" data-search="二级债基 大部分买债券、最多两成买股票的基金，债券打底、股票加辣。">
+  <div class="term-head">
+    <span class="term-name">二级债基</span>
+    <span class="term-tag">第 5 天 · 模块 5-3</span>
+  </div>
+  <p class="term-def">大部分买债券、最多两成买股票的基金，债券打底、股票加辣。</p>
+</div>
+<div class="term-item" data-search="中长债基金 买三到十年长期债券的基金，票息更高，但利率一动净值晃得厉害。">
+  <div class="term-head">
+    <span class="term-name">中长债基金</span>
+    <span class="term-tag">第 5 天 · 模块 5-3</span>
+  </div>
+  <p class="term-def">买三到十年长期债券的基金，票息更高，但利率一动净值晃得厉害。</p>
+</div>
+<div class="term-item" data-search="短债基金 只买一年以内短期债券的基金，久期短、波动小、收益略高于货币基金。">
+  <div class="term-head">
+    <span class="term-name">短债基金</span>
+    <span class="term-tag">第 5 天 · 模块 5-3</span>
+  </div>
+  <p class="term-def">只买一年以内短期债券的基金，久期短、波动小、收益略高于货币基金。</p>
+</div>
+<div class="term-item" data-search="信用利差 企业债收益率比同期国债高出的那一截，是市场给赖账风险标的价。">
+  <div class="term-head">
+    <span class="term-name">信用利差</span>
+    <span class="term-tag">第 5 天 · 模块 5-3</span>
+  </div>
+  <p class="term-def">企业债收益率比同期国债高出的那一截，是市场给赖账风险标的价。</p>
+</div>
+<div class="term-item" data-search="违约 借钱的企業到期没按约定还本付息，白纸黑字的承诺没兑现。">
+  <div class="term-head">
+    <span class="term-name">违约</span>
+    <span class="term-tag">第 5 天 · 模块 5-3</span>
+  </div>
+  <p class="term-def">借钱的企業到期没按约定还本付息，白纸黑字的承诺没兑现。</p>
+</div>
+<div class="term-item" data-search="利率风险 市场利率变化让债券价格上下跳的风险，久期越长，这个风险越大。">
+  <div class="term-head">
+    <span class="term-name">利率风险</span>
+    <span class="term-tag">第 5 天 · 模块 5-2</span>
+  </div>
+  <p class="term-def">市场利率变化让债券价格上下跳的风险，久期越长，这个风险越大。</p>
+</div>
+<div class="term-item" data-search="久期 收回本息的加权平均时间；也用来粗算利率每动1个百分点、债券价格反向动几个百分点。">
+  <div class="term-head">
+    <span class="term-name">久期</span>
+    <span class="term-tag">第 5 天 · 模块 5-2</span>
+  </div>
+  <p class="term-def">收回本息的加权平均时间；也用来粗算利率每动1个百分点、债券价格反向动几个百分点。</p>
+</div>
+<div class="term-item" data-search="债市跷跷板 市场利率涨，已发债券价格跌；利率跌，债券价格涨，两头反向动。">
+  <div class="term-head">
+    <span class="term-name">债市跷跷板</span>
+    <span class="term-tag">第 5 天 · 模块 5-2</span>
+  </div>
+  <p class="term-def">市场利率涨，已发债券价格跌；利率跌，债券价格涨，两头反向动。</p>
+</div>
+<div class="term-item" data-search="二手债券市场 债券发行后转手买卖的市场，中国主要在银行间市场成交，机构单笔上千万元。">
+  <div class="term-head">
+    <span class="term-name">二手债券市场</span>
+    <span class="term-tag">第 5 天 · 模块 5-2</span>
+  </div>
+  <p class="term-def">债券发行后转手买卖的市场，中国主要在银行间市场成交，机构单笔上千万元。</p>
+</div>
+<div class="term-item" data-search="到期收益率 按今天的买入价，一直拿到到期日，把利息和还本算成年化收益。">
+  <div class="term-head">
+    <span class="term-name">到期收益率</span>
+    <span class="term-tag">第 5 天 · 模块 5-1</span>
+  </div>
+  <p class="term-def">按今天的买入价，一直拿到到期日，把利息和还本算成年化收益。</p>
+</div>
+<div class="term-item" data-search="票面利率 欠条面上写明的年利息比例，按面值算，不等于你买入后的实际收益率。">
+  <div class="term-head">
+    <span class="term-name">票面利率</span>
+    <span class="term-tag">第 5 天 · 模块 5-1</span>
+  </div>
+  <p class="term-def">欠条面上写明的年利息比例，按面值算，不等于你买入后的实际收益率。</p>
+</div>
+<div class="term-item" data-search="信用债 政府以外的借钱方，主要是企业，还钱靠自身，利息通常更高，可能违约。">
+  <div class="term-head">
+    <span class="term-name">信用债</span>
+    <span class="term-tag">第 5 天 · 模块 5-1</span>
+  </div>
+  <p class="term-def">政府以外的借钱方，主要是企业，还钱靠自身，利息通常更高，可能违约。</p>
+</div>
+<div class="term-item" data-search="国债 中央政府借钱打的欠条，人民币国债常被当作无风险利率的参照。">
+  <div class="term-head">
+    <span class="term-name">国债</span>
+    <span class="term-tag">第 5 天 · 模块 5-1</span>
+  </div>
+  <p class="term-def">中央政府借钱打的欠条，人民币国债常被当作无风险利率的参照。</p>
+</div>
+<div class="term-item" data-search="债券 一张可以转手买卖的借条，写明借多少、每年给多少利息、哪天还本。">
+  <div class="term-head">
+    <span class="term-name">债券</span>
+    <span class="term-tag">第 5 天 · 模块 5-1</span>
+  </div>
+  <p class="term-def">一张可以转手买卖的借条，写明借多少、每年给多少利息、哪天还本。</p>
+</div>
+<div class="term-item" data-search="风险等级r1-r5 产品风险从低到高的五档标记，数字越大波动和亏损可能越大，r2 也不保本。">
+  <div class="term-head">
+    <span class="term-name">风险等级R1-R5</span>
+    <span class="term-tag">第 4 天 · 模块 4-3</span>
+  </div>
+  <p class="term-def">产品风险从低到高的五档标记，数字越大波动和亏损可能越大，R2 也不保本。</p>
+</div>
+<div class="term-item" data-search="破净 产品净值跌破 1.0000，比如 1 元买入变成 0.9962 元，账面上本金出现亏损。">
+  <div class="term-head">
+    <span class="term-name">破净</span>
+    <span class="term-tag">第 4 天 · 模块 4-3</span>
+  </div>
+  <p class="term-def">产品净值跌破 1.0000，比如 1 元买入变成 0.9962 元，账面上本金出现亏损。</p>
+</div>
+<div class="term-item" data-search="净值化 理财产品像基金一样每份标一个价格，涨跌都算投资者的，不再承诺固定收益率。">
+  <div class="term-head">
+    <span class="term-name">净值化</span>
+    <span class="term-tag">第 4 天 · 模块 4-3</span>
+  </div>
+  <p class="term-def">理财产品像基金一样每份标一个价格，涨跌都算投资者的，不再承诺固定收益率。</p>
+</div>
+<div class="term-item" data-search="银行理财子公司 银行把理财业务单独拆出来成立的独立公司，产品亏了银行不兜底，2018 年后陆续设立。">
+  <div class="term-head">
+    <span class="term-name">银行理财子公司</span>
+    <span class="term-tag">第 4 天 · 模块 4-3</span>
+  </div>
+  <p class="term-def">银行把理财业务单独拆出来成立的独立公司，产品亏了银行不兜底，2018 年后陆续设立。</p>
+</div>
+<div class="term-item" data-search="同业存单 银行等金融机构之间发行的短期存款凭证，是货币基金常见投资品种之一。">
+  <div class="term-head">
+    <span class="term-name">同业存单</span>
+    <span class="term-tag">第 4 天 · 模块 4-2</span>
+  </div>
+  <p class="term-def">银行等金融机构之间发行的短期存款凭证，是货币基金常见投资品种之一。</p>
+</div>
+<div class="term-item" data-search="万份收益 货币基金每持有1万份在一天内实际赚到的收益金额，方便看每日到账收益。">
+  <div class="term-head">
+    <span class="term-name">万份收益</span>
+    <span class="term-tag">第 4 天 · 模块 4-2</span>
+  </div>
+  <p class="term-def">货币基金每持有1万份在一天内实际赚到的收益金额，方便看每日到账收益。</p>
+</div>
+<div class="term-item" data-search="七日年化收益率 把货币基金最近七天的平均收益折算成一年的收益率，仅作收益参考不代表未来。">
+  <div class="term-head">
+    <span class="term-name">七日年化收益率</span>
+    <span class="term-tag">第 4 天 · 模块 4-2</span>
+  </div>
+  <p class="term-def">把货币基金最近七天的平均收益折算成一年的收益率，仅作收益参考不代表未来。</p>
+</div>
+<div class="term-item" data-search="货币基金 主要投资短期货币工具、风险较低、流动性好的基金，常用于存放短期闲钱。">
+  <div class="term-head">
+    <span class="term-name">货币基金</span>
+    <span class="term-tag">第 4 天 · 模块 4-2</span>
+  </div>
+  <p class="term-def">主要投资短期货币工具、风险较低、流动性好的基金，常用于存放短期闲钱。</p>
+</div>
+<div class="term-item" data-search="单位净值 基金净资产除以基金总份额得出的每份价格，是申购赎回和计算收益的基础。">
+  <div class="term-head">
+    <span class="term-name">单位净值</span>
+    <span class="term-tag">第 4 天 · 模块 4-1</span>
+  </div>
+  <p class="term-def">基金净资产除以基金总份额得出的每份价格，是申购赎回和计算收益的基础。</p>
+</div>
+<div class="term-item" data-search="基金份额 表示投资者持有基金数量的单位，类似“份”，份额多少对应你在基金中的权益。">
+  <div class="term-head">
+    <span class="term-name">基金份额</span>
+    <span class="term-tag">第 4 天 · 模块 4-1</span>
+  </div>
+  <p class="term-def">表示投资者持有基金数量的单位，类似“份”，份额多少对应你在基金中的权益。</p>
+</div>
+<div class="term-item" data-search="托管银行 接受基金委托保管基金财产、监督资金运作并办理清算交割的商业银行。">
+  <div class="term-head">
+    <span class="term-name">托管银行</span>
+    <span class="term-tag">第 4 天 · 模块 4-1</span>
+  </div>
+  <p class="term-def">接受基金委托保管基金财产、监督资金运作并办理清算交割的商业银行。</p>
+</div>
+<div class="term-item" data-search="基金管理人 负责基金募集、投资决策和日常管理运作的专业机构，通常就是基金公司。">
+  <div class="term-head">
+    <span class="term-name">基金管理人</span>
+    <span class="term-tag">第 4 天 · 模块 4-1</span>
+  </div>
+  <p class="term-def">负责基金募集、投资决策和日常管理运作的专业机构，通常就是基金公司。</p>
+</div>
+<div class="term-item" data-search="公募基金 面向普通大众公开募集资金，由专业机构统一投资管理，并受严格监管的基金产品。">
+  <div class="term-head">
+    <span class="term-name">公募基金</span>
+    <span class="term-tag">第 4 天 · 模块 4-1</span>
+  </div>
+  <p class="term-def">面向普通大众公开募集资金，由专业机构统一投资管理，并受严格监管的基金产品。</p>
+</div>
+<div class="term-item" data-search="环比 与紧挨着的上一个统计周期（如上个月或上一季度）相比，能灵敏反映短期冷暖拐点">
+  <div class="term-head">
+    <span class="term-name">环比</span>
+    <span class="term-tag">第 3 天 · 模块 3-3</span>
+  </div>
+  <p class="term-def">与紧挨着的上一个统计周期（如上个月或上一季度）相比，能灵敏反映短期冷暖拐点</p>
+</div>
+<div class="term-item" data-search="m1与m2 m1（狭义货币）是随时准备花掉的现金与活期活钱；m2（广义货币）是m1加上定期存款等全社会货币总池子">
+  <div class="term-head">
+    <span class="term-name">M1与M2</span>
+    <span class="term-tag">第 3 天 · 模块 3-3</span>
+  </div>
+  <p class="term-def">M1（狭义货币）是随时准备花掉的现金与活期活钱；M2（广义货币）是M1加上定期存款等全社会货币总池子</p>
+</div>
+<div class="term-item" data-search="社会融资规模 实体经济（企业和居民）一定时期内从整个金融体系借到和筹集到的资金总额">
+  <div class="term-head">
+    <span class="term-name">社会融资规模</span>
+    <span class="term-tag">第 3 天 · 模块 3-3</span>
+  </div>
+  <p class="term-def">实体经济（企业和居民）一定时期内从整个金融体系借到和筹集到的资金总额</p>
+</div>
+<div class="term-item" data-search="荣枯线 pmi的50%分界线，高于50%代表行业整体环比扩张回暖，低于50%代表整体环比收缩">
+  <div class="term-head">
+    <span class="term-name">荣枯线</span>
+    <span class="term-tag">第 3 天 · 模块 3-3</span>
+  </div>
+  <p class="term-def">PMI的50%分界线，高于50%代表行业整体环比扩张回暖，低于50%代表整体环比收缩</p>
+</div>
+<div class="term-item" data-search="pmi 采购经理指数，每月调查企业订单与生产比上月变好还是变差的宏观经济先行温度计">
+  <div class="term-head">
+    <span class="term-name">PMI</span>
+    <span class="term-tag">第 3 天 · 模块 3-3</span>
+  </div>
+  <p class="term-def">采购经理指数，每月调查企业订单与生产比上月变好还是变差的宏观经济先行温度计</p>
+</div>
+<div class="term-item" data-search="货币政策 央行通过控制货币供应松紧（如降准）和调节利率高低（如降息）来影响全社会融资与经济的手段">
+  <div class="term-head">
+    <span class="term-name">货币政策</span>
+    <span class="term-tag">第 3 天 · 模块 3-2</span>
+  </div>
+  <p class="term-def">央行通过控制货币供应松紧（如降准）和调节利率高低（如降息）来影响全社会融资与经济的手段</p>
+</div>
+<div class="term-item" data-search="财政政策 政府财政部门通过调整税收高低（减税/加税）和政府支出规模（修基建、发补贴）调节经济的手段">
+  <div class="term-head">
+    <span class="term-name">财政政策</span>
+    <span class="term-tag">第 3 天 · 模块 3-2</span>
+  </div>
+  <p class="term-def">政府财政部门通过调整税收高低（减税/加税）和政府支出规模（修基建、发补贴）调节经济的手段</p>
+</div>
+<div class="term-item" data-search="逆周期调节 经济过冷衰退时踩油门托底、经济过热通胀时踩刹车降温的宏观反向平衡政策">
+  <div class="term-head">
+    <span class="term-name">逆周期调节</span>
+    <span class="term-tag">第 3 天 · 模块 3-2</span>
+  </div>
+  <p class="term-def">经济过冷衰退时踩油门托底、经济过热通胀时踩刹车降温的宏观反向平衡政策</p>
+</div>
+<div class="term-item" data-search="产能过剩 工厂生产能力扩张过猛，造出的商品总量远超市场真实购买需求，导致闲置与价格战">
+  <div class="term-head">
+    <span class="term-name">产能过剩</span>
+    <span class="term-tag">第 3 天 · 模块 3-2</span>
+  </div>
+  <p class="term-def">工厂生产能力扩张过猛，造出的商品总量远超市场真实购买需求，导致闲置与价格战</p>
+</div>
+<div class="term-item" data-search="经济周期 宏观经济在复苏、繁荣、过热、衰退四个阶段之间波浪式循环起伏的规律">
+  <div class="term-head">
+    <span class="term-name">经济周期</span>
+    <span class="term-tag">第 3 天 · 模块 3-2</span>
+  </div>
+  <p class="term-def">宏观经济在复苏、繁荣、过热、衰退四个阶段之间波浪式循环起伏的规律</p>
+</div>
+<div class="term-item" data-search="名义gdp与实际gdp 名义gdp按当年现价计算（含物价涨跌水分），实际gdp剔除物价变化只衡量真实产量增减">
+  <div class="term-head">
+    <span class="term-name">名义GDP与实际GDP</span>
+    <span class="term-tag">第 3 天 · 模块 3-1</span>
+  </div>
+  <p class="term-def">名义GDP按当年现价计算（含物价涨跌水分），实际GDP剔除物价变化只衡量真实产量增减</p>
+</div>
+<div class="term-item" data-search="净出口 出口商品服务总额减去进口商品服务总额的顺差净额，拉动经济的第三驾马车">
+  <div class="term-head">
+    <span class="term-name">净出口</span>
+    <span class="term-tag">第 3 天 · 模块 3-1</span>
+  </div>
+  <p class="term-def">出口商品服务总额减去进口商品服务总额的顺差净额，拉动经济的第三驾马车</p>
+</div>
+<div class="term-item" data-search="投资 宏观上指企业新建厂房买设备、国家修基建、新建住宅及新增存货（不含个人买理财或炒二手房）">
+  <div class="term-head">
+    <span class="term-name">投资</span>
+    <span class="term-tag">第 3 天 · 模块 3-1</span>
+  </div>
+  <p class="term-def">宏观上指企业新建厂房买设备、国家修基建、新建住宅及新增存货（不含个人买理财或炒二手房）</p>
+</div>
+<div class="term-item" data-search="消费 居民日常吃穿住用娱乐及政府公共服务支出，拉动经济增长的第一驾马车">
+  <div class="term-head">
+    <span class="term-name">消费</span>
+    <span class="term-tag">第 3 天 · 模块 3-1</span>
+  </div>
+  <p class="term-def">居民日常吃穿住用娱乐及政府公共服务支出，拉动经济增长的第一驾马车</p>
+</div>
+<div class="term-item" data-search="gdp 国内生产总值，一国或地区在一定时期内新生产出来的全部最终商品和服务的市场总价值">
+  <div class="term-head">
+    <span class="term-name">GDP</span>
+    <span class="term-tag">第 3 天 · 模块 3-1</span>
+  </div>
+  <p class="term-def">国内生产总值，一国或地区在一定时期内新生产出来的全部最终商品和服务的市场总价值</p>
+</div>
+<div class="term-item" data-search="估值跷跷板 无风险利率与资产合理价格呈反向变动关系：利率升高常压低估值，利率下降常抬高估值">
+  <div class="term-head">
+    <span class="term-name">估值跷跷板</span>
+    <span class="term-tag">第 2 天 · 模块 2-3</span>
+  </div>
+  <p class="term-def">无风险利率与资产合理价格呈反向变动关系：利率升高常压低估值，利率下降常抬高估值</p>
+</div>
+<div class="term-item" data-search="融资成本 个人或企业为了从外部借钱或筹集资金每年必须付出的利息和费用代价">
+  <div class="term-head">
+    <span class="term-name">融资成本</span>
+    <span class="term-tag">第 2 天 · 模块 2-3</span>
+  </div>
+  <p class="term-def">个人或企业为了从外部借钱或筹集资金每年必须付出的利息和费用代价</p>
+</div>
+<div class="term-item" data-search="lpr 贷款市场报价利率，央行每月20日公布的国内房贷及企业贷款基准参照利率">
+  <div class="term-head">
+    <span class="term-name">LPR</span>
+    <span class="term-tag">第 2 天 · 模块 2-3</span>
+  </div>
+  <p class="term-def">贷款市场报价利率，央行每月20日公布的国内房贷及企业贷款基准参照利率</p>
+</div>
+<div class="term-item" data-search="无风险利率 市场上几乎没有违约风险、确定能收回本息的基准收益率（通常以大国国债利率代表）">
+  <div class="term-head">
+    <span class="term-name">无风险利率</span>
+    <span class="term-tag">第 2 天 · 模块 2-3</span>
+  </div>
+  <p class="term-def">市场上几乎没有违约风险、确定能收回本息的基准收益率（通常以大国国债利率代表）</p>
+</div>
+<div class="term-item" data-search="降息 央行下调基准利率，降低银行拿钱成本并引导全社会借贷利率下行">
+  <div class="term-head">
+    <span class="term-name">降息</span>
+    <span class="term-tag">第 2 天 · 模块 2-2</span>
+  </div>
+  <p class="term-def">央行下调基准利率，降低银行拿钱成本并引导全社会借贷利率下行</p>
+</div>
+<div class="term-item" data-search="降准 央行下调法定存款准备金比例，释放银行原本冻结在央行的资金以扩大可贷额度">
+  <div class="term-head">
+    <span class="term-name">降准</span>
+    <span class="term-tag">第 2 天 · 模块 2-2</span>
+  </div>
+  <p class="term-def">央行下调法定存款准备金比例，释放银行原本冻结在央行的资金以扩大可贷额度</p>
+</div>
+<div class="term-item" data-search="货币乘数 1元基础货币经过银行系统“存进再借出”循环后，在全社会账面放大出的存款总倍数">
+  <div class="term-head">
+    <span class="term-name">货币乘数</span>
+    <span class="term-tag">第 2 天 · 模块 2-2</span>
+  </div>
+  <p class="term-def">1元基础货币经过银行系统“存进再借出”循环后，在全社会账面放大出的存款总倍数</p>
+</div>
+<div class="term-item" data-search="基础货币 由央行直接创造的最底层“源头钱”，包括社会流通现金与商业银行存在央行的存款准备金">
+  <div class="term-head">
+    <span class="term-name">基础货币</span>
+    <span class="term-tag">第 2 天 · 模块 2-2</span>
+  </div>
+  <p class="term-def">由央行直接创造的最底层“源头钱”，包括社会流通现金与商业银行存在央行的存款准备金</p>
+</div>
+<div class="term-item" data-search="央行 中央银行，一国最高货币管理机构（“银行的银行”），负责发钱与制定基准利率">
+  <div class="term-head">
+    <span class="term-name">央行</span>
+    <span class="term-tag">第 2 天 · 模块 2-2</span>
+  </div>
+  <p class="term-def">中央银行，一国最高货币管理机构（“银行的银行”），负责发钱与制定基准利率</p>
+</div>
+<div class="term-item" data-search="流动性 手头拥有现钱的充裕程度，或资产能否快速且不折价地换成现金的能力">
+  <div class="term-head">
+    <span class="term-name">流动性</span>
+    <span class="term-tag">第 2 天 · 模块 2-1</span>
+  </div>
+  <p class="term-def">手头拥有现钱的充裕程度，或资产能否快速且不折价地换成现金的能力</p>
+</div>
+<div class="term-item" data-search="存款准备金 国家规定银行每收到一笔存款必须交给央行留存、不能外借的押金">
+  <div class="term-head">
+    <span class="term-name">存款准备金</span>
+    <span class="term-tag">第 2 天 · 模块 2-1</span>
+  </div>
+  <p class="term-def">国家规定银行每收到一笔存款必须交给央行留存、不能外借的押金</p>
+</div>
+<div class="term-item" data-search="存贷利差 银行向借款人收取的贷款利率减去付给储户的存款利率之间的差价">
+  <div class="term-head">
+    <span class="term-name">存贷利差</span>
+    <span class="term-tag">第 2 天 · 模块 2-1</span>
+  </div>
+  <p class="term-def">银行向借款人收取的贷款利率减去付给储户的存款利率之间的差价</p>
+</div>
+<div class="term-item" data-search="定期存款 与银行约定固定期限的存款，利率高于活期，提前支取一般按活期利率计息">
+  <div class="term-head">
+    <span class="term-name">定期存款</span>
+    <span class="term-tag">第 2 天 · 模块 2-1</span>
+  </div>
+  <p class="term-def">与银行约定固定期限的存款，利率高于活期，提前支取一般按活期利率计息</p>
+</div>
+<div class="term-item" data-search="活期存款 随时都能取出来花的存款，流动性最高、利率最低">
+  <div class="term-head">
+    <span class="term-name">活期存款</span>
+    <span class="term-tag">第 2 天 · 模块 2-1</span>
+  </div>
+  <p class="term-def">随时都能取出来花的存款，流动性最高、利率最低</p>
+</div>
+<div class="term-item" data-search="风险承受能力 投资者在客观财务上亏得起多少、在主观心理上扛得住多大回撤的能力">
+  <div class="term-head">
+    <span class="term-name">风险承受能力</span>
+    <span class="term-tag">第 1 天 · 模块 1-3</span>
+  </div>
+  <p class="term-def">投资者在客观财务上亏得起多少、在主观心理上扛得住多大回撤的能力</p>
+</div>
+<div class="term-item" data-search="打破刚兑 理财产品按实际投资净值结算，赚亏皆由投资者自担，银行不再兜底保本">
+  <div class="term-head">
+    <span class="term-name">打破刚兑</span>
+    <span class="term-tag">第 1 天 · 模块 1-3</span>
+  </div>
+  <p class="term-def">理财产品按实际投资净值结算，赚亏皆由投资者自担，银行不再兜底保本</p>
+</div>
+<div class="term-item" data-search="刚性兑付 过去理财产品即使投资亏损，金融机构也自掏腰包保本保息的做法（2018年资管新规后已打破）">
+  <div class="term-head">
+    <span class="term-name">刚性兑付</span>
+    <span class="term-tag">第 1 天 · 模块 1-3</span>
+  </div>
+  <p class="term-def">过去理财产品即使投资亏损，金融机构也自掏腰包保本保息的做法（2018年资管新规后已打破）</p>
+</div>
+<div class="term-item" data-search="存款保险 国家法定的存款保护制度，单人在单家银行本息合计50万元以内全额偿付">
+  <div class="term-head">
+    <span class="term-name">存款保险</span>
+    <span class="term-tag">第 1 天 · 模块 1-3</span>
+  </div>
+  <p class="term-def">国家法定的存款保护制度，单人在单家银行本息合计50万元以内全额偿付</p>
+</div>
+<div class="term-item" data-search="最大回撤 在统计周期内，从任一历史高点到后续最低点的最大下跌百分比">
+  <div class="term-head">
+    <span class="term-name">最大回撤</span>
+    <span class="term-tag">第 1 天 · 模块 1-3</span>
+  </div>
+  <p class="term-def">在统计周期内，从任一历史高点到后续最低点的最大下跌百分比</p>
+</div>
+<div class="term-item" data-search="回撤 资产价格或账户净值从前期最高点往下跌落的幅度">
+  <div class="term-head">
+    <span class="term-name">回撤</span>
+    <span class="term-tag">第 1 天 · 模块 1-3</span>
+  </div>
+  <p class="term-def">资产价格或账户净值从前期最高点往下跌落的幅度</p>
+</div>
+<div class="term-item" data-search="波动 资产价格在一段时间内上上下下摆动的剧烈程度">
+  <div class="term-head">
+    <span class="term-name">波动</span>
+    <span class="term-tag">第 1 天 · 模块 1-3</span>
+  </div>
+  <p class="term-def">资产价格在一段时间内上上下下摆动的剧烈程度</p>
+</div>
+<div class="term-item" data-search="风险 投资结果的不确定性，包括可能赚多少、会不会亏、亏多少">
+  <div class="term-head">
+    <span class="term-name">风险</span>
+    <span class="term-tag">第 1 天 · 模块 1-3</span>
+  </div>
+  <p class="term-def">投资结果的不确定性，包括可能赚多少、会不会亏、亏多少</p>
+</div>
+<div class="term-item" data-search="年化收益率 把任意时长的总收益按复利折算成平均每年赚多少，用于统一比较不同期限的投资">
+  <div class="term-head">
+    <span class="term-name">年化收益率</span>
+    <span class="term-tag">第 1 天 · 模块 1-2</span>
+  </div>
+  <p class="term-def">把任意时长的总收益按复利折算成平均每年赚多少，用于统一比较不同期限的投资</p>
+</div>
+<div class="term-item" data-search="72法则 用 72 除以年化收益率（百分数前的数字），可快速心算本金翻倍所需年数">
+  <div class="term-head">
+    <span class="term-name">72法则</span>
+    <span class="term-tag">第 1 天 · 模块 1-2</span>
+  </div>
+  <p class="term-def">用 72 除以年化收益率（百分数前的数字），可快速心算本金翻倍所需年数</p>
+</div>
+<div class="term-item" data-search="复利 每期产生的利息并入本金，下一期连本带利一起计算利息（利滚利）">
+  <div class="term-head">
+    <span class="term-name">复利</span>
+    <span class="term-tag">第 1 天 · 模块 1-2</span>
+  </div>
+  <p class="term-def">每期产生的利息并入本金，下一期连本带利一起计算利息（利滚利）</p>
+</div>
+<div class="term-item" data-search="单利 只按最初本金计算利息，每期产生的利息不再加入本金生息">
+  <div class="term-head">
+    <span class="term-name">单利</span>
+    <span class="term-tag">第 1 天 · 模块 1-2</span>
+  </div>
+  <p class="term-def">只按最初本金计算利息，每期产生的利息不再加入本金生息</p>
+</div>
+<div class="term-item" data-search="利率 一定时期内（通常为一年）利息占本金的百分比">
+  <div class="term-head">
+    <span class="term-name">利率</span>
+    <span class="term-tag">第 1 天 · 模块 1-2</span>
+  </div>
+  <p class="term-def">一定时期内（通常为一年）利息占本金的百分比</p>
+</div>
+<div class="term-item" data-search="利息 资金借用方因为使用本金而支付给资金出借方的报酬">
+  <div class="term-head">
+    <span class="term-name">利息</span>
+    <span class="term-tag">第 1 天 · 模块 1-2</span>
+  </div>
+  <p class="term-def">资金借用方因为使用本金而支付给资金出借方的报酬</p>
+</div>
+<div class="term-item" data-search="本金 最初投入或存入的那笔钱">
+  <div class="term-head">
+    <span class="term-name">本金</span>
+    <span class="term-tag">第 1 天 · 模块 1-2</span>
+  </div>
+  <p class="term-def">最初投入或存入的那笔钱</p>
+</div>
+<div class="term-item" data-search="实际收益 扣除通货膨胀因素后，实际购买力真正增加的部分（实际收益率 ≈ 名义收益率 - 通胀率）">
+  <div class="term-head">
+    <span class="term-name">实际收益</span>
+    <span class="term-tag">第 1 天 · 模块 1-1</span>
+  </div>
+  <p class="term-def">扣除通货膨胀因素后，实际购买力真正增加的部分（实际收益率 ≈ 名义收益率 - 通胀率）</p>
+</div>
+<div class="term-item" data-search="名义收益 未扣除物价上涨因素、账面上直接看到的多出来的钱或收益率">
+  <div class="term-head">
+    <span class="term-name">名义收益</span>
+    <span class="term-tag">第 1 天 · 模块 1-1</span>
+  </div>
+  <p class="term-def">未扣除物价上涨因素、账面上直接看到的多出来的钱或收益率</p>
+</div>
+<div class="term-item" data-search="同比 与去年同一个月或同一统计周期相比">
+  <div class="term-head">
+    <span class="term-name">同比</span>
+    <span class="term-tag">第 1 天 · 模块 1-1</span>
+  </div>
+  <p class="term-def">与去年同一个月或同一统计周期相比</p>
+</div>
+<div class="term-item" data-search="cpi 居民消费价格指数，统计局每月追踪固定日常消费篮子的价格变化">
+  <div class="term-head">
+    <span class="term-name">CPI</span>
+    <span class="term-tag">第 1 天 · 模块 1-1</span>
+  </div>
+  <p class="term-def">居民消费价格指数，统计局每月追踪固定日常消费篮子的价格变化</p>
+</div>
+<div class="term-item" data-search="通货紧缩 大部分商品和服务的价格在较长时间里普遍、持续下跌">
+  <div class="term-head">
+    <span class="term-name">通货紧缩</span>
+    <span class="term-tag">第 1 天 · 模块 1-1</span>
+  </div>
+  <p class="term-def">大部分商品和服务的价格在较长时间里普遍、持续下跌</p>
+</div>
+<div class="term-item" data-search="通货膨胀 大部分商品和服务的价格在较长时间里普遍、持续上涨">
+  <div class="term-head">
+    <span class="term-name">通货膨胀</span>
+    <span class="term-tag">第 1 天 · 模块 1-1</span>
+  </div>
+  <p class="term-def">大部分商品和服务的价格在较长时间里普遍、持续上涨</p>
+</div>
+<div class="term-item" data-search="购买力 一笔钱实际能买到多少商品或服务">
+  <div class="term-head">
+    <span class="term-name">购买力</span>
+    <span class="term-tag">第 1 天 · 模块 1-1</span>
+  </div>
+  <p class="term-def">一笔钱实际能买到多少商品或服务</p>
+</div>
+</div>
+<script>
+function filterTerms(q) {
+  const kw = (q || '').trim().toLowerCase();
+  document.querySelectorAll('#termList .term-item').forEach(el => {
+    const s = el.getAttribute('data-search') || '';
+    el.style.display = (!kw || s.includes(kw)) ? '' : 'none';
+  });
+}
+</script>
+
+</main>
+
+
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

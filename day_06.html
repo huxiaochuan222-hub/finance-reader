@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 6 天｜认识股票：买股票到底在买什么</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_06">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 6 天｜认识股票：买股票到底在买什么</h1>
+<div class="meta-strip">
+  <span>📝 约 7,732 字</span>
+  <span>⏱ 预计 22 分钟</span>
+  <span>📑 共 4 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<p>昨天讲的债券，是你借钱给公司或国家，拿固定利息。今天换个位置：你不再当债主，改当老板之一。问题来了——花 10 块钱买一股股票，你买到的到底是什么？</p>
+<ul>
+<li><strong>模块一</strong>：弄清股票是一张什么凭证。公司凭什么发行它，你拿到手的是哪几项权利，IPO（公司第一次把股票卖给公众）和“上市”（股票能公开交易）又是怎么一回事。</li>
+<li><strong>模块二</strong>：算清楚钱从哪来。公司赚钱了你能分到多少，分红（把利润按股分给股东）到账那天，股价为什么要往下调，账面上到底是赚了还是没赚。</li>
+<li><strong>模块三</strong>：回答那个每天都会冒出来的问题：股价今天涨 3%，明天跌 2%，到底是谁在推动。短期看什么，长期又看什么。</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜股票是什么：股份公司、股东权利、上市与IPO</h2>
+<p>2026年12月，工资到账。你打开手机银行，8,000 元躺在活期里，一年利息不到 80 元。刷新闻，一条推送跳出来：某家做奶茶的公司今天挂牌上市，开盘价比发行价高出 180%。同事在群里说，他申购中了两签，赚了一部手机的钱。</p>
+<p>你想不通两件事。第一，一家卖奶茶的公司，怎么就在屏幕上变成了一串每天跳动的数字？第二，花 10 万元买下这串数字里的一小段，我到底买到了什么？</p>
+<p>这两问的答案，藏在五个词里。认清了这五个词，你就知道股票市场在买卖的到底是什么东西，也知道自己签下的是一份什么合同。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>股票</strong>：把一家公司切成很多等份，每一份就是一股股票。你买一股，等于买下这家公司的一小片。这一小片不能退给公司换回钱，只能转手卖给别人。价格由买卖双方当场喊，公司说了不算。你手里那张“票”，本质是一份所有权凭证，不是借条。</li>
+</ol>
+<ol>
+<li><strong>股东</strong>：手里有股票的人。哪怕只有 100 股，也是股东。名字会被记进公司的股东名册。公司开股东大会，你有资格去，也有资格投票。股份少的个人通常懒得去，把票委托给别人代投，这就是为什么小股东的声音常常听不见。</li>
+</ol>
+<ol>
+<li><strong>股权</strong>：股票背后那套权利的总称。主要三条：分利润、投票选董事、公司清算时拿走剩下的家底。三条都按持股比例算，一股一票，一股一份钱。持股 56% 的人和持股 0.001% 的人，权利种类一样，分量差 5.6 万倍。</li>
+</ol>
+<ol>
+<li><strong>IPO</strong>：英文 Initial Public Offering 的缩写，意思是第一次公开卖股票。公司第一次把自己的股票卖给不认识的普通人，同时申请到交易所挂牌。走完这一步，公司才真正拿到卖股票的那笔钱。这一步之前，公司叫“未上市”，股票想卖也找不到公开市场。</li>
+</ol>
+<ol>
+<li><strong>上市公司</strong>：股票在交易所挂牌、谁都能买能卖的公司。它要按规矩定期交作业：年报、季报、重大事项公告。好处是能持续从市场上拿钱，代价是账本要摊开给所有人看，赚多少、欠多少、老板拿多少工资，全在纸上。</li>
+</ol>
+<h3>算一笔账：老张包子铺怎么从 6 家店变成 1.875 亿元</h3>
+<p>老张开了 6 家包子铺。2026 年一年，扣掉面粉、房租、工资和税，剩下 300 万元。这就是净利润（扣完所有成本和税以后，真正落进口袋的钱）。</p>
+<p><strong>第一步，把公司切成股。</strong></p>
+<p>老张把包子铺改制成股份公司（把公司切成等份股份的公司）。他切了 1,000 万股。老张自己拿 700 万股，跟他干了十年的 8 个店长一共 100 万股，五年前借过钱给他的老同学 200 万股。</p>
+<p>老张的比例：700 ÷ 1,000 = 70%。</p>
+<p><strong>第二步，算每股一年赚多少。</strong></p>
+<p>300 万元 ÷ 1,000 万股 = 每股 0.3 元。</p>
+<p>这个数叫每股收益（一年净利润除以总股数）。老张那 700 万股，对应 700 × 0.3 = 210 万元的利润份额。注意，这是“份额”，不是现金。想变成现金，得公司决定分红（把利润按股数分给股东）。</p>
+<p><strong>第三步，决定 IPO 卖多少股。</strong></p>
+<p>老张想再开 20 家店，缺钱。他跟投行（帮公司卖股票、给股票定价的机构）商量：新发 250 万股，每股卖 15 元。</p>
+<p>250 万股 × 15 元 = 3,750 万元。</p>
+<p>这笔钱进公司账户，不进老张口袋。这是 IPO 和老股东卖旧股最大的区别。老张想套现，得另外卖自己手里的股票，而且上市后通常有锁定期（一段时间内不许卖）。</p>
+<p><strong>第四步，算发行后的账。</strong></p>
+<p>发行后总股数 = 1,000 万 + 250 万 = 1,250 万股。</p>
+<p>老张的持股比例被稀释：700 ÷ 1,250 = 56%。他从 70% 掉到 56%，掉了 14 个百分点，换来公司账上多出 3,750 万元现金。</p>
+<p>市场给整家公司的报价（市值，股价乘以总股数）= 1,250 万股 × 15 元 = 1.875 亿元。</p>
+<p>老张手里的股票值 700 × 15 = 1.05 亿元。他一个包子没多卖，身家从“6 家包子铺”变成“1.05 亿元”。但这 1.05 亿元是纸面财富：他不卖，一分钱拿不到；他一卖，价格可能就塌。</p>
+<p><strong>第五步，算买的人多久回本。</strong></p>
+<p>假设净利润还是 300 万元，发行后每股收益 = 300 万 ÷ 1,250 万 = 0.24 元。</p>
+<p>15 元 ÷ 0.24 元 = 62.5 倍。</p>
+<p>这个倍数叫市盈率（股价除以每股一年赚的钱）。意思是：公司每年赚的钱全分给你，你要 62.5 年才收回 15 元。这是简化模型，没算增长，也没算通货膨胀。</p>
+<p><strong>第六步，算分红。</strong></p>
+<p>假设公司决定拿 300 万元的 30% 分红，就是 90 万元。90 万 ÷ 1,250 万股 = 每股 0.072 元。</p>
+<p>你花 10 万元，按 15 元一股，能买 10 万 ÷ 15 = 6,666 股。一年分红 6,666 × 0.072 = 480 元。</p>
+<p>同样 10 万元放一年定期，2026 年大行利率不到 1%，一年约 950 元。买这家包子铺股票，分红不到定存的一半。</p>
+<p>股息率（一年每股分红除以股价）= 0.072 ÷ 15 = 0.48%。</p>
+<p><strong>第七步，算跌下来会怎样。</strong></p>
+<p>三年后新店没开成，股价跌到 6 元。</p>
+<p>市值 = 1,250 万股 × 6 元 = 7,500 万元，比 1.875 亿元少 1.125 亿元。</p>
+<p>老张手里 = 700 × 6 = 4,200 万元，比 1.05 亿元少 6,300 万元。</p>
+<p>公司呢？还是 6 家店，还是赚 300 万元。股价跌，公司账上一分钱没少。</p>
+<p>这就是股票最容易搞混的地方：股价是别人愿意付的价，不是公司资产的刻度尺。</p>
+<h3>真实世界的历史例子：中国石油与脸书</h3>
+<p><strong>例子一：中国石油 A 股，2007 年。</strong></p>
+<p>2007 年 11 月 5 日，中国石油在上海证券交易所（国家批准、专门给股票挂牌买卖的市场）上市。发行价 16.70 元，募资 668 亿元。上市首日开盘 48.60 元，收盘 43.96 元，比发行价涨 163%。当天总市值超过 7 万亿元，一度是全球市值最大的公司。</p>
+<p>用刚学的词解释：16.70 元是 IPO 定价，是公司和投行卖给机构的价格。48.60 元是二手市场当天愿意付的价格。中间那 32 元，不是公司多赚了钱，是买卖双方当天的情绪。公司账上只收到 16.70 元乘以发行股数那笔钱。</p>
+<p>后来呢？2008 年跌到 10 元附近，2013 年 7 元多，2020 年一度 4 元出头。按首日收盘 43.96 元算，跌到 4 元，跌掉 90%。</p>
+<p>公司没有倒闭，加油站照常营业，分红也一直在发。跌的是股价，是下一个人愿意接手的价。</p>
+<p><strong>例子二：脸书（Facebook），2012 年。</strong></p>
+<p>2012 年 5 月 18 日，脸书在美国纳斯达克（美国的股票交易所）上市。发行价 38 美元，募资 160 亿美元，是当时科技公司最大的一次 IPO。首日收盘 38.23 美元，几乎没涨。</p>
+<p>四个月后，2012 年 9 月，股价跌到 17.55 美元，比发行价跌 54%，破发（跌到发行价以下）。媒体一片“上市即巅峰”。</p>
+<p>可公司生意在涨：2012 年收入 50.9 亿美元，2013 年 78.7 亿美元，2014 年 125 亿美元。生意涨，股价先跌一半。</p>
+<p>为什么？38 美元的发行价已经把未来几年的增长提前算进去了。买的人付的是预期，不是现在。预期一打折，股价先跌。</p>
+<p>两个例子合起来说一句：上市公司值多少钱，短期由买卖双方的情绪定，长期由它一年能赚多少钱定。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“买股票就是借钱给公司，公司到期还本付息。”</strong></li>
+</ul>
+<p>这是把股票和债券搞混了。债券（公司或政府开的借条）才有票面利率和到期日，公司必须还本付息，不还就是违约。股票是所有权，公司没有还本的义务。赚钱了可以分红，不赚钱可以不分。你拿回本金的唯一方式，是把股票卖给下一个人。价格由他定，不由公司定。</p>
+<ul>
+<li><strong>误解二：“公司一上市，老板就把钱装进口袋了。”</strong></li>
+</ul>
+<p>IPO 卖的是新股，钱进公司账户。老张那 700 万股还在他名下，只在账面上值 1.05 亿元。他要想拿到现金，得在锁定期结束后减持（卖出自己手里的股票），一卖，股价就承压。真正的“套现”发生在上市几年之后，而且每次卖出都要提前公告。老张的财富从“6 家店”变成“1.05 亿元数字”，中间隔着一条规矩：不许马上卖。</p>
+<ul>
+<li><strong>误解三：“股价跌了，公司就亏钱了。”</strong></li>
+</ul>
+<p>股价是二手市场的成交价，公司账上的现金和利润不受影响。包子铺还是 6 家，还是赚 300 万元。只有两种情况公司会真受伤：一是它自己要靠股票换钱（增发新股，等于按低价多印一批股票）；二是它把股票抵押给银行借了钱，股价跌破某条线，银行要求补钱。</p>
+<p>另外，股价低不等于便宜。15 元配 0.24 元每股收益是 62.5 倍，6 元配 0.24 元是 25 倍。绝对价格没有意义，要看价格和赚钱能力的比值。</p>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>股票</td><td>把公司切成等份，一份就是一股；买了就是买下公司一小片，不能退，只能转手卖给别人。</td></tr>
+<tr><td>股东</td><td>手里有股票的人，按股数分利润、投票、分公司清算后剩下的家底。</td></tr>
+<tr><td>股权</td><td>股票背后那套权利的总称：分红权、投票权、剩余财产分配权，一股一份。</td></tr>
+<tr><td>IPO</td><td>公司第一次把股票卖给不认识的公众，并申请到交易所挂牌，卖股票的钱进公司账户。</td></tr>
+<tr><td>上市公司</td><td>股票在交易所挂牌、谁都能买卖的公司，要定期公开年报季报，账本摊开给所有人看。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜股票怎么赚钱：企业盈利、分红派息、除权除息、买卖价差</h2>
+<p>12月10日，工资到账。你打开股票账户，看到持仓里一只股票旁边多了3000元现金，股价却从10元变成9.7元。你第一反应：谁把我的钱拿走了？朋友说这是分红。你更糊涂：分红不是白给钱吗，怎么股价还跌了？再打开另一只股票，从8元涨到12元，账户多了4万元，公司却从来没分过红。两只股票，一个发现金，一个不发，都让你赚了钱。</p>
+<p>股票到底怎么赚钱？今天把两条路拆开：一条叫分红，一条叫价差。你买股票，本质是当股东（公司的所有者之一）。公司赚钱，股东有两种拿法：公司把利润分给你，或者你把股票卖给别人、赚差价。两种拿法对应两套规则。规则里藏着几个容易踩的坑：分红当天股价会下调，叫除息；下调后涨回去，叫填权；公司赚的钱叫净利润；你卖股票赚的差价叫资本利得。先把五个词认清。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>净利润</strong>：公司一年卖货收的钱，减掉进货、房租、工资、税，最后剩下的。剩正数叫盈利，剩负数叫亏损。包子铺一年收100万元，各项成本费用90万元，净利润10万元。</li>
+</ol>
+<ol>
+<li><strong>现金分红</strong>：公司把净利润的一部分，按你持有的股数，以现金形式分给你。也叫派息。你持1000股，每股派0.3元，你拿300元。</li>
+</ol>
+<ol>
+<li><strong>除息</strong>：分红到账那天，股价按每股分红金额往下调。10元股价分0.3元，除息后变成9.7元。这不是市场砸盘，是账本调整：公司账上现金少了，股价跟着减。送股也会让股价下调，叫除权，今天不展开。</li>
+</ol>
+<ol>
+<li><strong>填权</strong>：除息后股价涨回除息前的价格。9.7元涨回10元，叫填权。涨到10.5元，叫超填。填不回去，叫贴权。</li>
+</ol>
+<ol>
+<li><strong>资本利得</strong>：低买高卖赚的差价。8元买，12元卖，4元就是资本利得。公司不分红，股东照样可以靠资本利得赚钱。</li>
+</ol>
+<h3>算一笔账：10万元买一家包子铺公司的股票</h3>
+<p>设定：包子铺一年卖200万个包子，每个3元，收入600万元。面粉、肉馅、房租、人工、税，合计550万元。公司一共切成100万股。你花10万元，按每股10元买1万股。</p>
+<p><strong>第一步，算净利润。</strong></p>
+<p>600万 - 550万 = 50万元。</p>
+<p>每卖100元包子，最后剩 50÷600≈8.3元。这叫净利润率（每100元收入最后剩多少利润）。</p>
+<p>公司每股一年赚 50万÷100万股 = 0.5元。</p>
+<p><strong>第二步，算现金分红。</strong></p>
+<p>公司决定拿净利润的60%分给股东，留下40%扩产。</p>
+<p>50万×60%=30万元，拿来分红。</p>
+<p>每股分红 30万÷100万股 = 0.3元。</p>
+<p>你持1万股，分红 1万×0.3=3000元。</p>
+<p>分红率（公司拿净利润的百分之多少分给股东）60%。</p>
+<p><strong>第三步，看除息。</strong></p>
+<p>除息前，股价10元。你股票值 1万×10=10万元。</p>
+<p>除息日，每股分0.3元，股价理论上下调到 10-0.3=9.7元。</p>
+<p>你股票值 1万×9.7=97000元，现金3000元，合计100000元。</p>
+<p>分红前也是10万元。总资产没变。</p>
+<p>分红不是白送钱，是把公司账上的3000元搬到你的现金账户。</p>
+<p>公司账上少了30万元现金，所以股价向下调0.3元。</p>
+<p><strong>第四步，算税。</strong></p>
+<p>A股（中国内地上市的股票）个人持股，分红要交个人所得税（国家按你拿到的分红收的税），税率看持股时间：</p>
+<ul>
+<li>持股超过1年，免。</li>
+<li>持股1个月到1年，交10%。</li>
+<li>持股1个月以内，交20%。</li>
+</ul>
+<p>你持股2年，3000元全拿。</p>
+<p>如果你持股半年，3000×10%=300元税，到手2700元。</p>
+<p>如果你持股3周，3000×20%=600元税，到手2400元。</p>
+<p>税在卖出时补扣，规则真实可查（财税2015年101号）。</p>
+<p><strong>第五步，看填权和资本利得。</strong></p>
+<p>一年后，公司净利润还是50万元。</p>
+<p>市场愿意按10元买，股价从9.7元涨回10元，叫填权。</p>
+<p>你股票值10万元，加分红3000元，总资产103000元。</p>
+<p>总回报 3000÷100000=3%。</p>
+<p>如果公司净利润涨到80万元，市场给12元。</p>
+<p>你卖出：1万×12=12万元。</p>
+<p>资本利得 12万-10万=2万元。</p>
+<p>加分红3000元，总回报23000元，收益率23%。</p>
+<p>如果股价跌到8元，你卖出：资本利得 8万-10万=-2万元，加分红3000元，总回报-17000元，收益率-17%。</p>
+<p><strong>第六步，扣交易费用。</strong></p>
+<p>卖出12万元股票，印花税（国家收的股票交易税）0.05%：12万×0.05%=60元。</p>
+<p>佣金（证券公司收的手续费）假设万分之三，买卖各一次：12万×0.03%≈36元，10万×0.03%=30元，合计66元。</p>
+<p>两项加起来126元。23000-126=22874元。</p>
+<p>小钱，但要算进去。</p>
+<p><strong>第七步，分红再买。</strong></p>
+<p>你把3000元现金按9.7元再买股票，能买约309股。</p>
+<p>第二年每股再分0.3元，你多拿约93元。</p>
+<p>分红再投资，股数变多，下一年分红变多。这是复利在股票里的样子。</p>
+<h3>真实世界的历史例子：工行分红与伯克希尔不分红</h3>
+<p><strong>案例一：工商银行2023年7月除息。</strong></p>
+<p>2022年度，工行净利润约3600亿元。公司拿出约1093亿元现金分红，每10股派3.064元（含税，分红金额里包含要交的税）。2023年7月除息。</p>
+<p>除息前股价约4.7元，每股分0.3064元，除息后股价下调到约4.4元。</p>
+<p>有投资者看到账户里股票值少了，以为亏了。其实现金账户多了分红。</p>
+<p>工行2006年上市，到2023年累计现金分红超过1.3万亿元。长期持有的股东，每年拿现金，股价除息后再慢慢填权。银行股填权慢，但分红稳定。</p>
+<p>这个案例说明：大公司净利润大，现金分红是实的；除息让股价下调，不是亏损。</p>
+<p><strong>案例二：伯克希尔哈撒韦1965到2023。</strong></p>
+<p>1965年，巴菲特接手伯克希尔，股价约19美元。公司从不现金分红，净利润全部留在公司买公司、买股票。</p>
+<p>2023年12月，伯克希尔A股股价约54万美元。</p>
+<p>1965年花1900美元买100股，2023年值5400万美元。</p>
+<p>1965到2023年，伯克希尔官方公布的长期年化收益率约19.8%。</p>
+<p>股东赚的是资本利得：股价从19美元涨到54万美元，卖出赚差价。</p>
+<p>不分红，不等于没回报。公司把净利润留下继续赚钱，股价上涨，股东照样赚。</p>
+<p>但资本利得也要看税：中国个人买卖A股差价暂免个税；美国赚差价要交税，长期资本利得税最高约20%。规则不同，结果不同。</p>
+<p>这个案例说明：股票赚钱有两条路，分红是一条，资本利得是另一条。公司选哪条，看它拿钱去投资能不能赚更多。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“分红是白送钱，账户多了一笔，不拿白不拿。”</strong></li>
+</ul>
+<p>除息日股价会按分红金额下调。10元股价分0.3元，变成9.7元，加0.3元现金，总资产还是10元。公司账上少了现金，股价跟着减。分红不是凭空生钱，是把公司利润搬到你口袋。持股短，还要交10%到20%的税。白送的感觉，来自只看现金增加、没看股价下调。</p>
+<ul>
+<li><strong>误解二：“除息后股价跌了，我亏了。”</strong></li>
+</ul>
+<p>跌的是价格标签，不是总资产。除息前10元，除息后9.7元加0.3元现金，一分没少。真正决定赚亏的，是除息后股价能不能填权。公司继续赚钱，9.7元涨回10元，你赚到分红；公司变差，9.7元跌到8元，你才亏。把除息当亏损，是把账本调整当成了市场下跌。</p>
+<ul>
+<li><strong>误解三：“公司净利润高，股票一定涨，也一定分红。”</strong></li>
+</ul>
+<p>净利润是过去一年的账。公司可以拿它扩产、还债、补现金流（账上实际进出的钱），不分红。股价看的是未来净利润，不是去年净利润。举例：公司赚50万元，只分10万元，留40万元开新店。如果新店赚钱，股价可能涨；如果新店亏钱，股价可能跌。还有一种情况：净利润50万元，但货款还没收回来（应收账款，货卖了钱还没到账），账上现金紧，想分也分不出。看净利润，也要看现金。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>净利润</td><td>公司一年收入减掉成本、费用和税，最后剩下的钱；负数就是亏损。</td></tr>
+<tr><td>现金分红</td><td>公司把净利润的一部分，按持股数发现金给股东，也叫派息。</td></tr>
+<tr><td>除息</td><td>分红当天股价按每股分红金额下调，公司账上现金少了，股价跟着减。</td></tr>
+<tr><td>填权</td><td>除息后股价涨回除息前的价格；涨回去叫填权，涨过头叫超填。</td></tr>
+<tr><td>资本利得</td><td>低买高卖赚的差价；8元买12元卖，4元就是资本利得。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜股价为什么涨跌：短期看供求与情绪，长期看公司赚钱能力</h2>
+<p>发工资那天，小周做了三件事：还房贷、转 2000 元进货币基金、打开手机看一眼自己买的那 100 股。屏幕上跳出两条新闻。第一条：A 公司年报出来，净利润同比涨了 30%，当天股价跌 5%。第二条：B 公司净利润同比跌 10%，当天股价涨 6%。小周把手机放下又拿起来：赚钱的跌，亏钱的涨，这市场是不是乱来？</p>
+<p>不是乱来。股价有两套定价逻辑，一套管几天到几个月，一套管三年到五年。短的那套，是买卖双方的供求和情绪；长的那套，是公司一年一年赚回来的净利润。今天用四个新词把这两套逻辑拆开：市值、总股本、流通股、预期差。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>市值</strong>：把这家公司的全部股份，按今天的股价全卖掉，算出来的总钱数。算法只有一条：市值 = 股价 × 总股本。要记住，它是“按今天的价格估出来的数”，不是公司账上躺着的现金。</li>
+<li><strong>总股本</strong>：公司一共发出了多少股。总股本 1000 万股，就是把这家公司切成 1000 万份，每份代表一份股东权利。公司增发新股（再印一批股票卖给别人），总股本变大，你手里那一股占的份额就变薄。</li>
+<li><strong>流通股</strong>：总股本里，此刻真能拿到市场上买卖的那部分。剩下的可能在创始人手里、在持股最多的人手里、在“暂时不许卖”的约定期里。流通股才是决定“多少钱能推动价格”的那个数。</li>
+<li><strong>预期差</strong>：市场原先估的那个数，和后来真实的数，中间那条缝。股价短期反应的，是这条缝的宽窄，不是数字的绝对好坏。真实数好过预期，股价涨；差过预期，股价跌，哪怕它还在赚钱。</li>
+</ol>
+<h3>算一笔账：100 万元买单，怎么顶起 2000 万元市值</h3>
+<p>老王把自家面馆改成了股份公司，叫老王面业。总股本 1000 万股。老王自己拿 600 万股，说了不卖；剩下 400 万股在市场上流通。</p>
+<p><strong>第一步，算市值。</strong></p>
+<p>股价 10 元。</p>
+<p>市值 = 10 元 × 1000 万股 = 1 亿元。</p>
+<p>但市场上真正挂出来卖的，只有 400 万股。按 10 元算，这部分是 4000 万元。剩下 6000 万元市值是纸面上的，一笔都没成交。这一步先记住：市值和“能卖出来的钱”，是两个数。</p>
+<p><strong>第二步，算回本年限。</strong></p>
+<p>老王面业一年净利润 500 万元。</p>
+<p>1 亿元 ÷ 500 万元 = 20 年。意思是按现在的赚钱速度，20 年赚回这个身价。（市场把这个倍数叫市盈率，第 7 天细讲。）</p>
+<p>假设某天股价涨到 20 元，净利润还是 500 万元。市值 = 20 元 × 1000 万股 = 2 亿元。2 亿 ÷ 500 万 = 40 年。</p>
+<p>赚钱能力一点没变，回本年限翻了一倍。多出来的那 20 年，是买的人愿意为“以后”先付的钱。这就是情绪和预期在定价。</p>
+<p><strong>第三步，算小钱怎么撬大市值。</strong></p>
+<p>某个星期二，市场上挂出来卖的只有 10 万股。有人拿 100 万元进来买：100 万 ÷ 10 元 = 10 万股，正好把当天的卖单吃干净。他还想买，只能出高价，出到 12 元才有人肯卖。</p>
+<p>股价从 10 元到 12 元，涨 20%。</p>
+<p>市值 = 12 元 × 1000 万股 = 1.2 亿元，比原来多 2000 万元。</p>
+<p>100 万元的买单，顶起 2000 万元市值，20 倍。</p>
+<p>原因在定价方式：成交价只看最后成交的那一笔，市值却要拿这个价乘上全部 1000 万股。老王手里那 600 万股一股没动，账面也跟着多了 1200 万元。这是简化模型，真实市场里卖单源源不断，但方向就是这个方向：流通股越少，同样的钱把价格推得越猛。</p>
+<p><strong>第四步，算预期差。</strong></p>
+<p>年初，市场把门店数、客流、面粉价格算了一遍，估老王面业今年净利润 400 万元。</p>
+<p>年底真账出来：500 万元。</p>
+<p>预期差 = 500 万 − 400 万 = +100 万元，比预期好 25%。</p>
+<p>20 倍的回本年限可能被抬到 25 倍：500 万 × 25 = 1.25 亿元市值，对应股价 1.25 亿 ÷ 1000 万股 = 12.5 元。</p>
+<p>反过来，年初市场估的是 600 万元，实际只做到 500 万元。预期差 = 500 万 − 600 万 = −100 万元。</p>
+<p>同样的 500 万元利润，回本年限可能被压到 15 倍：500 万 × 15 = 7500 万元市值，股价 7.5 元。</p>
+<p>同一家公司，同样的 500 万元净利润，股价可以是 7.5 元，也可以是 12.5 元。差出来的那 5 元，就是预期差。</p>
+<h3>真实世界的历史例子：一家被情绪推到顶，一家被预期砸到底</h3>
+<p><strong>例一，2007 年中国石油：1830 亿股总股本，40 亿股流通股。</strong></p>
+<p>2007 年 11 月 5 日，中国石油在上海上市。发行价 16.70 元，当天开盘 48.60 元，收盘 43.96 元。总股本 1830 亿股。按首日收盘价算，市值 = 43.96 元 × 1830 亿股 ≈ 8 万亿元，是当时全球市值最大的公司。</p>
+<p>它的 A 股流通股只有 40 亿股，占总股本 2% 出头。上市首日买卖双方成交的钱约 700 亿元——一大笔买盘挤在一小撮可卖的股份上，价格被抬到了 48 元。</p>
+<p>再看盈利：2007 年净利润 1456 亿元。8 万亿 ÷ 1456 亿 ≈ 55 年回本。</p>
+<p>后面的事：油价回落，利润下滑。到 2020 年，股价跌到 4 元附近，市值不到 8000 亿元，比上市首日跌去约九成。</p>
+<p>两层逻辑都在这只股票身上。短期，40 亿流通股遇上一大笔钱，价格由情绪定；长期，55 年回本的价钱要靠利润一年一年填，填不上就跌回来。</p>
+<p><strong>例二，2012 到 2014 年的贵州茅台：利润还在涨，股价先跌一半。</strong></p>
+<p>2012 年 7 月，茅台股价最高约 266 元。接着是 2012 年底限制公款消费、11 月白酒塑化剂事件，市场对高端白酒的预期转向。2014 年 1 月，股价最低 118 元，跌了约 56%。</p>
+<p>看利润：2012 年净利润 133 亿元，2014 年 153 亿元，两年还涨了 15%。</p>
+<p>跌的不是利润，是预期。市场原先按“每年涨三成”给价，后来改成“能持平就算赢”。同样的 153 亿元利润，愿意付的价钱从二十倍出头压到十倍上下。</p>
+<p>后来预期修复，2021 年 2 月股价最高到 2627 元。</p>
+<p>两个例子差在哪：中石油是预期太高、利润跟不上；茅台是利润还在、预期先崩。共同点只有一条：短期定价的是预期差，长期定价的是净利润。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“股价跌了，公司就亏钱了。”</strong> 股价是股东之间互相买卖的成交价，钱不进公司账。公司拿到钱是在 IPO 那一刻。中石油 2020 年市值不到 8000 亿元，那一年它的净利润还有 190 亿元。跌掉的是股东的账面财富，不是公司账上的现金。这是两本账。</li>
+<li><strong>误解二：“市值 1 万亿，公司账上就有 1 万亿。”</strong> 市值 = 股价 × 总股本，是按最后一笔成交价给全部股份估的价。老王面业一股成交在 10 元，市值就是 1 亿元，公司账上可能只有 500 万元。真要把 1000 万股一次全砸出去，价格会一路往下掉，卖不到 1 亿元。市值是标价，不是存款。</li>
+<li><strong>误解三：“净利润涨，股价就该涨。”</strong> 股价反应的是预期差。市场早估到涨 30%，真涨 30% 只算“符合预期”，股价可以不动，甚至跌——因为有人等的是 50%。反过来，市场估着要跌 50%，实际只跌 10%，这是好消息，股价会涨。比的不是好坏，是“比想的好多少”。</li>
+</ul>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>市值</td><td>股价乘上总股本，按今天的成交价给整个公司标的价，不是公司账上的现金。</td></tr>
+<tr><td>总股本</td><td>公司一共发出的股份总数，等于把公司切成多少份，增发新股就会变大。</td></tr>
+<tr><td>流通股</td><td>总股本里当下真能在市场上买卖的那部分，它越少，同样的钱把价格推得越猛。</td></tr>
+<tr><td>预期差</td><td>市场原先估的数和后来真实的数之间的差，短期股价涨跌主要看这条缝。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<ol>
+<li><strong>打开财经 App，验证市值。</strong> 搜一只你听过的上市公司，记下最新价、总股本、总市值。用“最新价 × 总股本”，看结果是不是接近总市值。市值就是市场给整家公司开的价。</li>
+</ol>
+<ol>
+<li><strong>找到一次现金分红。</strong> 在股票详情页找“分红”或“公司资料”，看最近一次现金分红：每 10 股派几元。除以 10，算出每股拿多少现金；再看除息日是哪天。除息后，股价会先扣掉这笔现金。</li>
+</ol>
+<ol>
+<li><strong>比两家同行公司。</strong> 搜两家你熟悉的同行公司，记录市值和最近一年净利润。算“市值 ÷ 净利润”，得到市场愿意为每 1 元净利润付多少钱。数字高的那家，市场对它的未来更乐观。这里就藏着预期差。</li>
+</ol>
+<h3>间隔复习题（第 6 天）</h3>
+<ol>
+<li><strong>1 天前：债券。</strong> 小王买入一张国债，票面利率 3%，还有 2 年到期，买入价 100 元。半年后，新发同期限国债的票面利率升到 4%。他去二手债券市场卖，卖价最可能高于还是低于 100 元？这体现哪个风险？</li>
+</ol>
+<p><em>(参考答案：低于 100 元。旧债每年只给 3 元，新债给 4 元，旧债要更便宜才有人接。这是利率风险，久期越长越敏感。)</em></p>
+<ol>
+<li><strong>3 天前：GDP。</strong> 去年名义 GDP 是 100 万亿元，今年 110 万亿元，物价涨 3%。今年实际 GDP 大致增长多少？</li>
+</ol>
+<p><em>(参考答案：约 6.8%。先剔除物价：110 ÷ 1.03 ≈ 106.8；比 100 增长约 6.8%。名义增长 10%，其中约 3 个点是物价。)</em></p>
+<ol>
+<li><strong>3 天前：PMI。</strong> 某月 PMI 是 49.2，上月 50.3。环比升还是降？在荣枯线哪边？制造业在扩张还是收缩？</li>
+</ol>
+<p><em>(参考答案：环比降 1.1 个点；低于 50 荣枯线；制造业在收缩。)</em></p>
+<ol>
+<li><strong>今日巩固：股票。</strong> 某公司总股本 10 亿股，股价 20 元，最近一年净利润 5 亿元。算市值。市场愿意为每 1 元净利润付多少元？如果大家原预期明年净利润 8 亿元，实际只 6 亿元，股价更可能受什么影响？</li>
+</ol>
+<p><em>(参考答案：市值 = 20 × 10 = 200 亿元；200 ÷ 5 = 40 元，即市场为每 1 元净利润付 40 元；实际比预期少 2 亿元，预期差为负，股价更可能下跌。)</em></p>
+<h3>明日预告</h3>
+<p>明天不学新词，先给你做一次财务体检。你会第一次看清：家里的钱分几堆，哪一堆不能动。</p>
+<p>第一件事：家庭资产负债表（把能卖成钱的东西和要还的钱列成一张表）与现金流量表（记录钱从哪来、花到哪去）。很多人以为自己“有房有车”，表一列，可能手头现金很紧。</p>
+<p>第二件事：先保障再投资。应急备用金（突然失业、生病时能立刻拿出的现金）要放多少？基础保障防线（先用一笔小钱挡住大病、意外的大额支出）先补哪块？</p>
+<p>第三件事：四笔钱框架（把资金按用途分成四笔）和第一周综合小测。小测会把股票、债券、GDP、PMI 混在一起考。哪道题会卡住你？明天见。</p>
+</article>
+<nav class="pager">
+  <a href="day_05.html">← 上一课（第 5 天）</a>
+  <a href="day_07.html">下一课（第 7 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜股票是什么：股份公司、股东权利、上市与IPO</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜股票怎么赚钱：企业盈利、分红派息、除权除息、买卖价差</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜股价为什么涨跌：短期看供求与情绪，长期看公司赚钱能力</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

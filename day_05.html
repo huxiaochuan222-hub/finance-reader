@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 5 天｜稳健资产底座：债券与债券基金</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_05">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 5 天｜稳健资产底座：债券与债券基金</h1>
+<div class="meta-strip">
+  <span>📝 约 8,918 字</span>
+  <span>⏱ 预计 25 分钟</span>
+  <span>📑 共 5 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<blockquote>
+<p><strong>今日导读</strong>：今天是周日，除了正课的三个模块，文末附有一份<strong>本周市场动态与延伸阅读周报</strong>，严格只用我们已经学过的词来拆解最近一周的真实市场波动。</p>
+</blockquote>
+<p>昨天你搞懂了基金、余额宝和银行理财：钱交给别人管，赚的是利息和资产涨价。今天往下走一层——这些稳健产品背后，装的最主要东西就是债券（借条，今天细讲）。你买余额宝拿 1.5%，隔壁老王去年买债基拿 4%，今年却亏了本金。同一类东西，差别在哪？</p>
+<ul>
+<li><strong>模块一</strong>：债券到底是什么。国家向你借钱打的欠条长什么样？票面利率写 3%，为什么到手可能不是 3%？国债、地方债、企业债，谁的欠条更硬？</li>
+<li><strong>模块二</strong>：利率一涨，债券价格就跌，这个跷跷板怎么压。你手里的老欠条没到期，为什么会在二手市场（转手买卖的地方）掉价？久期越长，为什么跌得越狠？</li>
+<li><strong>模块三</strong>：欠条也会赖账。信用评级看什么？纯债基金和二级债基差在哪，为什么后者可能多亏一截？短债和中长债，又该怎么按用钱的期限挑？</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜债券是什么：国债、地方债、企业债、票面利率、到期日</h2>
+<p>2026 年 12 月，老李发了工资，手机银行弹出三条“借钱”消息。第一条：国债，中央政府借钱打的欠条。第二条：地方债（地方政府借钱打的欠条，还钱靠地方财政）。第三条：企业债（企业借钱打的欠条）。三条消息都写着“票面利率”，数字一个比一个高。老李盯着 10 万元存款，心里冒出三个问题：企业债利息高，是不是白送？票面利率 3%，为什么有人说到手能有 5%？到期日（约定还本的那一天）写 3 年后，中间急用钱怎么办？这节就用 10 万元，把债券、国债、信用债、票面利率、到期收益率这五个词算清楚。算完，你再看手机银行那三行字，就不会只盯着利息高低。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>债券</strong>：一张可以转手买卖的借条。借条上写清楚：借多少本金、每年给多少利息、哪一天还本。你把钱借出去，拿到这张借条；别人也可以从你手里买走这张借条。债券不是存款，价格会变，借钱方也可能不按约定还钱。</li>
+</ol>
+<ol>
+<li><strong>国债</strong>：中央政府借钱打的欠条。人民币国债持有到期，通常按约定还本付息，所以常被当作“无风险利率”的参照。注意，这是指持有到期；如果你中途卖出，卖出价会变，可能赚也可能亏。</li>
+</ol>
+<ol>
+<li><strong>信用债</strong>：政府以外的借钱方打的欠条，主要是企业。关键词是“信用”，也就是还钱靠不靠谱。企业债就是信用债的一种。企业生意好，利息照付；生意断粮，利息和本金都可能违约（到期没按约定还钱）。信用债利息通常比国债高，多出来的利息，补的是“可能不还钱”的坑。</li>
+</ol>
+<ol>
+<li><strong>票面利率</strong>：欠条面上写明的年利息比例，按面值（一张欠条上写的本金数，通常 100 元）算。一张 100 元欠条写票面利率 3%，每年就按 100 元发 3 元利息。票面利率是欠条印好的数字，不等于你买入后的实际收益率。</li>
+</ol>
+<ol>
+<li><strong>到期收益率</strong>：按你今天的买入价，一直拿到到期日，把每年利息和到期还本一起算，折成年化收益。简化说，你花 98 元买一张一年后还 100 元、票面利率 3% 的欠条，赚 5 元，5÷98＝5.10%，这 5.10% 就是这笔买卖的到期收益率。票面利率看欠条，到期收益率看买入价。</li>
+</ol>
+<h3>算一笔账：10 万元买三张“欠条”，利息差多少</h3>
+<p>假设老李有 10 万元，面前有三张欠条，面值都是 100 元，期限都是 3 年。国债票面利率 2.0%，地方债 2.3%，企业债 3.5%。先不看价格波动，只算票面利息。</p>
+<p><strong>第一步，算张数。</strong></p>
+<p>10 万元 ÷ 100 元＝1000 张。老李买任何一种，都是 1000 张，本金 10 万元。</p>
+<p><strong>第二步，算每年利息。</strong></p>
+<p>国债：1000×100×2.0%＝2000 元。</p>
+<p>地方债：1000×100×2.3%＝2300 元。</p>
+<p>企业债：1000×100×3.5%＝3500 元。</p>
+<p>企业债每年比国债多 1500 元，3 年单利多得 4500 元。这就是高利息的吸引力。</p>
+<p><strong>第三步，算到期拿回多少。</strong></p>
+<p>国债 3 年利息：2000×3＝6000 元；到期拿 100000＋6000＝106000 元。</p>
+<p>地方债 3 年利息：2300×3＝6900 元；到期拿 106900 元。</p>
+<p>企业债 3 年利息：3500×3＝10500 元；到期拿 110500 元。</p>
+<p><strong>第四步，换一个买入价，票面利率就“骗人”了。</strong></p>
+<p>假设一张国债面值 100 元，票面利率 3%，一年后到期。老李不走运，买入价是 98 元。他花 98×1000＝98000 元，买 1000 张。一年后拿利息 3000 元，再拿本金 100000 元，共 103000 元。赚 103000－98000＝5000 元。到期收益率＝5000÷98000＝5.10%。票面利率写 3%，到期收益率却是 5.10%。因为买入价低于面值，少花的 2 元也成了收益。</p>
+<p><strong>第五步，如果买入价是 102 元。</strong></p>
+<p>老李花 102×1000＝102000 元。一年后拿回 103000 元，赚 1000 元。到期收益率＝1000÷102000＝0.98%。票面利率仍是 3%，到期收益率只剩 0.98%。买贵了，收益被买入价吃掉。</p>
+<p><strong>第六步，扣掉通货膨胀再看。</strong></p>
+<p>假设 CPI 同比 3%。国债票面利率 3%，名义收益 3000 元，实际收益大约为 0。到期收益率 5.10% 那笔，实际收益约（1＋5.10%）÷（1＋3%）－1≈2.04%。账面上的利息，要扣掉物价上涨，才是购买力增加。</p>
+<p><strong>第七步，高利息补的是什么。</strong></p>
+<p>企业债每年多 1500 元，补的是企业可能不还钱的风险。假设企业债最后损失 5 万元本金，靠每年多 1500 元利息补回来，需要 50000÷1500≈33.3 年。多拿利息之前，先看本金能不能回来。</p>
+<h3>真实世界的历史例子：2014 年超日债与 2023 年硅谷银行</h3>
+<p><strong>中国案例：2014 年“11 超日债”利息违约。</strong></p>
+<p>2012 年，上海超日太阳能发行“11 超日债”，规模 10 亿元，票面利率 8.98%，2017 年到期。按票面算，10 亿元每年利息 8980 万元。2014 年 3 月，到了付息日，公司公告无法全额支付，当时只凑出 400 万元。这成了中国第一只公开交易的企业债利息违约。注意时间：到期日是 2017 年，本金还没到还的时候，利息先断了。票面利率 8.98% 很高，高利息背后是企业还钱能力出了问题。这个案例打碎了“企业债保本保息”的旧想法，也让“打破刚兑”从口号变成真事。</p>
+<p><strong>海外案例：2023 年硅谷银行倒闭。</strong></p>
+<p>2022 年末，美国硅谷银行持有大量准备拿到到期日的债券（会计上叫“持有至到期证券”），规模约 913 亿美元，账上浮亏（还没卖出，账上先算亏损）约 151 亿美元。原因不复杂：美国央行把利率往上调，新债利息变高，旧债票面利率低，旧债价格就跌。2023 年 3 月，银行卖出约 210 亿美元债券，亏了约 18 亿美元，又要找钱 22.5 亿美元。消息一出，很多客户同时来取钱，形成挤兑（大家同时取钱）。3 月 10 日，监管机构接管银行。债券价格跌，到期收益率升；旧债票面利率没变，但按新价格买入的人，到期收益率变高了。票面利率和到期收益率，在这里分得很开。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“国债没有风险，债券保本保息。”</strong></li>
+</ul>
+<p>人民币国债持有到期，通常按约定还本付息，常被当作无风险利率的参照。但中途卖出，价格会变。海外国债也会让债权人吃亏。信用债更直接：超日债票面利率 8.98%，利息照样断。债券的“保本保息”，要看借钱方、看持有到期、看有没有违约。</p>
+<ul>
+<li><strong>误解二：“票面利率 3%，我就能赚 3%。”</strong></li>
+</ul>
+<p>票面利率按面值算，到期收益率按买入价算。98 元买入、一年后拿 103 元，到期收益率 5.10%；102 元买入、一年后拿 103 元，到期收益率 0.98%。同一个票面利率 3%，买入价不同，到手收益差 4 倍多。看债券，先看买入价，再看票面利率。</p>
+<ul>
+<li><strong>误解三：“利息高的债一定更划算。”</strong></li>
+</ul>
+<p>企业债每年比国债多 1500 元，10 万元 3 年多 4500 元。可一旦损失 5 万元本金，要靠多出来的利息补 33.3 年。高利息通常对应还钱能力弱、期限长、急用钱时不好卖。多拿利息之前，先算本金能不能回来。</p>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>债券</td><td>一张可以转手买卖的借条，写明借多少、每年给多少利息、哪天还本。</td></tr>
+<tr><td>国债</td><td>中央政府借钱打的欠条，人民币国债常被当作无风险利率的参照。</td></tr>
+<tr><td>信用债</td><td>政府以外的借钱方，主要是企业，还钱靠自身，利息通常更高，可能违约。</td></tr>
+<tr><td>票面利率</td><td>欠条面上写明的年利息比例，按面值算，不等于你买入后的实际收益率。</td></tr>
+<tr><td>到期收益率</td><td>按今天的买入价，一直拿到到期日，把利息和还本算成年化收益。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜利率涨，债券为什么跌：债券价格和市场利率的跷跷板</h2>
+<p>王姐去年把10万元放进一只债券基金（拿大家的钱主要去买债券的公募基金）。今年3月，手机弹出新闻：央行降息。她心里一紧——利率降了，债券利息不也跟着降？打开账户，单位净值涨了。6月，新闻换成“市场上借钱变贵、利率回升”，她再看账户，净值跌了。</p>
+<p>她给客服打电话：债券不就是借钱收利息、到期还本吗，怎么净值天天红一天绿一天？</p>
+<p>这个问题，问到了债券市场最要紧的一条规律：利率和债券价格，坐在跷跷板两头。利率这头翘起来，债券价格那头就落下去。看懂这条，你就能看懂债基净值为什么忽上忽下，也能明白“保本”的债券为什么会让银行亏掉上百亿美元。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>二手债券市场</strong>：债券刚发行时，你从发债的人手里买，那是一手。发行完了，债券像二手房一样在市场里转手，你卖给张三，张三再卖给李四，这就是二手债券市场。中国的二手债券大多在银行间市场成交——那是银行、基金、保险公司互相买卖债券的大批发市场，单笔动辄上千万元。交易所市场也有，普通人开个证券账户（买卖股票、债券的账户）就能参与。</li>
+</ol>
+<ol>
+<li><strong>债市跷跷板</strong>：市场利率往上走，已经发出去的债券价格往下走；市场利率往下走，债券价格往上走。一头起来，另一头落下。原因不复杂：新债利息高了，老债利息低，老债想卖出去，只能降价。</li>
+</ol>
+<ol>
+<li><strong>久期</strong>：两个意思。直觉上，久期是你收回本金和利息的平均等待时间，一笔5年期的普通债券，久期大约4到5年。算术上，久期是利率每变动1个百分点、债券价格反向变动的百分比。久期5年，利率涨1个百分点，价格大约跌5%。这是简化模型，真实价格还会有一点偏差。</li>
+</ol>
+<ol>
+<li><strong>利率风险</strong>：市场利率变化，让手里债券价格上下跳的风险。久期越长，利率风险越大。1年期债券，利率涨1个百分点，价格只跌约1%；10年期国债，同样涨1个百分点，价格跌约8%。</li>
+</ol>
+<h3>算一笔账：10万元买老债券，利率涨1个点，账上少多少</h3>
+<p>老张2026年1月花10万元买了一只债券。面值100元，票面利率3%，每年付一次利息，5年后还本。他买1000张，每张100元，正好10万元。买入时，市场上新发的同期限债券，到期收益率也是3%。老张锁定每年3000元利息，5年后拿回10万元本金。</p>
+<p><strong>第一步，看利率变了没有。</strong></p>
+<p>2026年7月，市场利率上升。新发行的5年期同类债券，票面利率提到4%。买新债，100元面值每年拿4元；老张手里的老债，每年只拿3元。</p>
+<p><strong>第二步，老债还能卖100元吗？</strong></p>
+<p>卖不动。买家会算账：同样花100元，买新债每年拿4元，买老债每年拿3元。老张想卖，只能降价，降到买家觉得“便宜到能补回那1元利差”为止。</p>
+<p><strong>第三步，算出降价的底线。</strong></p>
+<p>老债未来5年的现金流：第1年到第4年，每年3元；第5年，3元利息加100元本金，共103元。买家要求年化4%，就要把这些未来的钱按4%折现（把未来的钱按某个利率折算成今天的价钱）。</p>
+<ul>
+<li>第1年：3 ÷ 1.04 = 2.88元</li>
+<li>第2年：3 ÷ 1.04² = 2.77元</li>
+<li>第3年：3 ÷ 1.04³ = 2.67元</li>
+<li>第4年：3 ÷ 1.04⁴ = 2.56元</li>
+<li>第5年：103 ÷ 1.04⁵ = 84.66元</li>
+</ul>
+<p>五项相加：2.88 + 2.77 + 2.67 + 2.56 + 84.66 = 95.54元。</p>
+<p>老债每张从100元跌到95.54元，跌幅4.46%。</p>
+<p><strong>第四步，老张的账。</strong></p>
+<p>1000张 × 95.54元 = 95,540元。10万元变成9.554万元，账面浮亏（没卖出前的账面亏损）4,460元。</p>
+<p>用久期粗算：这只债的久期约4.6年，利率涨1个百分点，价格跌约4.6%，10万元亏约4,600元。和精确算出的4,460元差一百多块，方向、量级都对。这是简化模型，够用了。</p>
+<p><strong>第五步，如果利率反向走。</strong></p>
+<p>假设7月市场利率从3%降到2%，新债票面利率只有2%。老债每年3元，成了抢手货。同样折现：</p>
+<ul>
+<li>3 ÷ 1.02 = 2.94元</li>
+<li>3 ÷ 1.02² = 2.88元</li>
+<li>3 ÷ 1.02³ = 2.83元</li>
+<li>3 ÷ 1.02⁴ = 2.77元</li>
+<li>103 ÷ 1.02⁵ = 93.29元</li>
+</ul>
+<p>合计：2.94 + 2.88 + 2.83 + 2.77 + 93.29 = 104.71元。</p>
+<p>每张涨到104.71元，1000张值104,710元，浮盈4,710元。利率跌1个点，价格涨约4.7%。跷跷板两头都动。</p>
+<p><strong>第六步，浮亏是不是真亏？</strong></p>
+<p>看老张卖不卖。他要是持有到期，每年照拿3000元利息，第5年拿回10万元本金，一分不少，买入时锁定的到期收益率就是3%。那4,460元浮亏，只是“如果今天卖”的报价。他一旦中途卖出，浮亏就变成真亏。这就是利率风险：不卖，它咬不到你；要卖，它立刻咬人。</p>
+<h3>真实世界的历史例子：2013年钱荒与2023年硅谷银行</h3>
+<p><strong>案例一：2013年6月，中国银行间市场“钱荒”。</strong></p>
+<p>2013年6月20日，银行之间借一天钱的利率报价（隔夜SHIBOR）报了13.44%，银行间质押式回购（拿债券做抵押互相借钱）的隔夜利率盘中一度冲到30%。银行之间借钱都要付这么高的代价。央行没有立刻大规模投放资金。</p>
+<p>短期利率飙升，立刻传到债券市场。10年期国债的到期收益率从5月末约3.4%升到6月末约3.6%以上，到11月摸到4.7%左右。用久期算：10年期国债久期约8年，利率升1.2个百分点，价格跌约9%到10%。2013年不少债券基金全年收益为负。这就是债市跷跷板：市场上借钱一紧，老债券价格就往下掉。</p>
+<p><strong>案例二：2023年3月，美国硅谷银行倒闭。</strong></p>
+<p>2020年到2021年，硅谷银行吸收了大量存款，把约910亿美元投进债券，打算持有到期。这批债券平均票面收益率只有1.79%，久期约6.2年。2022年，美国央行（美联储）把政策利率（央行定的基准利率）从接近0一路加到4.25%—4.5%。</p>
+<p>按久期粗算：利率升约4个百分点 × 久期6.2年 ≈ 债券价格跌25%。910亿美元的债券，账面浮亏两百多亿美元。实际披露的未实现亏损约151亿美元，因为债券构成和利率变动时点不完全一致，量级对得上。</p>
+<p>存款人一看银行亏钱，一天之内提走420亿美元。3月10日，这家两千多亿美元体量的银行被监管机构接管。它没有放错贷款，也没有被骗，就倒在“利率涨、债券跌”这一条规律上。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“债券保本，不会亏。”</strong></li>
+</ul>
+<p>债券保本有两个前提：发债人不违约（借了钱到期不还），你持有到期。中途卖出，价格随利率变，可能亏。信用债（企业发的债）还可能违约，本金都拿不回。2022年，衡量美国债券整体涨跌的彭博美国综合债券指数跌了约13%，是1976年以来最差的一年。国债也会亏，亏在价格上，不亏在本金兑付上。</p>
+<ul>
+<li><strong>误解二：“利率涨了，我拿的利息也跟着涨。”</strong></li>
+</ul>
+<p>老债券的票面利率写死在合同里，3%就是3%，市场利率涨到4%也不会多给你一分。变的只是别人愿意出多少钱买你这张债。想吃4%的利息，只能卖掉老债去买新债，而卖老债就得接受降价。</p>
+<ul>
+<li><strong>误解三：“短期债和长期债差不多，随便买。”</strong></li>
+</ul>
+<p>差在久期。1年期债券久期约1年，利率涨1个百分点，价格跌约1%；10年期国债久期约8年，同样涨1个百分点，价格跌约8%。同样10万元，一个亏约1,000元，一个亏约8,000元。钱多久不用，就配多久的债，这是债券投资第一道算术题。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>二手债券市场</td><td>债券发行后转手买卖的市场，中国主要在银行间市场成交，机构单笔上千万元。</td></tr>
+<tr><td>债市跷跷板</td><td>市场利率涨，已发债券价格跌；利率跌，债券价格涨，两头反向动。</td></tr>
+<tr><td>久期</td><td>收回本息的加权平均时间；也用来粗算利率每动1个百分点、债券价格反向动几个百分点。</td></tr>
+<tr><td>利率风险</td><td>市场利率变化让债券价格上下跳的风险，久期越长，这个风险越大。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜违约与债券基金：信用评级、纯债基金、二级债基</h2>
+<p>发工资那天，你把 8 万元从活期存款转去买了一只债券基金。手机页面写着“近一年收益 4.1%”。你觉得这比定期存款强，风险等级 R2，也不高。</p>
+<p>三个月后你再看，账面少了 900 元。你翻新闻，说某家房企的债券没按时付利息。你不明白：我买的是基金，又不是那家公司的债券，怎么也亏？</p>
+<p>再往下想更糊涂。有的债券基金名字后面带“短债”，有的带“二级”，有的什么都不带。销售说“纯债更稳”，朋友说“二级债基涨得多”。同样是债券基金，差别在哪？</p>
+<p>这一模块就解决这三个问题：债券怎么会赖账，赖账的风险怎么定价，普通人的债券基金到底分几种、各自在赌什么。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>违约</strong>：借钱的人到期没按约定还本付息。不是“还得晚一点”，是白纸黑字的约定没兑现。国债的借钱人是政府，违约概率极低；信用债的借钱人是企业，违约是真会发生的。判断一笔信用债怕不怕违约，要看三件事：借钱人是谁、借多久、有没有抵押或担保。</li>
+</ol>
+<ol>
+<li><strong>信用利差</strong>：好借钱人和差借钱人之间的利率差。国债被当成最安全的借钱人，它的到期收益率是基准。一家企业发债，票面利率必须比同期国债高出一截，高出的这一截就是信用利差。市场越怕它赖账，这一截越宽。它是市场给“违约可能性”标的价，天天在变。</li>
+</ol>
+<ol>
+<li><strong>短债基金</strong>：只买剩余期限很短的债券的基金，通常一年以内。久期短，利率风险小，净值波动也小。它赚的是票息和短端利率的钱，年化收益通常比货币基金高一点，但不像货币基金那样保本。</li>
+</ol>
+<ol>
+<li><strong>中长债基金</strong>：买剩余期限较长的债券，常见三年、五年甚至十年。票面利率更高，但久期长，利率一动，净值晃得厉害。降息周期它涨得欢，加息或利率上行它会跌。收益和波动是一枚硬币的两面。</li>
+</ol>
+<ol>
+<li><strong>二级债基</strong>：大部分钱买债券，同时允许拿不超过两成的仓位买股票，还能参与打新股。名字里的“二级”指它能在二级市场买股票。它的波动比纯债基金大，牛市涨得多，熊市跌得也比纯债狠。它其实是“债券打底、股票加辣”。</li>
+</ol>
+<p>记住一条线：纯债基金（短债、中长债）只碰债券；二级债基会沾股票。这条线决定了它们的风险等级，也决定了你该有什么样的心理准备。</p>
+<h3>算一笔账：10 万元买三种债基，一年后各剩多少</h3>
+<p>设一个具体场景。2026 年 12 月，老陈手里有 10 万元闲钱，三年内不用。他看中三只基金，各投一部分太麻烦，干脆分别算清楚，看哪只适合自己。</p>
+<p>先定基准：同期一年期国债到期收益率 1.6%。这是“最安全的借钱人”给的价，也是信用利差的起算点。</p>
+<p><strong>第一步，算短债基金。</strong></p>
+<p>短债基金持有的债券剩余期限平均 0.8 年，组合到期收益率约 2.4%。这个 2.4% 里，1.6% 是国债基准，0.8% 是信用利差——它买的是一批高等级企业短债，市场认为这些企业赖账概率很低，所以只多要 0.8 个百分点。</p>
+<p>一年票息收入：10 万 × 2.4% = 2400 元。</p>
+<p>但净值会晃。假设这一年里市场利率上行了 0.3 个百分点，短债久期 0.8 年，净值大约跌：0.3% × 0.8 = 0.24%，即 10 万 × 0.24% = 240 元。</p>
+<p>年末大致：100000 + 2400 − 240 = 102160 元。实际收益 2.16%。比货币基金强，但离“稳稳 4%”差得远。</p>
+<p><strong>第二步，算中长债基金。</strong></p>
+<p>组合平均剩余期限 5 年，到期收益率 3.0%——基准 1.6% 加 1.4% 信用利差，因为它买的企业债期限更长、等级略低。</p>
+<p>一年票息：10 万 × 3.0% = 3000 元。</p>
+<p>关键在久期。久期 4.5 年，如果利率上行 0.3 个百分点，净值约跌：0.3% × 4.5 = 1.35%，即 1350 元。</p>
+<p>年末：100000 + 3000 − 1350 = 101650 元，实际收益 1.65%。</p>
+<p>反过来，如果这一年降息 0.3 个百分点，净值涨 1.35%，年末变成 100000 + 3000 + 1350 = 104350 元，收益 4.35%。</p>
+<p>同一只基金，利率往哪走，结果差一倍多。这就是久期的威力。</p>
+<p><strong>第三步，算二级债基。</strong></p>
+<p>假设它 80% 买债、20% 买股票。债券部分到期收益率 3.2%，股票部分当年涨了 12%。</p>
+<p>债券部分：8 万 × 3.2% = 2560 元。</p>
+<p>股票部分：2 万 × 12% = 2400 元。</p>
+<p>合计 4960 元，收益 4.96%。</p>
+<p>但如果股票部分跌了 15%：2 万 × (−15%) = −3000 元。债券赚 2560 元，净亏 440 元，收益 −0.44%。</p>
+<p><strong>第四步，把三种放一起看。</strong></p>
+<p>短债：最差约 2%，最好约 3%。</p>
+<p>中长债：利率上行能到 1.6%，利率下行能到 4.4%。</p>
+<p>二级债基：股票涨能到 5%，股票跌可能亏。</p>
+<p>这就是“收益从哪来”的账。你要多赚，就得先认清自己在承担哪一种风险：是违约风险、利率风险，还是股票波动。</p>
+<h3>真实世界的历史例子：两次违约潮教会市场的事</h3>
+<p><strong>例子一：2018 年中国信用债违约潮。</strong></p>
+<p>2018 年，国内信用债市场出现一轮集中违约。全年新增违约主体 40 多家，涉及债券规模超过 1000 亿元，民营企业占了大头。那年金融去杠杆、社融增速回落，一些靠“借新还旧”运转的企业突然续不上钱，违约就发生了。</p>
+<p>市场反应很直接：信用利差迅速走阔。低等级民企债的收益率比同期国债高出几百个基点，而在此之前，这个差距只有一百多个基点。持有这些债券的债基，净值明显回撤；只买国债和高等级债的纯债基金，回撤小得多。</p>
+<p>这件事给普通人的教训：信用利差不是固定数字，它会在恐慌时突然变宽。你买债基，等于把“挑哪些借钱人”这件事交给了基金管理人。基金管理人挑得准不准，直接决定你的本金安不安全。</p>
+<p><strong>例子二：2022 年英国养老金与国债市场的连锁反应。</strong></p>
+<p>2022 年 9 月，英国政府公布大规模减税计划，市场担心财政赤字扩大，英国长期国债收益率在几周内急升。30 年期英国国债收益率从约 3.7% 一度冲到 5% 以上，涨幅超过一个百分点。</p>
+<p>长久期国债价格暴跌，持有大量长久期国债的养老金基金被迫追加保证金，只能抛售资产，进一步压低债价，形成踩踏。英国央行不得不紧急入场买债，才把局面稳住。</p>
+<p>这件事的关键词是久期。同样是国债，几乎没有违约风险，但久期一长，利率风险可以把机构逼到墙角。你买中长债基金，承担的主要不是违约风险，而是这种利率风险。</p>
+<p>两个例子放在一起看：一个讲信用利差，一个讲久期。债券基金的风险，基本就在这两条线上。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“债券基金是债，债就是保本的。”</strong></li>
+</ul>
+<p>错。债券基金是基金，净值化运作（每天按市价重估），没有刚性兑付。它持有的债券价格会随利率和信用利差变动，净值就会涨跌。2022 年不少中长债基最大回撤超过 2%，短债基金也有回撤。保本的是存款（50 万元以内有存款保险），不是债基。</p>
+<ul>
+<li><strong>误解二：“短债基金和货币基金差不多，随便买。”</strong></li>
+</ul>
+<p>不一样。货币基金按摊余成本法估值，七日年化收益率波动很小；短债基金按市价估值，遇到利率快速上行或信用事件，会破净。它收益高一点，是因为承担了更长的久期和一点信用风险。当活期替代品可以，当存款替代品要想清楚。</p>
+<ul>
+<li><strong>误解三：“二级债基带‘债’字，跌不到哪去。”</strong></li>
+</ul>
+<p>它的股票仓位上限通常 20%，但 20% 的股票跌 30%，对整体净值就是 −6%。加上债券部分的波动，一年亏 5% 并不罕见。买之前看清股票仓位比例和历史最大回撤，别只看近一年收益率排名。</p>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>违约</td><td>借钱的企業到期没按约定还本付息，白纸黑字的承诺没兑现。</td></tr>
+<tr><td>信用利差</td><td>企业债收益率比同期国债高出的那一截，是市场给赖账风险标的价。</td></tr>
+<tr><td>短债基金</td><td>只买一年以内短期债券的基金，久期短、波动小、收益略高于货币基金。</td></tr>
+<tr><td>中长债基金</td><td>买三到十年长期债券的基金，票息更高，但利率一动净值晃得厉害。</td></tr>
+<tr><td>二级债基</td><td>大部分买债券、最多两成买股票的基金，债券打底、股票加辣。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">本周市场动态与延伸阅读周报（截至 2026 年 12 月 06 日 · 周日特辑）</h2>
+<p>本周三条线索，都指向同一个词：利率。海外利率往上，国内银行体系的钱偏松，股市内部涨跌分开。以下依据截至 12 月 4 日的公开报道。</p>
+<h3>一、美国 10 年期国债到期收益率升破 5%：全球无风险利率的标尺在抬高</h3>
+<p>据财联社 12 月 2 日、12 月 4 日报道，市场押注美联储（美国的央行）加息（央行把借钱的利率调高），美国 10 年期国债（美国政府借钱的欠条）的到期收益率重新升破 5%；12 月还有议息会议（决定利率的会议）。公开报道显示，特朗普在就业数据公布前再次催促美联储降息，并批评美联储对通胀过于担心。</p>
+<p>国债到期收益率，是买国债并持有到期能拿到的年化收益率。它升到 5%，意味着“把钱借给美国政府”的回报变高。无风险利率抬高，股票（公司所有权的小份凭证）估值就受压制：同样一份未来利润，放到今天算，值不了那么多钱。这是简化模型。对债券持有人，到期收益率上升，二手债券价格下跌；久期越长，价格跌得越多，利率风险越大。海外这条线，可能压缩其他国家降息的空间，也会让全球资金更挑剔。</p>
+<h3>二、央行投放 8000 亿元中期流动性，DR007 下破 1.30%：存款和货币基金的收益难抬</h3>
+<p>据国际金融报 12 月 3 日、东方财富网 12 月 3 日报道，央行加码中期流动性投放，规模 8000 亿元；同时，公开报道提到央行在短期操作上“收水”（到期收回的钱多于新投放的钱），但月初银行体系的钱仍多，DR007（银行之间借 7 天钱的利率，可以当成银行体系资金松紧的温度计）下破 1.30%。</p>
+<p>央行一边用中期工具向银行放钱，一边让部分短期资金到期回笼。结果是银行借短期钱的利率很低。银行拿钱的成本低，活期存款、定期存款的利率就更难往上走；货币基金的七日年化收益率、万份收益，通常跟着这种短期利率下移。银行靠存贷利差赚钱，贷款利率有 LPR（贷款市场报价利率，银行给优质客户的贷款参考价）牵着，存款利率降得慢，利差变小。普通人看到的，是存款利息少、货币基金万份收益低。短债基金的单位净值对短期利率敏感；利率低时，已经发行的债券价格有支撑，但信用债还有违约和信用利差问题。短债基金也有波动和回撤，并非存款。</p>
+<p>债市跷跷板也在动。财联社 12 月 2 日报道，30 年期国债的到期收益率接近 2.0%，资金持续买入长期国债。到期收益率下降，二手债券价格上升；中长债基金持有这类债券，单位净值会跟着债券价格走。但久期长，利率风险大；利率一旦回升，回撤也会更深。</p>
+<h3>三、A 股主要指数收跌、成交额超两万亿：融资余额三连增，白酒和银行逆市上涨</h3>
+<p>据 21 财经 12 月 4 日报道，A 股（在中国内地上市、用人民币买卖的股票）三大指数（上海、深圳主要股票的价格平均指标）收跌，成交额（当天股票买卖总金额）超两万亿；白酒与银行板块（一组同行业股票）在其他股票下跌时上涨。财联社 12 月 2 日报道，A 股融资余额（借钱买股票、还没还的金额）三连增，TMT（科技、媒体、通信板块的合称）净买额（买入金额减卖出金额）占比近半。</p>
+<p>指数跌，不等于所有股票都跌。银行对存贷利差和利率变化敏感；白酒对消费预期敏感。公开报道只给涨跌结果，没有给出单一原因。融资余额增加，说明有人用借来的钱买股票，波动会放大；这类钱的成本是利息，遇到回撤，卖出压力会更急。估值跷跷板在这里很清楚：海外无风险利率升到 5%，股票估值受压；国内短期利率低，资金又愿意找有确定性的方向。买公募基金的人，看的是基金份额对应的单位净值，不是指数点位；指数跌，基金可能跌，也可能因为持仓不同而涨。先看风险等级 R1-R5，再看最大回撤，比猜明天涨跌有用。</p>
+<p>本周可复查的公开线索：财联社 12 月 2 日关于美国 10 年期国债到期收益率升破 5% 的报道；财联社 12 月 4 日关于特朗普催促降息的报道；国际金融报 12 月 3 日关于央行投放 8000 亿元中期流动性的报道；东方财富网 12 月 3 日关于 DR007 下破 1.30% 的报道；21 财经 12 月 4 日关于 A 股主要指数收跌、成交额超两万亿的报道；财联社 12 月 2 日关于融资余额三连增的报道。</p>
+<hr>
+<h2 id="sec-5">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<ol>
+<li>打开支付宝或微信理财通，搜“短债基金”。点开一只，记下三个数：单位净值、风险等级、产品说明里的“投资范围”。看它有没有写国债、信用债。再看近一个月单位净值曲线，找出最大单日下跌。用“久期”想一遍：短债基金为什么波动通常小。</li>
+</ol>
+<ol>
+<li>打开手机银行，进理财页，搜“中长债基金”。把它和刚才的短债基金放在一起比：近一个月单位净值涨跌幅谁大？点开“产品档案”或“投资范围”，看国债、信用债占比。记下风险等级是 R1 到 R5 里的哪一档。用“利率风险”解释差异。</li>
+</ol>
+<ol>
+<li>打开财经 App，搜“10 年期国债到期收益率”。记下今天的数字。再搜一只短债基金，看它近一周单位净值。看当天到期收益率是升还是降，再看基金单位净值是跌还是涨。用今天的“债市跷跷板”记：利率上行，债券价格通常下行。</li>
+</ol>
+<h3>间隔复习题（第 5 天）</h3>
+<ol>
+<li><strong>（1 天前）</strong> 小陈把 1 万元放进货币基金，页面显示七日年化收益率 1.8%、万份收益 0.5 元。旁边一只银行理财子公司产品，风险等级 R2，单位净值从 1.000 跌到 0.998。问：哪只产品破净？七日年化 1.8% 是否保证一年赚 180 元？</li>
+</ol>
+<p><em>(参考答案：R2 产品单位净值低于 1，属于破净；七日年化收益率是最近 7 天收益折成年化的估算，不保证一年赚 180 元。)</em></p>
+<ol>
+<li><strong>（1 天前）</strong> 一只公募基金单位净值 1.2 元，你持有 1000 份，值多少钱？托管银行和基金管理人，谁保管资产，谁做投资管理？</li>
+</ol>
+<p><em>(参考答案：1000×1.2=1200 元；托管银行保管资产，基金管理人做投资管理。)</em></p>
+<ol>
+<li><strong>（3 天前）</strong> 央行降准 0.5 个百分点，基础货币不变时货币乘数变大。市场流动性更可能变松还是变紧？LPR 下降，通常让融资成本升还是降？</li>
+</ol>
+<p><em>(参考答案：流动性更可能变松；LPR 下降通常让融资成本降。)</em></p>
+<ol>
+<li><strong>（今日巩固）</strong> A 公司信用债票面利率 5%，同期限国债票面利率 3%，信用利差是 2 个百分点。后来 A 公司违约消息变多，二手债券市场把信用利差要到 4 个百分点。它的债券价格更可能跌还是涨？短债基金和中长债基金，谁对利率风险更敏感？</li>
+</ol>
+<p><em>(参考答案：更可能跌；中长债基金久期更长，对利率风险更敏感。)</em></p>
+<h3>明日预告</h3>
+<p>明天第 6 天，主角是股票（公司股份的电子凭证）。</p>
+<p>第一站：一张股票到底买的是什么？股份公司（把所有权切成小份的公司）为什么卖股份？上市与 IPO（第一次公开卖股份）在热闹什么？买了的人拿到哪些股东权利（投票、分红等）？</p>
+<p>第二站：赚钱不只靠涨价。企业盈利、分红派息（公司把利润分给股东）、除权除息（分红或送股后把股价相应调低）、买卖价差（低买高卖的差价），各是什么？</p>
+<p>第三站：股价为什么今天涨、明天跌？短期看供求与情绪，长期看公司赚钱能力。哪个更该盯？</p>
+</article>
+<nav class="pager">
+  <a href="day_04.html">← 上一课（第 4 天）</a>
+  <a href="day_06.html">下一课（第 6 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜债券是什么：国债、地方债、企业债、票面利率、到期日</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜利率涨，债券为什么跌：债券价格和市场利率的跷跷板</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜违约与债券基金：信用评级、纯债基金、二级债基</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">本周市场动态与延伸阅读周报（截至 2026 年 12 月 06 日 · 周日特辑）</a></li>
+<li><a href="#sec-5" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

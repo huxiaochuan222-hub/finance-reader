@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 8 天｜走进股市：交易所、交易规则与买卖成本</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_08">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 8 天｜走进股市：交易所、交易规则与买卖成本</h1>
+<div class="meta-strip">
+  <span>📝 约 8,052 字</span>
+  <span>⏱ 预计 23 分钟</span>
+  <span>📑 共 4 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<p>昨天你把自己的账本、现金流、应急金和保险逐项过了一遍，知道自己每月能拿出多少钱，也能承受多大涨跌。今天把这笔钱放进真实市场：同样买一次，在哪个市场下手、按什么规则买卖、买卖一次被扣走多少，最后落到账户里的钱差多少？</p>
+<ul>
+<li><strong>模块一</strong>：上交所、深交所和北交所（北京证券交易所）怎么分工？主板、创业板、科创板、港股通、美股（美国股市）各是什么门槛？</li>
+<li><strong>模块二</strong>：在券商开好账户后，一手100股、T+1制度、涨跌停限制、集合竞价怎样改变你买卖的结果？</li>
+<li><strong>模块三</strong>：券商佣金、印花税、过户费各扣多少？换手率一高，频繁交易会吃掉多少钱？</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜市场版图：上交所、深交所、北交所，主板、创业板、科创板，港股与美股</h2>
+<p>发工资那天，你打开手机银行，看见工资到账 12000 元。扣掉房租 3500、吃饭 2000、还花呗 1500，还剩 5000。你想让这 5000 别躺着，于是点开一个基金 App。首页跳出几十个名字：沪深300、科创50、创业板ETF、恒生科技、纳斯达克100。每个名字后面跟着一串数字，红的绿的。</p>
+<p>你往下滑，又看到一条新闻：“某公司在北交所上市首日涨 200%。”再滑一条：“某科创板公司破发。”</p>
+<p>你心里冒出三个问题：这些“所”和“板”到底是什么地方？我买的基金，钱到底进了哪个市场？同样是买股票，为什么有人专门跑去买港股、美股？</p>
+<p>这三个问题，就是今天要讲的市场版图。把这张图画清楚，你以后看新闻、挑基金，就不会被名字绕晕。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>上交所</strong>：全称上海证券交易所，1990 年 12 月开门营业。它是一家“给股票挂牌、让大家互相买卖”的场所，地点在上海。你可以把它想成一个巨大的菜市场，只不过摊位上摆的不是白菜，而是上市公司的股票。它最出名的是主板，很多大国企、银行、保险公司在这里挂牌。</li>
+</ol>
+<ol>
+<li><strong>深交所</strong>：全称深圳证券交易所，也是 1990 年 12 月开业，比上交所晚几天。地点在深圳。它过去有个特色：中小公司多。现在它下面分主板和创业板。同样是菜市场，深交所的摊位上小个头公司更多一些。</li>
+</ol>
+<ol>
+<li><strong>主板</strong>：市场里资格最老、门槛最高的那一层。想在上交所主板或深交所主板上市，公司得有一定规模的净利润、营收和总股本。主板上的公司通常成立久、生意稳，比如银行、白酒、家电龙头。用大白话说：主板是“老字号一条街”，进门要查家底。</li>
+</ol>
+<ol>
+<li><strong>创业板</strong>：深交所下面专为成长型公司开的一层，2009 年开市。它对净利润的要求比主板低，允许一些还没赚到大钱、但营收增长快的公司上市。名字里的“创业”不是指你自己创业，而是指这些公司还处在长身体的阶段。代价是波动更大，涨得猛，跌得也猛。</li>
+</ol>
+<ol>
+<li><strong>科创板</strong>：上交所下面专为硬科技公司开的一层，2019 年 7 月开市。它最特别的一条是允许“没利润也能上市”，只要你的技术够硬、市值够、研发投入够。芯片、生物医药、高端装备公司爱来这里。科创板实行注册制（公司交材料、交易所问问题、把关重点从“你赚没赚钱”转向“你说的是不是真的”，第 20 天细讲），涨跌幅限制也放宽到 20%。</li>
+</ol>
+<ol>
+<li><strong>港股通</strong>：一条让内地投资者买港股的通道，2014 年 11 月开通。你不用去香港开户，用内地的证券账户，就能买规定范围内的港股。反过来，香港投资者买内地股票叫“沪股通”“深股通”，合起来叫“互联互通”。港股通有门槛：你的证券账户加资金账户，50 个交易日日均资产要过 50 万元人民币。</li>
+</ol>
+<p>把这 6 个词摆在一起，一张简图就出来了：内地有三个交易所——上交所、深交所、北交所；上交所下面有主板、科创板；深交所下面有主板、创业板；想去香港买股票，走港股通。</p>
+<h3>算一笔账：10 万元买基金，钱分别流进了哪几个市场</h3>
+<p>假设你手里有 10 万元，想买基金。销售页面给你三个选项。我们用加减乘除，看看这 10 万元最后落在哪个市场。</p>
+<p><strong>第一步：算清楚每个选项买了什么。</strong></p>
+<p>选项 A：沪深300指数基金，你投 4 万元。沪深300 追踪的是沪深两个市场里市值最大的 300 家公司，其中上交所的股票约占一半多，深交所的约占一半少。粗略拆分：4 万元里约 2.2 万元买上交所的股票，约 1.8 万元买深交所的股票。这 300 家里，绝大多数在主板。</p>
+<p>选项 B：科创50指数基金，你投 3 万元。科创50 由科创板里市值大、流动性好的 50 家公司组成。这 3 万元，100% 进上交所科创板。</p>
+<p>选项 C：创业板ETF，你投 3 万元。这 3 万元，100% 进深交所创业板。</p>
+<p><strong>第二步：算清楚你实际上在上交所放了多少、深交所放了多少。</strong></p>
+<p>上交所部分：2.2 万（来自选项 A）+ 3 万（来自选项 B）= 5.2 万元。</p>
+<p>深交所部分：1.8 万（来自选项 A）+ 3 万（来自选项 C）= 4.8 万元。</p>
+<p>合计 5.2 + 4.8 = 10 万元。对上。</p>
+<p><strong>第三步：算清楚“板块”的分布。</strong></p>
+<p>主板部分：约 4 万元（选项 A 的 300 家公司几乎都在主板）。</p>
+<p>科创板部分：3 万元。</p>
+<p>创业板部分：3 万元。</p>
+<p>合计 4 + 3 + 3 = 10 万元。对上。</p>
+<p><strong>第四步：算清楚波动带来的账面差别。</strong></p>
+<p>假设一年后，主板那 4 万元涨了 10%，科创板那 3 万元跌了 20%，创业板那 3 万元涨了 30%。</p>
+<p>主板：4 万 × (1 + 10%) = 4.4 万元。</p>
+<p>科创板：3 万 × (1 - 20%) = 2.4 万元。</p>
+<p>创业板：3 万 × (1 + 30%) = 3.9 万元。</p>
+<p>合计：4.4 + 2.4 + 3.9 = 10.7 万元。</p>
+<p>你的名义收益是 10.7 - 10 = 0.7 万元，也就是 7000 元，年化收益率 7%。</p>
+<p><strong>第五步：做个对比。</strong></p>
+<p>如果这 10 万元全放货币基金，假设七日年化收益率 1.8%，一年后：10 万 × (1 + 1.8%) = 10.18 万元，赚 1800 元。</p>
+<p>同样是 10 万元、同样一年，一个赚 1800 元，一个赚 7000 元。差出来的 5200 元，就是承担波动换来的。注意：这只是假设上涨的情形；如果科创板跌 40%、创业板跌 30%，你的 10 万元会变成 4 × 1.1 + 3 × 0.6 + 3 × 0.7 = 4.4 + 1.8 + 2.1 = 8.3 万元，亏 1.7 万元。板块越新，波动越大，这不是巧合，是制度设计时就定好的。</p>
+<p>这张账算完，你就明白：买一只基金，钱不是“进了股市”这么笼统，而是精确落在某个交易所的某个板块。看基金名字里的“沪深300”“科创50”“创业板”，你就能反推出钱的去向。</p>
+<h3>真实世界的历史例子：两个板块的诞生与一次互联互通</h3>
+<p><strong>例子一：科创板开市，2019 年 7 月 22 日。</strong></p>
+<p>这一天，上交所科创板首批 25 家公司挂牌。开盘后，25 家公司全部上涨，其中安集科技涨幅超过 400%，盘中一度涨到 520%。当天 25 家公司合计成交额约 485 亿元人民币。</p>
+<p>为什么这件事重要？因为科创板第一次在 A 股允许“未盈利公司上市”，还第一次把涨跌幅限制从主板的 10% 放宽到 20%，新股上市前 5 个交易日不设涨跌幅。用今天学的词说：主板是“查家底”的老街，科创板是新开的“技术街”，门槛换了一种查法——查研发投入、查市值、查技术，不查你今年赚没赚钱。</p>
+<p>这带来一个直接后果：科创板股票的<strong>波动</strong>更大。同一家公司，在主板可能一天最多涨 10%，在科创板一天能涨 20%。你买的科创50基金，波动天然比沪深300大。这不是基金经理水平问题，是它所在的板块规则不同。</p>
+<p><strong>例子二：港股通开通，2014 年 11 月 17 日。</strong></p>
+<p>这一天，沪港通正式启动，内地投资者第一次能通过自己的证券账户买港股。开通首日，港股通额度 105 亿元人民币，当天下午就用掉了约 17 亿元。到 2016 年 12 月，深港通也开通，两边合起来形成“互联互通”。</p>
+<p>为什么这件事重要？因为香港市场有一套不同的规则：没有涨跌停限制，T+0 交易（当天买当天能卖，A 股是 T+1），很多公司同时在内地和香港上市，但两地股价常常不一样。同一个公司，A 股卖 10 元，港股可能只卖 7 港元。这个差价叫 AH 溢价。港股通给了内地投资者一个对比窗口：原来同一份股权，在两个市场标价不同。</p>
+<p>但港股通不是随便进：50 个交易日日均资产 50 万元的门槛，把大部分散户挡在门外。这背后的考虑是，港股没有涨跌停，波动可能一天走完 A 股几天的路，<strong>风险承受能力</strong>不够的人容易被甩下车。</p>
+<p>两个例子放在一起看：科创板解决了“没利润的科技公司去哪上市”，港股通解决了“内地钱怎么买港股”。一个改的是入口，一个改的是通道。它们都在 2014 到 2019 这五年里落地，正好是中国资本市场补短板的几年。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“主板、创业板、科创板是三个不同的交易所。”</strong></li>
+</ul>
+<p>不对。上交所和深交所才是交易所，主板、创业板、科创板是交易所下面的“层”。准确说法是：上交所下设主板和科创板；深交所下设主板和创业板；北交所是第三家交易所，2021 年 9 月成立，专做创新型中小企业。你去开户，开的是“证券账户”，能买哪个板，看的是你有没有开通对应权限。科创板要 50 万元资产加 2 年交易经验，创业板要 10 万元加 2 年，北交所门槛类似。</p>
+<ul>
+<li><strong>误解二：“买港股通，就是买香港的基金。”</strong></li>
+</ul>
+<p>不对。港股通买的是一只只具体的港股股票，不是基金。你通过港股通下单，成交的是某家公司的<strong>流通股</strong>，你成为这家公司的<strong>股东</strong>，享有<strong>现金分红</strong>和投票权（不过港股通股东的投票要通过中介机构代办）。另外，港股通每天有额度上限，2026 年的每日额度是 420 亿元人民币，用完就买不进了。这跟你在内地买公募基金完全两回事——买基金，你的钱交给<strong>基金管理人</strong>；买港股通，你的钱直接换成股票。</p>
+<ul>
+<li><strong>误解三：“科创板允许没利润上市，所以科创板公司都是亏钱的垃圾。”</strong></li>
+</ul>
+<p>反了。允许未盈利上市，是为了让还在投入期的硬科技公司拿到钱，不是降低质量。科创板对研发投入有硬指标：最近三年研发投入占营收比例 5% 以上，或者三年累计研发投入 6000 万元以上。截至 2025 年底，科创板上市公司超过 580 家，其中不少已经盈利。真正要小心的是<strong>估值</strong>：一家公司现在不赚钱，市场是按它未来能赚多少来定价的，一旦<strong>预期差</strong>出现——实际增长没达到大家想的那个数——股价回撤会很快。科创板 20% 的涨跌幅，两天就能跌掉 36%。买科创板基金之前，先看自己的<strong>最大回撤</strong>能不能扛住。</p>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>上交所</td><td>上海证券交易所，1990 年开业，大国企、银行、科创板公司挂牌的地方。</td></tr>
+<tr><td>深交所</td><td>深圳证券交易所，1990 年开业，中小企业多，下面设有创业板。</td></tr>
+<tr><td>主板</td><td>交易所里门槛最高、公司最成熟的一层，查净利润、查营收、查股本。</td></tr>
+<tr><td>创业板</td><td>深交所专为成长型公司开的一层，2009 年开市，门槛低于主板，波动更大。</td></tr>
+<tr><td>科创板</td><td>上交所专为硬科技公司开的一层，2019 年开市，允许未盈利上市，涨跌幅 20%。</td></tr>
+<tr><td>港股通</td><td>内地账户买港股的通道，2014 年开通，日均资产 50 万元才有资格。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜交易规则：证券账户、一手100股、T+1、涨跌停板、集合竞价</h2>
+<p>2026年12月，小林拿到10万元年终奖。手机弹出一条新闻：“某股票涨停”。朋友说，昨天买的股票，今天不能卖。小林去券商开证券账户（记录你股票和资金的账户），看到一堆词：买入至少一手、9:15集合竞价、涨跌停10%。他问了三件事：为什么不能当天卖？涨停为什么买不到？9:25那个价格谁定的？这三件事，分别对应T+1制度、涨跌停限制、集合竞价。交易规则不改公司的净利润，也不改股票的市值。它决定你什么时候能买、什么时候能卖、按什么价格成交。先把5个新词认清，再拿10万元算一遍。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>券商</strong>：证券公司，替你开证券账户、接买卖单、把单子送到交易所（上交所、深交所这种集中买卖股票的地方）的中间商。买卖配对成功叫成交。券商收佣金（买卖服务费），常见按成交金额万分之几收，最低5元。</li>
+</ol>
+<ol>
+<li><strong>一手</strong>：A股买入的最小单位。1手=100股。10元的股票，买1手=100股×10元=1000元。买入必须整手；卖出时不到100股的零头，可以一次卖掉。</li>
+</ol>
+<ol>
+<li><strong>T+1制度</strong>：今天买的股票，下一个交易日才能卖。今天卖出股票得到的钱，当天还能买别的股票；想转到银行卡，一般要等下一个交易日。交易日是周一到周五开市的日子，节假日除外。</li>
+</ol>
+<ol>
+<li><strong>涨跌停限制</strong>：交易所给单只股票设的当日价格护栏。主板一般以前收盘价（昨天最后一笔成交价）为基准，上下10%；创业板、科创板一般上下20%。涨停价=前收盘价×1.1，跌停价=前收盘价×0.9。价格到涨停价或跌停价，就不能再更高或更低成交，但可以排队。</li>
+</ol>
+<ol>
+<li><strong>集合竞价</strong>：开盘前9:15到9:25，大家把买单（想买的人报的价和数量）、卖单（想卖的人报的价和数量）集中报进去。交易所找一个价格，让成交数量最大，这个价格就是开盘价。9:25后开始正常买卖。一天交易结束前14:57到15:00也有一次。9:15到9:20可以撤单（取消挂出去的买卖单），9:20到9:25不能撤单。</li>
+</ol>
+<h3>算一笔账：10万元买1手，从集合竞价算到T+1</h3>
+<p>小林选中一只主板股票，昨天收盘价10元。他先拿1手试水。</p>
+<p><strong>第一步，算买入成本。</strong></p>
+<p>1手=100股。买入金额=100股×10元=1000元。</p>
+<p>假设券商佣金万分之2.5，最低5元。佣金=1000×0.00025=0.25元，不足5元，按5元收。</p>
+<p>总成本=1000+5=1005元。</p>
+<p><strong>第二步，看集合竞价怎么定开盘价。</strong></p>
+<p>9:20，小林挂10.1元买1手。9:25，交易所收到这些单子：</p>
+<p>卖单：9.9元卖1000股，10元卖2000股，10.1元卖3000股。</p>
+<p>买单：10.1元买1500股，10元买2500股，9.9元买3000股。</p>
+<p>算三个价格能成交多少股：</p>
+<p>10.1元：买方愿出10.1元及以上的只有1500股；卖方愿在10.1元及以下卖的有1000+2000+3000=6000股；成交1500股。</p>
+<p>10元：买方愿出10元及以上的有1500+2500=4000股；卖方愿在10元及以下卖的有1000+2000=3000股；成交3000股。</p>
+<p>9.9元：买方愿出9.9元及以上的有1500+2500+3000=7000股；卖方愿在9.9元及以下卖的有1000股；成交1000股。</p>
+<p>最大成交数量是3000股，对应价格10元。开盘价就是10元。</p>
+<p>小林挂10.1元买，按10元成交。买入金额=100股×10元=1000元，佣金仍按5元。他少花0.1×100=10元。</p>
+<p><strong>第三步，看T+1怎么卡住卖出。</strong></p>
+<p>周一买入100股。周一盘中涨到10.5元，账面赚50元。他不能卖。T+1制度规定，周二才能卖。</p>
+<p>周二开盘10.3元，他卖出100股，成交金额=100股×10.3元=1030元。</p>
+<p>佣金=1030×0.00025=0.2575元，按5元收。</p>
+<p>卖出印花税（国家按卖出金额收的税）按0.05%算：1030×0.0005=0.515元，约0.52元。</p>
+<p>到手=1030-5-0.52=1024.48元。</p>
+<p>对比成本1005元，赚19.48元。</p>
+<p><strong>第四步，看涨跌停限制。</strong></p>
+<p>前收盘价10元，主板涨跌停10%。</p>
+<p>涨停价=10×1.1=11元。跌停价=10×0.9=9元。</p>
+<p>1手在涨停时市值=100×11=1100元；跌停时=100×9=900元。</p>
+<p>如果小林把10万元全买成100手，也就是10000股，一天最大账面波动=10000股×1元=10000元，正好10%。</p>
+<p>但T+1制度在：周一买，周一不能卖。昨天已经持有的100手，今天跌停卖出，才会少1万元。</p>
+<p>连续跌停更狠：10元跌到9元，再跌到8.1元，再跌到7.29元。三天累计跌幅=(10-7.29)÷10=27.1%。10万元剩72900元，亏27100元。</p>
+<h3>真实世界的历史例子：2015年千股跌停与1987年黑色星期一</h3>
+<p><strong>中国2015年：跌停价上排队，T+1让当天买的人走不了。</strong></p>
+<p>2015年6月12日，上证指数（上海股市整体价格的一个平均数）收在5178点。到7月8日，收在3507点，跌了约32.3%。7月8日，超过1300只股票跌停。</p>
+<p>集合竞价9:15到9:25，大量卖单直接压在跌停价。开盘就跌停。想卖的人排在跌停价，买盘很少，卖不出去。</p>
+<p>T+1制度让前一天觉得便宜买入的人，第二天不能卖。7月7日买的人，7月8日只能看着跌停。涨跌停限制把单日跌幅截在10%，但没有保证你能卖出。价格护栏挡的是当天价格，不挡排队的人。</p>
+<p><strong>美国1987年：没有A股这种10%涨跌停，一天跌22.6%。</strong></p>
+<p>1987年10月19日，美国道琼斯工业平均指数（美国股市一个常用指数）单日跌508.32点，跌幅22.6%。当时美国没有A股这种个股10%涨跌停，也没有熔断（跌得太快时暂停交易的开关）。熔断在1988年才引入。</p>
+<p>有涨跌停限制，单日价格波动被截断；没有这道护栏，价格一天内能走完很大的跌幅。这是简化模型，但能看清涨跌停限制的作用：它管单日价格区间，不管公司好坏，也不管卖单有多少。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“当天买的股票，当天涨了就能卖。”</strong></li>
+</ul>
+<p>A股是T+1。周一10元买100股，成本1005元。周一涨到10.5元，账面赚50元，卖不了。周二跌到9.8元卖出，成交980元，佣金5元，印花税980×0.0005=0.49元，到手974.51元，亏30.49元。T+1把“看到的价格”和“能卖的价格”分开了。</p>
+<ul>
+<li><strong>误解二：“有涨跌停板，最多只亏10%。”</strong></li>
+</ul>
+<p>涨跌停限制管单个交易日。10元连续三个跌停：9元、8.1元、7.29元，三天累计跌27.1%。10万元全买，三天账面剩72900元。跌停时卖单排队，可能卖不出，亏损还会拖到下一个交易日。</p>
+<ul>
+<li><strong>误解三：“集合竞价挂多少钱，就按多少钱成交。”</strong></li>
+</ul>
+<p>集合竞价按算出来的开盘价统一成交。小林挂10.1元买，开盘价10元，就按10元成交。挂9.8元买，开盘价10元，不成交，钱还在账户里。9:20到9:25不能撤单。开盘价由买卖单算出来，不是券商定的。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>券商</td><td>替你开证券账户、接买卖单并送到交易所的证券公司，靠佣金赚钱。</td></tr>
+<tr><td>一手</td><td>A股买入的最小单位，1手=100股；10元股票1手1000元。</td></tr>
+<tr><td>T+1制度</td><td>今天买的股票下一个交易日才能卖；卖股钱当天可买股，转银行卡通常等下一交易日。</td></tr>
+<tr><td>涨跌停限制</td><td>交易所给单只股票设当日价格护栏，主板一般前收盘上下10%，创业板科创板一般20%。</td></tr>
+<tr><td>集合竞价</td><td>开盘前9:15到9:25集中报单，按成交量最大的价格定开盘价，9:25后正常交易。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜交易成本：佣金、印花税、过户费与频繁交易的损耗</h2>
+<p>发工资那天，你打开券商 App，把刚到账的 8000 元买了一只股票。点“买入”，成交。整个过程三秒。晚上你打开账户一看：市值 7985 元。股票没跌，钱却少了 15 块。</p>
+<p>这 15 块去哪了？没人偷，是制度收的。买和卖之间，站着三个收钱的：券商、国家税务、中国结算。它们收的钱叫交易成本。单笔看很小，小到多数人懒得算。但如果你一年买卖 50 次，这笔钱会从你的账户里搬走一大块。这一模块只讲一件事：把这笔钱算清楚。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>券商佣金</strong>：你委托券商（证券交易所的会员公司，帮你下单的机构）买卖股票，它按成交金额抽一笔服务费。费率一般万分之几，还有一笔“最低收费”托底。这是三家收费里唯一能谈价的一项。你开户时客户经理报的“万三”“万二五”，说的就是它。</li>
+</ol>
+<ol>
+<li><strong>印花税</strong>：国家在股票成交时收的税。只在你<strong>卖出</strong>时收，买入不收。税率 0.05%，即千分之零点五。这笔钱不归券商，归国库。它的特点是铁板一块：任何券商、任何人都免不掉，也没法打折。</li>
+</ol>
+<ol>
+<li><strong>过户费</strong>：股票从张三的账户挪到李四名下，中国结算（负责给股票“改户主”的登记机构）要收一笔更名的工本费。费率 0.001%，即十万分之一，买卖双向都收。绝对金额很小：10 万元的成交，过户费 1 元。</li>
+</ol>
+<ol>
+<li><strong>换手率</strong>：一段时间内，市场或某只股票成交了多少“手”，除以可交易的股票总数。它是衡量“折腾程度”的指标。一只股票流通股 1 亿股，某天成交 2000 万股，那天的换手率就是 20%。换手率越高，说明持有人换得越快，整个群体交的交易成本越多。</li>
+</ol>
+<h3>算一笔账：10 万元，买一次卖一次，到底少了多少</h3>
+<p>我们用一个具体的人来算。老王，2026 年，手里 10 万元闲钱，全部买一只主板股票。假设佣金费率万分之二点五（0.025%），最低收费 5 元；印花税 0.05%；过户费 0.001%，双向。</p>
+<p><strong>第一步：算买入。</strong></p>
+<ul>
+<li>券商佣金：100000 × 0.025% = 25 元。25 元高于最低收费 5 元，按 25 元收。</li>
+<li>印花税：买入不收，0 元。</li>
+<li>过户费：100000 × 0.001% = 1 元。</li>
+<li>买入成本合计：25 + 0 + 1 = 26 元。</li>
+</ul>
+<p>也就是说，老王买入的一瞬间，10 万元变成 99974 元的持仓成本。他必须等股票涨到 100026 元才回本，需要涨 0.026%。</p>
+<p><strong>第二步：算卖出。</strong> 假设股票不涨不跌，仍按 10 万元卖出。</p>
+<ul>
+<li>券商佣金：25 元。</li>
+<li>印花税：100000 × 0.05% = 50 元。</li>
+<li>过户费：1 元。</li>
+<li>卖出成本合计：25 + 50 + 1 = 76 元。</li>
+</ul>
+<p><strong>第三步：算一个来回。</strong></p>
+<p>26 + 76 = 102 元。占本金的 102 ÷ 100000 = 0.102%。</p>
+<p>结论：老王这笔“买了又卖、股票一分没动”的操作，让账户少了 102 元。他需要股票先涨 0.102% 才能回本。这个数字就是他的盈亏平衡门槛。</p>
+<p><strong>第四步：把“来回”乘以次数。</strong> 老王不是做一次，他是管不住手的人。假设他一年做了 24 个来回，也就是每月两次：</p>
+<p>102 × 24 = 2448 元。占 10 万元的 2.448%。</p>
+<p>现在换个对照：如果他一年只做 2 个来回，成本 204 元，占 0.204%。老王多出来的 22 个来回，多付了 2244 元。这 2244 元不会出现在任何一张账单上，但它实实在在从账户里消失了。</p>
+<p><strong>第五步：把它和收益比一比。</strong> 假设老王的股票一年涨了 5%，账面收益 5000 元。扣掉 2448 元成本，到手 2552 元，实际收益率 2.55%。一半的收益交给了交易所、券商和税务。股票的涨幅是 5%，他的实际收益是 2.55%，剩下的 2.45% 就损耗在交易成本里。</p>
+<p><strong>第六步：看换手率怎么放大这件事。</strong> 假设这只股票流通盘 100 亿元，老王这样的散户群体每天合计成交 3 亿元，日换手率 3%。一年按 240 个交易日算，年换手率 720%。也就是说，这批股票在一年里被整体换手 7 遍多。按每次来回 0.102% 算，如果所有换手都由散户承担、平均持股周期只有一两个月，那么群体承担的成本大约是市值的 0.102% × 7.2 ≈ 0.73%。这是简化模型，真实结构复杂得多，但量级方向就是这个意思：换手率是交易成本的放大器。</p>
+<h3>真实世界的历史例子：印花税调一次，市场抖一下</h3>
+<p><strong>例子一：2008 年 9 月 19 日，中国印花税从双边改单边。</strong></p>
+<p>2008 年 4 月 24 日，A 股印花税刚从 0.3% 下调到 0.1%，当天上证指数涨 9.29%，接近涨停。到了 9 月 19 日，政策再进一步：由买卖双向征收改为只对卖方征收，税率保持 0.1%。当天上证指数涨 9.45%，两市个股几乎全线涨停。那时的 0.1% 单边税率，是当时全球主要市场里偏高的一档。到 2023 年 8 月 28 日，中国再次把印花税减半，从 0.1% 降到 0.05%，这是 2008 年以来的首次下调。为什么一个千分之零点几的税率能撬动整个市场？因为它改变的是所有人的盈亏平衡点。对高频买卖的人来说，印花税减半等于直接抹掉他一小半的交易成本，原本不划算的短线变得稍微划算一点，行为随之改变。</p>
+<p><strong>例子二：美国 1975 年 5 月 1 日的“五一大改革”。</strong></p>
+<p>1975 年之前，美国股票交易的佣金是固定的，由交易所规定最低费率，不许打折。大资金买卖股票，佣金贵得离谱。1975 年 5 月 1 日，美国证券交易委员会废除固定佣金制，允许券商自由定价。这一天在华尔街叫“May Day”。改革后，机构佣金在几年内下降了大半，折扣券商（低佣金券商）兴起，个人投资者的交易成本随之大幅下降。到后来互联网券商出现，佣金一路降到零。这个例子的意义在于：佣金是三项成本里唯一有竞争、能降价的。印花税和过户费由制度和税率决定，你只能被动接受；佣金你可以谈、可以换券商。很多人抱怨交易贵，却从没问过自己开户时的佣金费率是多少。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“我每次就几百块手续费，可以忽略。”</strong></li>
+</ul>
+<p>单笔确实小。问题在乘法和复利方向。10 万元本金、一年 24 个来回，成本 2448 元，相当于本金的 2.448%。如果你把股票年化收益的合理预期定在 5% 左右，成本就吃掉了将近一半。用算术看：成本占本金的比例 = 单次来回费率 × 来回次数。次数是分子上最容易失控的一项。</p>
+<ul>
+<li><strong>误解二：“印花税买和卖都收。”</strong></li>
+</ul>
+<p>中国 A 股现行规则是卖出单边征收，税率 0.05%，买入不收。这个方向很重要：它意味着你每做一次“买入—持有—卖出”的完整循环，印花税只在最后一步收一次。如果你的策略是长期持有，印花税对你几乎是一次性成本；如果你是高频来回，它就成了持续的支出。这条规则自 2008 年 9 月 19 日起实行，中间没有反向变动。</p>
+<ul>
+<li><strong>误解三：“佣金越低越好，所以我要开一堆户比价。”</strong></li>
+</ul>
+<p>费率重要，但优先级排在后面。第一优先级是“减少来回次数”。同样 10 万元、24 个来回，佣金从万分之二点五降到万分之二，一个来回省 10 元，一年省 240 元，约本金的 0.24%。而你少做 12 个来回，省的是 1224 元，约本金的 1.22%。省次数比省费率的效果大 5 倍左右。第二优先级是确认最低收费：佣金有 5 元起步价，5000 元以下的小单，实际费率会被抬高到万十以上。买小额单子时，最低收费的影响比费率的大。</p>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>券商佣金</td><td>券商帮你下单收的服务费，按成交额万分之几计，有最低收费，可以谈价。</td></tr>
+<tr><td>印花税</td><td>国家在股票卖出时收的税，现行税率 0.05%，买入不收，无法减免。</td></tr>
+<tr><td>过户费</td><td>股票改户主时中国结算收的登记费，费率 0.001%，买卖双向都收。</td></tr>
+<tr><td>换手率</td><td>一段时间内成交的股数占可交易总股数的比例，衡量市场折腾程度。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<p><strong>练习 1：认交易所和板。</strong></p>
+<p>打开财经 App，搜一只股票（公司所有权的一小份），比如工商银行。看代码开头：60 开头是上交所主板，00 开头是深交所主板，30 开头是创业板，68 开头是科创板。记下：它属于哪个交易所、哪个板。再点开“交易规则”页，找集合竞价时间：9:15—9:25 开盘集合竞价，14:57—15:00 收盘集合竞价。</p>
+<p><strong>练习 2：看换手率。</strong></p>
+<p>同一只股票页面，找“换手率”。再搜另一只股票，比较两个数字。换手率高，说明当天买卖更活跃。记下两个换手率，写下哪个高、哪个低。再看页面显示的价格，算一手金额：价格×100 股。比如 20 元×100=2000 元。</p>
+<p><strong>练习 3：算一笔买卖成本。</strong></p>
+<p>选一只 20 元左右的股票，按一手 2000 元算。券商佣金按万分之 2.5、起点 5 元；过户费按 0.001% 双向；印花税卖出按万分之五。用手机计算器算：买入佣金多少？买入过户费多少？卖出印花税多少？再把三个数写下来。最后看页面有没有“T+1”提示：今天买，明天才能卖。</p>
+<h3>间隔复习题（第 8 天）</h3>
+<ol>
+<li><strong>1 天前：</strong> 小陈活期 3 万元，基金 2 万元，房子值 80 万元；信用卡欠款 1 万元，房贷 50 万元。他的净资产是多少？应急备用金按每月支出 6000 元算，活期 3 万元能覆盖几个月？</li>
+</ol>
+<p><em>(参考答案：净资产=3+2+80-1-50=34 万元；3 万÷6000=5 个月。)</em></p>
+<ol>
+<li><strong>3 天前：</strong> 某债券面值 100 元，票面利率 3%，你花 98 元买入，一年后到期拿回 103 元。到期收益率大约多少？如果利率从 3% 升到 4%，这张债券价格更可能跌还是涨？</li>
+</ol>
+<p><em>(参考答案：到期收益率≈(103-98)÷98≈5.1%；利率上升，债券价格更可能跌。)</em></p>
+<ol>
+<li><strong>7 天前：</strong> 年初 10 万元，一年后变 10.3 万元，CPI 同比 2.5%。名义收益约多少？实际收益约多少？如果年化收益率 6%，按 72 法则约几年翻倍？</li>
+</ol>
+<p><em>(参考答案：名义收益≈3%；实际收益≈3%-2.5%=0.5%（精确约 0.49%）；72÷6=12 年。)</em></p>
+<ol>
+<li><strong>今日巩固：</strong> 某主板股票最新价 20 元，你买一手。券商佣金万分之 2.5、起点 5 元，过户费 0.001% 双向，印花税卖出万分之五。买入佣金和过户费各多少？卖出印花税、佣金、过户费各多少？今天买，今天能卖吗？涨停价、跌停价大约多少？</li>
+</ol>
+<p><em>(参考答案：一手=100 股，买卖金额 2000 元；买入佣金 5 元，过户费 0.02 元；卖出印花税 1 元，佣金 5 元，过户费 0.02 元；T+1 制度，今天买明天才能卖；主板涨跌停限制 10%，涨停约 22 元，跌停约 18 元。)</em></p>
+<h3>明日预告</h3>
+<p>明天第 9 天：《读懂市场温度计：股票指数全解》。先留三个钩子。</p>
+<ol>
+<li>股票指数（把一批股票打包成一个数字）到底怎么编？成分股（被指数选中的股票）按什么规则选？市值加权（公司越大，占指数分量越高）和等权重（每只股票一样重），同一个市场会走出两个温度吗？</li>
+</ol>
+<ol>
+<li>常见宽基指数（覆盖多个行业的指数）：上证指数（上交所一批股票打包）、沪深300（沪深 300 只大股票打包）、中证500（500 只中型股票打包）、中证A500（新出的 500 只代表股票打包）、创业板指（创业板股票打包）、标普500（美国 500 家大公司打包）、纳指100（美国纳斯达克 100 家公司打包）。名字很多，明天一张表拆开。</li>
+</ol>
+<ol>
+<li>行业、主题与策略指数：消费、医药、科技；红利指数（挑分红多的股票打包）与红利低波（挑分红多且波动小的股票打包）。同样叫“指数”，温度可能完全不同。明天见。</li>
+</ol>
+</article>
+<nav class="pager">
+  <a href="day_07.html">← 上一课（第 7 天）</a>
+  <a href="day_09.html">下一课（第 9 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜市场版图：上交所、深交所、北交所，主板、创业板、科创板，港股与美股</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜交易规则：证券账户、一手100股、T+1、涨跌停板、集合竞价</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜交易成本：佣金、印花税、过户费与频繁交易的损耗</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

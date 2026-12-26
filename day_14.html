@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 14 天｜搭建你的第一套投资系统：资产配置、定投与再平衡</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_14">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 14 天｜搭建你的第一套投资系统：资产配置、定投与再平衡</h1>
+<div class="meta-strip">
+  <span>📝 约 6,865 字</span>
+  <span>⏱ 预计 20 分钟</span>
+  <span>📑 共 4 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<p>昨天学会了一个道理：好东西也得买得便宜。估值就是量尺，量完才知道现在是贵还是便宜。可就算量准了，还有个更扎手的问题：钱放哪儿、怎么放、什么时候买、买多少？</p>
+<ul>
+<li><strong>模块一</strong>：为什么别把所有钱押在同一种资产上？股和债怎么配，才能少挨几次跌？什么叫资产配置、相关性、股债平衡、风险平价初识——一次讲清。</li>
+<li><strong>模块二</strong>：基金定投为什么能摊平成本？“微笑曲线”在什么前提下成立？钝化效应是什么、目标止盈怎么设、哪些人适合定投。</li>
+<li><strong>模块三</strong>：动态再平衡怎么做，才能让组合自己“低买高卖”？新手最容易掉进沉没成本、损失厌恶、锚定效应、处置效应这几种坑，怎么绕开？最后附两周总复习测验。</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜资产配置：为什么不要把所有钱押在同一种资产上，股债搭配怎么降回撤</h2>
+<p>发工资那天，手机银行里躺着 10 万元。朋友 A 说，全买沪深300指数基金，涨起来快。朋友 B 说，全存定期，晚上睡得着。你打开新闻，又看到美股跌、债市跌、某只基金回撤 20%。钱只有一笔，亏了要补，赚了怕回吐。问题很具体：这 10 万元该放几个篮子？每个篮子放多少？股票跌的时候，债券能不能顶住？顶不住怎么办？这一模块就讲一件事：把“押哪一种资产”换成“先定比例，再管组合”。比例定好，涨多了卖一点，跌多了买一点。听起来慢，但它能让你在坏年份少亏，在好年份还在场。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>资产配置</strong>：把一笔钱分到股票、债券、存款等不同篮子里，先定每个篮子占多少，再选具体产品。比如 10 万元里 6 万买股票指数基金、4 万买中长债基金。这是简化模型。它不猜明天谁涨，它先管“别把命押在一个篮子里”。</li>
+<li><strong>相关性</strong>：两个资产同涨同跌的程度。用 -1 到 +1 表示。+1 是步调完全一致，0 是各走各的，-1 是一个涨一个跌。股票和债券经常反向走，但不固定。相关性会变，坏年份可能一起跌。</li>
+<li><strong>股债平衡</strong>：股票和债券按目标比例搭配，并定期再平衡（把涨多的卖一点、跌多的买一点，让比例回到目标）。常见目标是 60/40：60% 股票、40% 债券。涨多了自动减股票，跌多了自动补股票。</li>
+<li><strong>风险平价初识</strong>：让每一类资产对组合的“风险贡献”（某类资产给组合整体波动添了多少）差不多，不按金额平均。股票波动大，就少放；债券波动小，就多放。这是简化模型，实际还要看相关性和利率环境。</li>
+</ol>
+<h3>算一笔账：10 万元做 60/40，坏年份少亏多少</h3>
+<p>先设一个家庭，有 10 万元长期投资的钱。目标比例：60% 沪深300指数基金，40% 中长债基金。第一步，全买股票会怎样。假设坏年份股票最大回撤 40%。10 万元 ×（1 - 40%）= 6 万元。亏 4 万元。这个跌幅在 A 股历史里出现过，2015 年沪深300区间跌幅超过 40%。</p>
+<p>第二步，换成 60/40。6 万元股票，4 万元债券。假设股票跌 40%，债券涨 5%。股票部分：6 万 ×（1 - 40%）= 3.6 万元，亏 2.4 万元。债券部分：4 万 ×（1 + 5%）= 4.2 万元，赚 0.2 万元。组合总资产：3.6 + 4.2 = 7.8 万元。组合亏损：2.2 万元，亏损比例 22%。全股票亏 40%，60/40 亏 22%，少亏 18 个百分点。注意，债券涨 5% 是假设，不是保证。</p>
+<p>第三步，再平衡。7.8 万元里，股票 3.6 万元占 46.2%，债券 4.2 万元占 53.8%。比例歪了。目标 60/40 下，股票应有 7.8 × 60% = 4.68 万元，债券应有 7.8 × 40% = 3.12 万元。现在股票少 1.08 万元，债券多 1.08 万元。操作：卖 1.08 万元债券，买 1.08 万元股票。组合回到 4.68 万元股票、3.12 万元债券。这一步叫再平衡。它把“跌多了”变成“便宜时多买一点”。</p>
+<p>第四步，看第二年反弹。假设股票涨 30%，债券涨 2%。再平衡后的组合：股票 4.68 × 1.30 = 6.084 万元；债券 3.12 × 1.02 = 3.1824 万元；合计 9.2664 万元。如果不再平衡，原来 3.6 万元股票涨 30% 变 4.68 万元，4.2 万元债券涨 2% 变 4.284 万元，合计 8.964 万元。再平衡多出 0.3024 万元。这个差额来自“低位多买的股票份额”。</p>
+<p>第五步，看风险平价初识。股票年化波动率假设 25%，债券 5%。60/40 的金额风险贡献粗算：股票 6 万 × 25% = 1.5；债券 4 万 × 5% = 0.2；股票占 1.5 ÷（1.5 + 0.2）= 88.2%。金额是 60/40，风险却是 88/12。要让风险贡献接近，金额比例大约反过来：股票 5% ÷（25% + 5%）= 16.7%，债券 83.3%。10 万元就是股票 1.67 万元、债券 8.33 万元。这个组合股票少，波动小，收益预期也低。风险平价不是“收益更高”的魔法，它只是换一种分法。</p>
+<h3>真实世界的历史例子：股债搭配在坏年份做了什么</h3>
+<p>第一个例子，2008 年美国金融危机。标普500指数全年总回报约 -37%。美国国债市场的一个宽基指数（彭博巴克莱美国综合债指数）全年涨约 5.24%。全股票 10 万元变 6.3 万元。60/40 组合：股票 6 万 × 0.63 = 3.78 万元；债券 4 万 × 1.0524 = 4.2096 万元；合计 7.9896 万元，亏约 20.1%。全股票亏 37%，60/40 亏 20%，少亏约 17 个百分点。2009 年反弹时，再平衡会把债券换成跌便宜的股票。债券没有让组合不亏，它让组合少亏、还能拿住。</p>
+<p>第二个例子，2015 年中国 A 股。沪深300从 2015 年 6 月 8 日收盘 5353.83 点，跌到 8 月 26 日收盘 3025.73 点，区间跌幅约 43.5%。同期中债总财富指数（中国债券市场的一个宽基指数）没有跟着大跌，2015 年全年上涨约 4.8%。假设有人在 6 月有 10 万元，全买沪深300，区间剩约 5.65 万元。60/40 组合里，6 万元股票剩约 3.39 万元，4 万元债券按区间涨 2% 粗算变 4.08 万元，合计约 7.47 万元，亏约 25.3%。全股票亏 43.5%，60/40 亏 25%，少亏约 18 个百分点。债市也有波动，2013 年就出现过债市大跌。股债搭配降低回撤，不消灭回撤。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“债券不会亏，股债搭配只赚不赔。”</strong> 债券有利率风险，信用债还会违约。2022 年美国债市大跌，彭博美国综合债指数跌约 13%。中国 2022 年 11 月债市也出现过快速回撤，中长债基金净值跟着跌。60/40 在 2008 年也亏约 20%。搭配是把亏损压小，不是把亏损删掉。</li>
+<li><strong>误解二：“股债平衡就是 50 比 50，设好永远不动。”</strong> 比例要看风险承受能力和用钱时间。年轻人长期投资可以股票多些，快用钱的人债券多些。60/40 跌后变 46/54，不调就变成债券主导。再平衡要有规则：比如每年一次，或比例偏离 5 个百分点就调。</li>
+<li><strong>误解三：“相关性永远为负，股票跌债券一定涨。”</strong> 相关性会变。2022 年美国标普500跌约 19%，彭博美国综合债跌约 13%，股票和债券一起跌。60/40 组合约亏 16.6%。分散不能保证每次都反向，它只降低“单押一种资产”的极端后果。</li>
+</ul>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>资产配置</td><td>先把钱分到股票、债券、存款等篮子并定好比例，再选具体产品。</td></tr>
+<tr><td>相关性</td><td>两个资产同涨同跌的程度，+1 同步，0 无关，-1 反向，且会变化。</td></tr>
+<tr><td>股债平衡</td><td>股票和债券按目标比例搭配，定期再平衡，涨多卖一点、跌多买一点。</td></tr>
+<tr><td>风险平价初识</td><td>让每类资产给组合添的波动差不多，股票波动大就少放，债券波动小就多放。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜定投实战：定投为什么能摊平成本、微笑曲线的前提、什么情况适合定投</h2>
+<p>小王每月 10 号发工资，到手 8000 块。房租水电一扣，剩下 4500。他想拿出一千块买基金，但打开手机又犹豫了：前几天刚看到净值跌了 3%，不敢下手；上周看它涨得挺猛，又想多买点。左右为难，一个月过去了，钱还在活期里躺着，七日年化收益率 1.5%，一年下来还不够通货膨胀啃的。朋友跟他说别猜高低点了，每月固定买一千就行，这叫“定投”。他心里犯嘀咕：固定着买，不用动脑子，凭什么就能比我看准时机厉害？这到底是偷懒还是真有道理？</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>基金定投</strong>：每隔固定的时间（比如每月 10 号）掏出固定的金额（比如 1000 元），自动买入同一只基金。它不猜市场高低，机械执行。打个比方：你不会因为今天菜市场的白菜贵两毛就不吃饭，也不会因为便宜了三毛就囤一年的菜；定投就是每月买一筐，长期下来吃掉的是平均价。</li>
+</ol>
+<ol>
+<li><strong>微笑曲线</strong>：基金单位净值先跌、后稳、再涨，走势连起来像一张咧开的嘴。定投的人在左半边“跌下来的路”上每月买，买到的份额越来越多、越来越便宜；等到右半边“涨回去的路”，前面攒的便宜份额就一起获利。这个形状之所以叫“微笑”，是因为价格下跌对定投者反而是收集便宜份额的窗口——<strong>前提是最后能涨回来</strong>。</li>
+</ol>
+<ol>
+<li><strong>钝化效应</strong>：定投的时间越长，你新投进去的那一千块，在整个资金堆里占的比重就越小，对平均成本的拉低作用也就越来越弱。第 1 年投 1000 块，是全部；第 5 年投 1000 块，可能只占总资金的 1% 出头。就像往一锅汤里加盐，第一勺咸味立现，第十勺你根本尝不出来。</li>
+</ol>
+<ol>
+<li><strong>目标止盈</strong>：定投开始前先给自己定一个收益率目标，比如 20%，一旦达到就卖出、落袋，再考虑重新开始。为什么要止盈？因为微笑曲线的右半边不会永远向上，涨上去的价格也可能掉下来，把账面浮盈还回去。</li>
+</ol>
+<h3>算一笔账：每月 1000 元，买 12 个月，摊出 0.76 元的平均成本</h3>
+<p>设一只宽基指数基金的单位净值，12 个月走势是这样的：1.00 → 0.90 → 0.80 → 0.70 → 0.60 → 0.50 → 0.60 → 0.70 → 0.80 → 0.90 → 1.00 → 1.10。这就是一张完整的微笑曲线，最低点在 0.50。</p>
+<p><strong>第一步：每月算买入份额。</strong> 每月固定投 1000 元，份额 = 1000 ÷ 当月净值。</p>
+<ul>
+<li>第 1 月：1000 ÷ 1.00 = 1000.00 份</li>
+<li>第 2 月：1000 ÷ 0.90 = 1111.11 份</li>
+<li>第 3 月：1000 ÷ 0.80 = 1250.00 份</li>
+<li>第 4 月：1000 ÷ 0.70 = 1428.57 份</li>
+<li>第 5 月：1000 ÷ 0.60 = 1666.67 份</li>
+<li>第 6 月：1000 ÷ 0.50 = 2000.00 份</li>
+<li>第 7 月：1000 ÷ 0.60 = 1666.67 份</li>
+<li>第 8 月：1000 ÷ 0.70 = 1428.57 份</li>
+<li>第 9 月：1000 ÷ 0.80 = 1250.00 份</li>
+<li>第 10 月：1000 ÷ 0.90 = 1111.11 份</li>
+<li>第 11 月：1000 ÷ 1.00 = 1000.00 份</li>
+<li>第 12 月：1000 ÷ 1.10 = 909.09 份</li>
+</ul>
+<p><strong>第二步：累计份额和本金。</strong> 12 个月合计份额 = 15821.79 份；本金 = 1000 × 12 = 12000 元。</p>
+<p><strong>第三步：算平均成本。</strong> 平均成本 = 12000 ÷ 15821.79 = <strong>0.7585 元/份</strong>。注意，最低价格是 0.50，但平均成本不是 0.50，是 0.76——因为你在贵的时候也买了。而 12 个月的简单平均价格是 (1.00+0.90+0.80+0.70+0.60+0.50+0.60+0.70+0.80+0.90+1.00+1.10) ÷ 12 = 0.80 元。定投的平均成本 0.76 低于简单平均价 0.80，省下约 5% 的成本，差距全来自“净值越低，同一千块钱买到的份额越多”。</p>
+<p><strong>第四步：第 12 个月的价格和市值。</strong> 净值回到 1.10，市值 = 15821.79 × 1.10 = 17403.97 元，账面收益 = 17403.97 − 12000 = 5403.97 元，<strong>名义收益率约 45%</strong>。同期如果一次性按均价 0.80 买入，12000 ÷ 0.80 = 15000 份，市值 = 16500 元，收益 4500 元，收益率 37.5%。定投多赚约 900 元。</p>
+<p><strong>第五步：看钝化效应。</strong> 假设定投走到第 60 个月，累计本金 60000 元、累计份额 75000 份，平均成本 0.80 元。第 61 个月净值跌到 0.50，你又投 1000 元，买到 2000 份。新的平均成本 = (60000 + 1000) ÷ (75000 + 2000) = 61000 ÷ 77000 = <strong>0.7922 元</strong>，从 0.80 降到 0.792，只降了约 1%。同样这 1000 元，在第 1 个月能决定全部成本，到第 61 个月已经像往汤里撒的第十勺盐。所以定投的“摊平”作用，前两年最明显，后面越来越钝。</p>
+<h3>真实世界的历史例子：2007–2009 年的 A 股与 2007–2013 年的美股</h3>
+<p><strong>例一：上证指数 2007 年 10 月 16 日盘中最高 6124.04 点，2008 年 10 月 28 日盘中最低 1664.93 点，2009 年 8 月 4 日反弹到盘中 3478.01 点。</strong> 从高点跌到低点，跌幅 72.8%；从低点反弹，涨幅 108.9%。这是一张标准的微笑曲线：左半边一路下坡，右半边往回拉。假设有人从 2007 年 10 月高点开始每月固定投一笔，他在跌下来的 12 个月里累计份额越来越便宜，到 2009 年 8 月反弹时，即使指数还没回到 6124 点，这部分定投的成本已经被压得很低，反而先拿到收益。但注意：如果他没有目标止盈，随后指数又从 3478 点一路往下走，到 2013 年年中跌回 1900 点附近，前面的账面收益全部还回去，跌幅还要继续承受。这不构成“定投稳赚”的证据，只说明<strong>微笑曲线的右半边必须配合止盈才守得住</strong>。</p>
+<p><strong>例二：标普 500 指数 2007 年 10 月 9 日收于 1565.15 点，2009 年 3 月 9 日收于 676.53 点，跌去 56.8%；直到 2013 年 3 月 28 日才首次回到 1569.19 点创新高，前后耗时约五年半。</strong> 一次性买在高点的人，等了五年多才回本；同期每月定投的人，在 2008–2009 年的低位积累了便宜份额，等到 2013 年价格拉回时，收益远早于回本。这就是微笑曲线和钝化效应的共同作用：下跌期间收集到的低价份额，在反弹时集中释放；但随着时间拉长，每一笔新钱对整体成本的影响会变淡。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“定投是稳赚机器，闭眼投就行。”</strong> 纠偏：定投只能摊平成本，不能保证涨回来。日本日经 225 指数在 1989 年 12 月 29 日收于 38915 点，此后一路跌到 2003 年的 7600 点附近。如果一个人从 1989 年高点到 2003 年一直定投，微笑曲线右半边根本没出现，投得越久、投入越多，亏损越深。<strong>前提是标的长期能恢复。</strong></li>
+</ul>
+<ul>
+<li><strong>误解二：“定投的平均成本一定比一次性买入低。”</strong> 纠偏：不一定。如果净值单边上涨，定投的平均成本反而越来越高。按前面那 12 个月数据，假如净值一路从 0.50 涨到 1.10 不回头，一次性在 0.50 买入 12000 元买到 24000 份，定投只买到 15821 份，差距巨大。定投的摊平优势只在<strong>先跌后涨、出现完整微笑曲线</strong>时才成立。</li>
+</ul>
+<ul>
+<li><strong>误解三：“跌下来就该狠狠加钱，越跌越赚。”</strong> 纠偏：先看钝化效应，再看现金流。定投走到第 60 个月时，每多投 1000 元对平均成本只拉低约 1%，想靠加码把成本拉下来需要砸进几倍的钱。同时，定投的钱必须是长期闲钱，一旦现金流出问题挪用应急备用金，后面即使涨回来也拿不到。</li>
+</ul>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>基金定投</td><td>每隔固定时间、投入固定金额买同一只基金，不猜高低点，机械执行。</td></tr>
+<tr><td>微笑曲线</td><td>净值先跌后涨形成一张笑脸，定投在左半边便宜攒份额，右半边收获。</td></tr>
+<tr><td>钝化效应</td><td>定投越久，新投入的钱占总资金比例越小，对平均成本的拉低越来越弱。</td></tr>
+<tr><td>目标止盈</td><td>定投开始前先定一个收益率目标，达到就卖出落袋，避免收益坐过山车。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜动态再平衡与新手最常见的五种心理误区（附两周总复习测验）</h2>
+<p>张姐每月10号发工资，第一件事转2000元进沪深300指数基金，第二件事转1000元进中长债基金。到2026年12月，她打开账户发现股票那笔从6万变成了8万多，债券那笔只有4万出头。她嘀咕：股票涨得这么好，我干嘛还留着债券分一杯羹？</p>
+<p>另一件烦心事：她去年花2万元买的某只主动权益基金，现在只剩1.4万元。她想换掉，手指却在“卖出”上悬了半天——已经亏了6000元，卖了不就认亏了吗？</p>
+<p>一个念头叫“该不该调比例”，另一个念头叫“亏了的该不该卖”。前者牵出动态再平衡，后者牵出沉没成本、损失厌恶、锚定效应和处置效应。五个词，一次讲清。讲完，把这两周的五张新词卡连起来复习一遍，你的总复习清单就齐了。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>动态再平衡</strong>：你先定好股和债的比例，比如六比四。每隔一段时间看一眼，股票涨多了就卖掉一点买入债券，债券占比跌多了就卖掉一点债券买回股票，把比例拉回六比四。不是买进后撒手不管，而是“涨多就削、跌多就补”。这是简化模型。</li>
+</ol>
+<ol>
+<li><strong>沉没成本</strong>：已经花出去、收不回来的钱。一张过期不退的电影票、一笔已经亏掉的6000元本金，都算。做决定时只看“从今天往后还能得到什么”，不看已经贴进去多少。</li>
+</ol>
+<ol>
+<li><strong>损失厌恶</strong>：亏100元的难受，要赚200元才能抵消。人对“亏”的感受比对“赚”重一倍。所以很多人亏了宁可死扛，赚了一点点就急着落袋。</li>
+</ol>
+<ol>
+<li><strong>锚定效应</strong>：脑子里先钉死一个数字，后面所有判断都围着它转。比如有人记住上证指数5178点，跌到3000点还觉得“离5178不远，算便宜”。那个数字不是价值，只是一个曾经出现过的成交价。</li>
+</ol>
+<ol>
+<li><strong>处置效应</strong>：赚钱的拿不住，亏钱的舍不得卖。账户里红的赶紧落袋，绿的死死抱着。它同时受到损失厌恶和锚定效应推动，是散户最常见的动作。</li>
+</ol>
+<h3>算一笔账：10万元股债组合，一年三次调仓</h3>
+<p>张姐2026年1月1日拿出10万元。6万元买沪深300指数基金，4万元买中长债基金。股六、债四，这是她的目标比例。她给自己定一条规矩：每半年看一次，只要股票占比偏离目标超过5个百分点，就动手调回来。</p>
+<p><strong>第一步，把目标数写下来。</strong></p>
+<p>股票：10万 × 60% = 6万。</p>
+<p>债券：10万 × 40% = 4万。</p>
+<p>两笔加起来正好10万。</p>
+<p><strong>第二步，2026年6月30日第一次检查。</strong></p>
+<p>上半年沪深300涨25%，债基涨3%。</p>
+<p>股票账户：6万 × 1.25 = 7.5万。</p>
+<p>债券账户：4万 × 1.03 = 4.12万。</p>
+<p>总资产：7.5 + 4.12 = 11.62万。</p>
+<p>股票占比：7.5 ÷ 11.62 ≈ 64.5%。</p>
+<p>比目标60%多了4.5个百分点，还在容忍带内。不动。</p>
+<p><strong>第三步，2026年12月31日第二次检查。</strong></p>
+<p>下半年沪深300又涨10%，债基涨2%。</p>
+<p>股票账户：7.5万 × 1.10 = 8.25万。</p>
+<p>债券账户：4.12万 × 1.02 = 4.2024万。</p>
+<p>总资产：8.25 + 4.2024 = 12.4524万。</p>
+<p>股票占比：8.25 ÷ 12.4524 ≈ 66.3%。</p>
+<p>比目标60%多了6.3个百分点。超过5个点，动手。</p>
+<p>目标股票：12.4524万 × 60% ≈ 7.4714万。</p>
+<p>目标债券：12.4524万 × 40% ≈ 4.9810万。</p>
+<p>要卖掉的股票：8.25万 − 7.4714万 = 0.7786万，约7786元。</p>
+<p>把这7786元买进债基。调仓结束，股票7.4714万、债券4.9810万。</p>
+<p>记住这一步的动作：卖掉涨得多的，买进涨得少的。</p>
+<p><strong>第四步，2027年上半年遇到大回撤。</strong></p>
+<p>假设沪深300跌30%，债基涨4%。</p>
+<p>股票账户：7.4714万 × 0.70 ≈ 5.2300万。</p>
+<p>债券账户：4.9810万 × 1.04 ≈ 5.1802万。</p>
+<p>总资产：5.2300 + 5.1802 ≈ 10.4102万。</p>
+<p>假设2026年12月底她没调仓：</p>
+<p>股票账户：8.25万 × 0.70 = 5.775万。</p>
+<p>债券账户：4.2024万 × 1.04 ≈ 4.3705万。</p>
+<p>总资产：5.775 + 4.3705 ≈ 10.1455万。</p>
+<p>调过仓的比没调仓的多：10.4102 − 10.1455 ≈ 0.2647万，约2647元。</p>
+<p>再看股票仓位：调过仓的股票占比 5.2300 ÷ 10.4102 ≈ 50.2%；没调仓的是 5.775 ÷ 10.1455 ≈ 56.9%。</p>
+<p>两个差别来自同一个动作：在上涨里削掉一部分股票，在下跌里少亏了钱。</p>
+<p><strong>第五步，把同一套算法套在那只亏损的基金上。</strong></p>
+<p>张姐花2万元买了某只主动权益基金，现在只剩1.4万元，亏掉6000元。</p>
+<p>她问自己一句话：如果今天手上拿的是1.4万元现金，我还会用这笔钱买这只基金吗？</p>
+<p>答案是“不会”。那就卖。</p>
+<p>那6000元是沉没成本，已经沉下去，捞不回来。它跟未来的涨跌没有关系。</p>
+<h3>真实世界的历史例子：2015年的A股与2008年的美股</h3>
+<p><strong>2015年A股：锚在5178点。</strong></p>
+<p>2015年6月12日，上证指数盘中摸到5178点，是那一轮的高点。两个多月后，8月26日，最低跌到2850点，跌幅约45%。</p>
+<p>6月前后，沪深两市借钱买股票的总规模（券商把资金借给客户开出的借款单总量）冲到约2.27万亿元的峰值。大量散户在这时满仓进场。他们心里钉着的锚是“5000点”：跌到4000点觉得离5178不远；跌到3000点还想着总有一天回去。</p>
+<p>损失厌恶和处置效应在这个阶段同时上场：账户里被套的票舍不得卖，账户里少数还赚钱的小票赶紧落袋。越亏越拿，越赚越卖，动作刚好跟再平衡相反。</p>
+<p>如果当时手上有的是股债六四的目标比例，指数跌到高位触发一次调仓，股票仓位就会在5000点附近被削掉一块，回撤会明显小一些。</p>
+<p><strong>2008年美股：在676点割肉的人。</strong></p>
+<p>2007年10月9日，标普500指数收在1565点。2009年3月9日，收在676点。17个月里跌了约57%。</p>
+<p>2009年3月，很多投资者在底部卖出。损失厌恶解释了这一动作：账户亏损的痛苦已经压过“未来会涨”的判断。锚定效应加了一层：有人心里钉着1565点，觉得“等涨回1500点再说”，可那是2007年的价格，不是今天的估值。</p>
+<p>结果，标普500从2009年3月的676点涨回2013年3月约1560点，四年涨了约130%。在676点离场的人，错过了这一段。</p>
+<p>反过来，一个粗略的对照是：2008年美股60/40的股债组合全年跌了约两成上下，而标普500跌了近四成。该组合跌得少，不是因为它更聪明，而是它在2007年以前就已经把股票的比例限定在六成，没有在涨势里被推成满仓股票。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“再平衡就是不停买卖，白交交易成本（买卖时交的佣金和税费）。”</strong></li>
+</ul>
+<p>纠正：频率是有规矩的。偏离达标才动手，不是天天调。张姐上面一年只动了一次。一次调仓的费用，通常远小于股票占比从60%被行情推到75%以后回撤放大的幅度。动手的次数少，交的钱就少。</p>
+<ul>
+<li><strong>误解二：“已经亏了这么多，现在卖就是认输，再等等总能回本。”</strong></li>
+</ul>
+<p>纠正：这是损失厌恶加锚定效应在说话。回本是你心里的锚，市场不知道你的买入价。检测方法是一句话：如果今天手上拿着的是现金，你还会买它吗？如果不会，就换掉。那笔已经亏掉的钱是沉没成本，不该再进决策。</p>
+<ul>
+<li><strong>误解三：“涨了的赶紧落袋，跌了的死扛，这叫稳。”</strong></li>
+</ul>
+<p>纠正：这是典型的处置效应。它听起来像稳，实际是把赚钱的资产卖掉、把亏钱的资产留住，让组合越来越差。判断该不该拿，看的是估值、市盈率PE、盈利增速（公司赚钱的速度）这些东西，不是你的买入价。一只基金从2元跌到1.2元，不代表1.2元便宜；它可能仍在高估区。</p>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>动态再平衡</td><td>事先定好股债比例，行情把比例推偏后，定期卖高买低调回目标。</td></tr>
+<tr><td>沉没成本</td><td>已经花掉、收不回来的钱，做决定时不该再算它。</td></tr>
+<tr><td>损失厌恶</td><td>亏100元的痛，要赚200元才抵得回，人对亏更敏感。</td></tr>
+<tr><td>锚定效应</td><td>脑子里记住一个高价，之后都拿它当“便宜”的标准。</td></tr>
+<tr><td>处置效应</td><td>赚钱的急着卖，亏钱的舍不得卖。</td></tr>
+</tbody></table></div>
+<p>这五个词，连同前面四周的资产配置、定投、止盈，就是你的两周总复习清单。盖住右边的解释，把左边的词一个一个说一遍，说不出来的翻回原文那一课。</p>
+<hr>
+<h2 id="sec-4">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<p><strong>练习 1：给自己的资产配置拍张照。</strong></p>
+<p>打开支付宝或微信理财通的基金持仓页，把每只基金按三类归类：股票类基金、债券类基金、现金类（货币基金）。算一算三类各占总金额的百分比。记下这三个数字。这就是你当前的资产配置。分类拿不准，就点开基金详情页看“基金类型”。</p>
+<p><strong>练习 2：亲眼看看相关性。</strong></p>
+<p>在财经 App 里找一只你持有的股票基金，再找一只债券基金。对比它们最近一年的净值走势。看它们是不是经常同涨同跌。把“同向”和“反向”的月份圈出来。相关性不是教科书概念，是你账户里真金白银的波动。</p>
+<p><strong>练习 3：模拟一次定投设置，再设一个再平衡提醒。</strong></p>
+<p>打开支付宝或手机银行的“基金定投”页面，模拟设置一笔每月 200 元的定投，看扣款日、扣款金额、目标止盈这几个选项。不用真扣款，看完就退出。然后打开手机日历，设一个 6 个月后的提醒，标题写：“检查股债比例，偏离 5 个百分点就再平衡”。</p>
+<h3>间隔复习题（第 14 天）</h3>
+<p><strong>1.（1 天前：估值）</strong> 某指数市盈率 PE 为 28 倍，历史估值分位 75%，最近一季度盈利增速 20%。有人说“分位高了，贵”。请用“估值陷阱”的思路，说说这个判断缺了什么。</p>
+<p><em>(参考答案：不能只看历史分位。还要看盈利增速能否消化高 PE，以及 ROE 是否稳定。盈利增速 20% 时，28 倍 PE 未必是高估；如果盈利下滑，分位低也可能是陷阱。)</em></p>
+<p><strong>2.（3 天前：基金份额）</strong> 你准备持有一只基金 1 年。A 类份额申购费 0.15%，无销售服务费；C 类份额无申购费，销售服务费 0.4%/年。假设其他费用相同、持有超过 7 天没有惩罚性赎回费，选哪类？持有 3 年呢？</p>
+<p><em>(参考答案：持有 1 年选 A 类，0.15% 低于 C 类的 0.4%；持有 3 年 C 类累计 1.2%，A 类仍只收 0.15%，还是 A 类便宜。短期看 C，长期看 A。)</em></p>
+<p><strong>3.（7 天前：财务地基）</strong> 小王月收入 10000 元，月支出 6000 元，存款 5 万元，没有任何保险。按“先保障后投资”的次序，他第一步该做什么？第二步呢？</p>
+<p><em>(参考答案：第一步先留应急备用金，3 到 6 个月支出是 1.8 万到 3.6 万元，5 万元存款已经够；第二步配医疗险、意外险、定期寿险。剩下的钱再分到活钱管理、稳健理财和长期投资。)</em></p>
+<p><strong>4.（今日巩固：股债平衡与再平衡）</strong> 小张目标股债平衡 6:4，初始投 6 万元股票基金、4 万元债券基金。一年后股票跌 10%，债券涨 5%。请算当前比例，并决定是否再平衡（设定偏离 5 个百分点才动手）。</p>
+<p><em>(参考答案：股票 5.4 万元，债券 4.2 万元，总 9.6 万元；股票占 56.25%，债券占 43.75%，偏离目标 3.75 个百分点，不到 5 个百分点，不动。)</em></p>
+<h3>明日预告</h3>
+<p>下一课进入进阶实战与市场解读。三个悬念先摆在这：</p>
+<p>第一，定投遇到市场大跌，继续扣款还是暂停？有人用真实历史走势算过一遍，结果和直觉相反。</p>
+<p>第二，看到一条财经新闻，怎么判断它说的是利好还是利空？下节课拆两条最常见的消息。</p>
+<p>第三，同一只指数，A 基金费率 0.15%，B 基金费率 0.5%，十年后差多少钱？答案比你想的大。</p>
+</article>
+<nav class="pager">
+  <a href="day_13.html">← 上一课（第 13 天）</a>
+  <a href="day_15.html">下一课（第 15 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜资产配置：为什么不要把所有钱押在同一种资产上，股债搭配怎么降回撤</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜定投实战：定投为什么能摊平成本、微笑曲线的前提、什么情况适合定投</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜动态再平衡与新手最常见的五种心理误区（附两周总复习测验）</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

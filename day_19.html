@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 19 天｜第19天：养老钱的地图——社保、年金、个人养老金与个税税优实战</title>
+<style>
+:root {
+  --bg: #f6f1e3;
+  --surface: #fbf8ef;
+  --surface-2: #ede5d0;
+  --text: #2c2822;
+  --muted: #6e6556;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.1);
+  --border: #e1d7be;
+  --code-bg: #ebe3ce;
+  --quote-bg: #efe8d5;
+  --table-head: #ebe2cb;
+  --font-size: 17px;
+}
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f9fb;
+  --surface-2: #eef1f5;
+  --text: #1f2329;
+  --muted: #646a73;
+  --accent: #1d5fd6;
+  --accent-soft: rgba(29, 95, 214, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f2f4f7;
+  --quote-bg: #f4f7fc;
+  --table-head: #f2f4f8;
+}
+html[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1e2128;
+  --surface-2: #282c36;
+  --text: #e4e6eb;
+  --muted: #9aa0ad;
+  --accent: #6aa3ff;
+  --accent-soft: rgba(106, 163, 255, 0.14);
+  --border: #2e333f;
+  --code-bg: #262a34;
+  --quote-bg: #1c2230;
+  --table-head: #232732;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 88px;
+  -webkit-font-smoothing: antialiased;
+}
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.topbar-nav { display: flex; align-items: center; gap: 12px; }
+.topbar-controls { display: flex; align-items: center; gap: 6px; }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+h1.doc-title {
+  font-size: 1.45em;
+  line-height: 1.4;
+  margin: 6px 0 12px;
+  letter-spacing: -0.01em;
+}
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+article h2 {
+  font-size: 1.24em;
+  line-height: 1.45;
+  margin: 32px 0 14px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 62px;
+}
+article h3 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  scroll-margin-top: 62px;
+}
+article p { margin: 0 0 14px; text-align: left; word-break: break-word; }
+article ul, article ol { margin: 0 0 16px; padding-left: 1.4em; }
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.95em;
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article hr {
+  border: none; border-top: 1px dashed var(--border); margin: 26px 0;
+}
+article code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+article strong { font-weight: 700; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.92em; line-height: 1.6;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--table-head); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* 底部悬浮快捷栏与目录抽屉 */
+.fab-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 7px 12px;
+  border-radius: 999px;
+  z-index: 950;
+  font-size: 13px;
+}
+.fab-bar button, .fab-bar a {
+  border: none; background: transparent; color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.fab-bar button:hover, .fab-bar a:hover { background: var(--surface-2); }
+.toc-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 980;
+}
+.toc-backdrop.open { display: block; }
+.toc-drawer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 70vh; overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px 28px;
+  z-index: 990;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+}
+.toc-drawer.open { transform: translateY(0); }
+.toc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 15px; margin-bottom: 12px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.toc-list a:active { background: var(--accent-soft); }
+
+/* 书架卡片 & 词典页 */
+.card-grid { display: grid; gap: 12px; margin-top: 14px; }
+.lesson-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-day {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.lesson-card h2 {
+  font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: none;
+}
+.lesson-meta { font-size: 13px; color: var(--muted); }
+.search-box {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); margin: 10px 0 16px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.term-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.term-name { font-weight: 700; font-size: 1.02em; color: var(--accent); }
+.term-tag { font-size: 12px; color: var(--muted); }
+.term-def { font-size: 0.94em; margin: 0; }
+.pager {
+  display: flex; justify-content: space-between; gap: 10px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.pager a {
+  flex: 1; text-align: center; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--accent); text-decoration: none; font-weight: 600;
+}
+</style>
+</head>
+<body data-page-key="day_19">
+<div id="progressBar" class="progress-bar"></div>
+<header class="topbar">
+  <nav class="topbar-nav">
+    <a href="index.html">📚 课程书架</a>
+    <a href="glossary.html">📖 金融词典</a>
+  </nav>
+  <div class="topbar-controls">
+    <button class="ctrl-btn" onclick="changeFont(-1)" aria-label="缩小字号">A-</button>
+    <button class="ctrl-btn" onclick="changeFont(1)" aria-label="放大字号">A+</button>
+    <button id="themeBtn" class="ctrl-btn" onclick="cycleTheme()">📜 护眼</button>
+  </div>
+</header>
+<main class="container">
+
+<h1 class="doc-title">第 19 天｜第19天：养老钱的地图——社保、年金、个人养老金与个税税优实战</h1>
+<div class="meta-strip">
+  <span>📝 约 8,925 字</span>
+  <span>⏱ 预计 26 分钟</span>
+  <span>📑 共 5 个章节 · 点底部「目录」快速跳转</span>
+</div>
+<article>
+<blockquote>
+<p><strong>今日导读</strong>：进入进阶阶段后，除了三个核心模块，文末还会附上<strong>今日市场动态导读</strong>，用已学概念读懂最新财经要闻。</p>
+</blockquote>
+<p>昨天我们拆完了黄金与大宗商品的定价逻辑，也看清了普通人参与这类资产的姿势。今天把镜头拉回工资条，看一笔更贴身、更长期的账：你退休后，每个月到底能从哪几个口袋领钱，能领多少。</p>
+<ul>
+<li><strong>模块一</strong>：养老三支柱全景——第一支柱基本养老保险、第二支柱企业年金与职业年金、第三支柱个人养老金账户，各自谁在缴钱、退休后谁在买单，再用养老金替代率算一算你能拿到原工资的几成。</li>
+<li><strong>模块二</strong>：社保缴费与领取规则——缴费基数、缴费年限、断缴与缓缴、跨省转移接续，把这些词落到工资条和换城市工作的真实场景里。</li>
+<li><strong>模块三</strong>：税优工具实战——综合所得年度汇算、专项附加扣除、超额累进税率、递延纳税，弄明白个人养老金存多少、怎么在年度汇算时把税省下来。</li>
+</ul>
+<hr>
+<h2 id="sec-1">模块一｜养老三支柱全景：你的退休收入由谁买单</h2>
+<p>2026 年 12 月的工资条发下来，张姐盯着几行字看了一会儿。养老保险个人扣 8%，单位交 16%。她月薪 1.5 万，光这一项，两边加起来每月 3600 元。</p>
+<p>手机弹出一条推送：个人养老金账户，今年缴存 12000 元，可先省一笔税。晚上给老家打电话，父亲说这个月退休金到账 3200 元，比去年多了 100 多块。</p>
+<p>张姐今年 30 岁，交了快十年社保。父亲领的是三千出头的退休金。她心里冒出一个很实际的问题：等我 60 岁，每月到底能领多少？这笔钱从哪来？</p>
+<p>养老这件事，答案不在一个账户里，而在三根柱子。今天把这三根柱子拆开，一笔一笔算清楚。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>第一支柱基本养老保险</strong>：国家强制收、强制发的那份。单位和个人按月交，退休后按月领。分两块盘子：城镇职工一块，城乡居民一块。这是绝大多数人退休收入的地基。</li>
+</ol>
+<ol>
+<li><strong>第二支柱企业年金与职业年金</strong>：单位给你加的一份“补充养老”。企业年金是企业自愿建的，好公司才可能有。职业年金是机关事业单位按规定必须建的。钱交给专业机构投资，退休时再领。</li>
+</ol>
+<ol>
+<li><strong>第三支柱个人养老金账户</strong>：你自己在银行开的一个专用账户。每年最多存 12000 元，存进去的这笔钱当年先不交个人所得税，账户里的钱自己选产品去投，退休前原则上取不出来。</li>
+</ol>
+<ol>
+<li><strong>养老金替代率</strong>：退休后每月领的钱，除以退休前每月工资。比如退休前月薪 1.5 万、退休后领 5000，替代率就是 5000 ÷ 15000 = 33%。这个数越高，退休后的生活越接近退休前。</li>
+</ol>
+<h3>算一笔账：月薪 1.5 万的张姐，退休后每月缺口多少</h3>
+<p>先把张姐的情况固定下来：月薪 15000 元，30 岁，交社保到 60 岁退休。</p>
+<p><strong>第一步：算第一支柱能给她多少。</strong></p>
+<p>2024 年全国企业退休人员月人均养老金在 3200 元上下。张姐收入高于平均水平，按她所在城市的情况，取 3500 元这个量级。</p>
+<p>替代率 = 3500 ÷ 15000 = 23.3%。</p>
+<p>国际劳工组织建议的最低替代率警戒线是 55%。按这条线，张姐退休后每月应有：</p>
+<p>15000 × 55% = 8250 元。</p>
+<p>缺口 = 8250 - 3500 = 4750 元。</p>
+<p>每月缺 4750 元，一年缺 57000 元。</p>
+<p><strong>第二步：补上这个缺口，需要攒多少本金。</strong></p>
+<p>假设张姐 60 岁退休，退休后生活 25 年到 85 岁，共 300 个月。缺口的钱放在一个年化 4% 的稳健组合里。</p>
+<p>按月折算，月利率约为 4% ÷ 12 = 0.33%。把未来 300 个月每月领 4750 元折回今天，大约相当于 190 个月的量（这是复利折现的简化算法）。</p>
+<p>需要本金 = 4750 × 190 ≈ 902500 元，约 90 万元。</p>
+<p><strong>第三步：从 30 岁到 60 岁，一共 360 个月，每月要存多少才能攒出 90 万。</strong></p>
+<p>同样是年化 4%，月复利。按这个收益率算，360 个月每存 1 元，最后大约变成 691 元（这是复利终值的算法）。</p>
+<p>每月应存 = 902500 ÷ 691 ≈ 1306 元。</p>
+<p>一年约 1.57 万元。</p>
+<p><strong>第四步：三支柱各出多少力。</strong></p>
+<p>第三支柱：每年顶格存 12000 元，等于每月 1000 元。</p>
+<p>30 年后 = 1000 × 691 ≈ 69.1 万元。</p>
+<p>第三支柱能覆盖 90.25 万缺口里的 69.1 ÷ 90.25 ≈ 77%。</p>
+<p>剩下的 21.15 万元，靠自己每月再存 211500 ÷ 691 ≈ 306 元。</p>
+<p>如果单位还有企业年金，按常见费率：个人交 4%、单位交 4%，合计 8%。张姐月薪 15000 元，每月进账 1200 元。</p>
+<p>30 年后 = 1200 × 691 ≈ 82.9 万元。这一根柱子几乎能把缺口独自填满。</p>
+<p><strong>算完的结果很清楚</strong>：第一支柱保底线，第三支柱靠自律，第二支柱靠单位。三者齐了，替代率能站上 55%。只靠第一支柱，替代率 23%。</p>
+<h3>真实世界的历史例子：两个账户的两种命运</h3>
+<p><strong>例子一：美国 401(k)，从没人注意到十万亿美元。</strong></p>
+<p>1978 年，美国国会通过《国内税收法》第 401(k) 条款。1980 年 1 月 1 日生效，1981 年美国国税局把规则解释清楚后，企业才开始用它。</p>
+<p>规则很简单：员工自愿从工资里扣钱，这笔钱先不交当年个人所得税，企业还可以按比例配一笔，钱交给员工自己选投资产品，退休后才能取。</p>
+<p>起初没人重视。等到 1980 年代股市走了一段时间好行情，企业发现用它替换老式的“干满年限、按月领钱”的养老金更省成本，员工也喜欢账户里能自己看见的数字，401(k) 才铺开。</p>
+<p>美国投资公司协会的数据显示，到 2024 年末，美国退休资产总额约 39 万亿美元，其中雇主发起、员工自己投的这类退休计划资产超过 11 万亿美元。</p>
+<p>一个税收条款，40 多年长成十万亿美元。靠的就是三点：税前扣、员工自愿、投资自负盈亏。这就是第三支柱的原型。</p>
+<p><strong>例子二：中国个人养老金，开户多，存钱少。</strong></p>
+<p>2022 年 11 月 25 日，个人养老金制度在 36 个城市（地区）先行启动。2024 年 12 月 15 日，在全国全面实施。每年缴费上限 12000 元。</p>
+<p>据人社部披露，到 2024 年 11 月末，开立个人养老金账户的人数达到 7279 万人。</p>
+<p>但真正往里大额存钱的人不多。不少银行为了拉新，开卡送几十元红包，很多人开了户，只存个几十块甚至不存。账户里的钱锁到退休，不能随时取，这也是不少人观望的原因。</p>
+<p>这个例子说明一件事：开户不等于养老规划。第三支柱的门已经开了，钱得自己走进去。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“一直交社保，退休就够花了。”</strong></li>
+</ul>
+<p>2024 年全国企业退休人员月人均养老金约 3200 元，而城镇职工基本养老保险的替代率近年已降到 40% 上下，高收入者的替代率更低。张姐的账算下来只有 23.3%。社保保的是地基，不是天花板。</p>
+<ul>
+<li><strong>误解二：“个人养老金账户里的钱，急用能取。”</strong></li>
+</ul>
+<p>这笔钱原则上要留到退休。能提前领的情形很少：完全丧失劳动能力、出国（境）定居，以及国家规定的其他情形。存进去的钱投资亏损也得自己承担，2022 年部分个人养老金理财产品就出现过净值回撤（净值跌到 1 元以下，第 15 天讲过“破净”）。这笔钱不是应急备用金。</p>
+<ul>
+<li><strong>误解三：“企业年金人人都有。”</strong></li>
+</ul>
+<p>人社部数据显示，2023 年末，全国只有 14.1 万户企业建立企业年金，参加职工 3144 万人，积累基金 3.19 万亿元。机关事业单位的职业年金覆盖约 4000 万人。两笔加起来 7000 多万人，在几亿城镇就业人员里只是一小部分。在中小民营企业上班，多数没有第二支柱，缺口要靠自己。</p>
+<h3>模块一新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>第一支柱基本养老保险</td><td>国家强制收发的退休钱，单位和个人按月交，退休按月领，分城镇职工和城乡居民两块。</td></tr>
+<tr><td>第二支柱企业年金与职业年金</td><td>单位额外的补充养老，企业自愿建，机关事业单位必须建，退休时再领。</td></tr>
+<tr><td>第三支柱个人养老金账户</td><td>自己开的专用账户，每年最多存 12000 元，当年先不交税，退休前原则上取不出。</td></tr>
+<tr><td>养老金替代率</td><td>退休后每月养老金除以退休前每月工资，数越高退休生活越接近原样。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-2">模块二｜读懂社保缴费与养老金领取规则</h2>
+<p>小陈在深圳一家电子厂做了六年，每月工资条上“养老保险”一栏扣掉三百多块。他从来不看。直到上个月，同宿舍的老刘辞职回湖南老家，临走前问了他一句：“你知道你交的这些钱，以后能拿回来多少吗？”小陈愣住了。他打开手机查社保记录，看到一串数字：缴费基数4492元，缴费年限6年。他不知道4492是什么意思，也不知道6年算多还是算少。更让他心慌的是，老刘说回老家后社保要“转过去”，手续很麻烦，中间要是断了几个月，前面交的可能“白交”。小陈越想越不踏实。他决定搞明白三件事：每月到底按什么标准扣钱？交多少年才有资格领？换城市工作，这些钱会不会丢？</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>缴费基数</strong>：社保扣费的“尺子”。你的工资条上写的应发工资，不一定就是这把尺子量出来的数。每个城市每年会公布一个“社会平均工资”，缴费基数就在这个平均工资的60%到300%之间浮动。工资低于下限，按下限交；高于上限，按上限交。小陈的4492元，就是深圳当年的下限。</li>
+</ol>
+<ol>
+<li><strong>缴费年限</strong>：你往社保池子里“存钱”的总年数。按月累计，交一个月算一个月，换城市、换单位都接得上。到退休时，这个数字必须达到国家规定的门槛，才有资格按月领养老金。目前这个门槛是15年，但2030年起会逐步提高。</li>
+</ol>
+<ol>
+<li><strong>断缴与缓缴</strong>：断缴就是中间停了几个月没交。缓缴是政府允许你在特定时期“先欠着，以后再补”。断缴会拉低你的缴费年限，缓缴则是在政策保护下暂时不交，不算你违约。两者后果完全不同。</li>
+</ol>
+<ol>
+<li><strong>跨省转移接续</strong>：你在A城市交的社保，搬到B城市工作时，可以申请把A城市的记录和资金“搬”到B城市。个人账户里的钱全额搬走，单位替你交的那部分按一定比例搬走。搬完之后，两段年限合并计算。</li>
+</ol>
+<h3>算一笔账：从25岁交到60岁，每月能领多少</h3>
+<p>假设老周在湖南益阳一家机械厂工作，2026年他25岁，当地上一年度社会平均工资是7000元。他每月应发工资5000元，但厂里按最低档给他申报缴费基数，也就是7000×60%=4200元。</p>
+<p><strong>第一步：算每月扣多少钱。</strong></p>
+<p>养老保险个人缴费比例是8%。老周每月从工资里扣：4200×8%=336元。单位另外替他交16%，也就是4200×16%=672元。这672元不进老周的个人账户，进的是“统筹账户”（所有参保人共用的一个大池子，用来给现在已退休的人发钱）。</p>
+<p><strong>第二步：算40年下来个人账户攒了多少。</strong></p>
+<p>老周每月个人账户进账336元，一年就是336×12=4032元。假设他工资和缴费基数每年涨3%，个人账户的记账利率按国家每年公布的数走，过去十年平均在6%～8%之间。为方便算，我们取一个偏保守的假设：长期记账利率4%。用复利公式估算，40年后（25岁到65岁），个人账户余额大约在38万元左右。这里不做精确的复利展开，你只需要知道：个人账户里的钱会“利滚利”，时间越长滚得越大。</p>
+<p><strong>第三步：算退休后每月领多少。</strong></p>
+<p>养老金分两块。第一块叫“基础养老金”，跟当地平均工资和你的缴费年限挂钩。按老周40年缴费、平均缴费指数0.6（因为他一直按下限交）来算，基础养老金≈7000×（1+0.6）÷2×40×1%=2240元。第二块叫“个人账户养老金”，就是个人账户余额除以计发月数。65岁退休对应的计发月数是101个月，38万÷101≈3762元。两块加起来，老周每月大约能领2240+3762=6002元。</p>
+<p><strong>第四步：对比一下“多交”的差别。</strong></p>
+<p>如果老周的单位按他的实际工资5000元申报基数，每月个人扣5000×8%=400元，比336元多64元。40年下来，个人账户多出约7万元，每月个人账户养老金多出约700元。同时平均缴费指数从0.6升到约0.71，基础养老金也会多出约150元。每月合计多领850元左右。多交64元换多领850元，这就是“多缴多得”的算术含义。</p>
+<h3>真实世界的历史例子：两个关于社保的转折点</h3>
+<p><strong>例子一：2010年深圳的“12%转移比例”是怎么定下来的。</strong></p>
+<p>2010年1月1日，国家正式实施《城镇企业职工基本养老保险关系转移接续暂行办法》。在此之前，农民工跨省流动，社保关系转不走，很多人只能选择退保——把个人账户里自己交的那8%取出来，单位交的16%留在当地。这导致大量参保人缴费年限永远凑不够15年。新办法规定：跨省转移时，个人账户全部储存额（8%部分）全额转走，统筹账户（单位交的16%部分）按缴费基数的12%转移。也就是说，你从A城市转到B城市，A城市要拿出你缴费基数的12%跟着你走。这个12%的比例，就是2010年定下来、沿用至今的全国统一标准。小陈如果将来从深圳回湖南，他的个人账户余额全额转，单位交的部分按12%转，两段年限自动累加。</p>
+<p><strong>例子二：1983年美国社保改革——把退休年龄从65岁往后推。</strong></p>
+<p>1983年，美国社会保障信托基金面临耗尽风险，国会通过修正案，决定从2000年起逐步把完全退休年龄从65岁提高到67岁。这个调整用了22年才走完：1937年出生的人65岁退，1943年出生的人66岁退，1960年及以后出生的人67岁退。同时，社保给付开始对高收入退休者征税，部分人的养老金要缴联邦所得税。这次改革的核心逻辑和今天中国面对的处境类似：交钱的人增长慢，领钱的人增长快，池子水位下降，只能从“领钱的门槛”上做文章。中国从2025年起实施的渐进式延迟退休，也是同一类算术：把领取年龄逐步推后，把最低缴费年限从2030年起逐步从15年提高到20年。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“缴费基数就是我的工资，工资涨基数就涨。”</strong></li>
+</ul>
+<p>不对。缴费基数是单位申报的“应发工资总额”，不是到手工资。而且它被锁在社平工资的60%～300%之间。你月薪3万，当地社平7000元，上限是21000元，你的基数最多按21000算，不是3万。你月薪3000元，下限是4200元，你的基数按4200算，不是3000。单位如果按最低档申报，你每月扣得少，但将来领得也少。</p>
+<ul>
+<li><strong>误解二：“断缴几个月，前面交的都白费了。”</strong></li>
+</ul>
+<p>不会白费。养老保险是累计计算，断缴只是那几个月不算年限，之前交的年限和账户里的钱都在。但断缴有两个真实代价：一是缴费年限变短，基础养老金按“年限×1%”算，少一年就少1%；二是断缴期间没有新的钱进个人账户，复利的时间被浪费掉。更麻烦的是医保——职工医保断缴次月起就不能报销，断缴超过3个月，重新交后要等3～6个月才能恢复报销资格。所以断缴伤的是“连续性待遇”，不是“历史积累”。</p>
+<ul>
+<li><strong>误解三：“换城市工作，社保要自己跑腿去转，不转就清零。”</strong></li>
+</ul>
+<p>社保不会清零。2022年全国统筹系统上线后，跨省转移接续可以在“国家社会保险公共服务平台”或掌上12333上在线申请，不用跑柜台。但你要主动申请，系统不会自动搬。不申请的话，两段记录暂时分开存放，退休时再合并也行，只是到时候要补手续。转移时个人账户全额走，单位交的部分按12%走，统筹账户里剩下的4个百分点留在原城市，这是制度设计，不是你的钱丢了。</p>
+<h3>模块二新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>缴费基数</td><td>社保扣费用的那把尺子，在社平工资60%到300%之间，按工资申报</td></tr>
+<tr><td>缴费年限</td><td>往社保池子里存钱的总年数，按月累计，换城市也接得上</td></tr>
+<tr><td>断缴与缓缴</td><td>断缴是停了没交，缓缴是政府允许先欠着以后补，后者不算违约</td></tr>
+<tr><td>跨省转移接续</td><td>换城市工作时把社保记录和资金搬过去，个人账户全转，单位部分转12%</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-3">模块三｜用好税优工具：个人养老金与年度个税汇算</h2>
+<p>12月的工资条会比平时多几行字。个税App还会弹出一条提醒：确认下一年度的专项附加扣除信息。同一周，同事群里有人问，个人养老金账户年底前存钱是不是能少缴税；也有人翻出去年汇算退回两千多元的截图。</p>
+<p>这两件事看着像财务处的活，其实都是你家账本上的算术题。前半程我们讲的是钱怎么涨，今天讲的是：同样的收入，有多少能合法地不拿去缴税，以及缴多了怎么退回来。</p>
+<p>税优工具就两样。个人养老金账户，管的是“现在存钱、将来缴税”。年度个税汇算，管的是“平时先扣、年底对账、多退少补”。下面把这两个算术拆开。</p>
+<h3>先用大白话认清这几个新词</h3>
+<ol>
+<li><strong>综合所得年度汇算</strong>：单位每月发工资时，先替你扣下一笔税。到了第二年3月到6月，把全年工资、讲课费、稿费这类收入合在一起，按年重新算一次全年该缴多少。多扣了退给你，少扣了要补。像一年下来先按预结算饭钱，年底对总账。</li>
+</ol>
+<ol>
+<li><strong>专项附加扣除</strong>：国家允许你在算税前，先减掉一些真实生活开支。养孩子、还房贷、租房、赡养老人、大病医疗、继续教育，都算。它减的是“要计税的收入”，税款按“扣除额乘以相应税率”少。</li>
+</ol>
+<ol>
+<li><strong>超额累进税率</strong>：收入不按一个税率从头算到尾。分成七档，3%起步，最高45%。每一档只对“超出上一档的那部分”收更高税率。像爬楼梯，不同高度分段买票。</li>
+</ol>
+<ol>
+<li><strong>递延纳税</strong>：本该今年缴的税先不缴，推到将来取钱时再缴。税没有消失，只是往后挪。个人养老金就是缴费时不缴、投资收益在账户里不缴、领取时按3%单独计算。</li>
+</ol>
+<h3>算一笔账：年收入28万，存个人养老金能省多少</h3>
+<p>拿张先生做样本。2026年全年税前工资28万元，三险一金个人缴费部分4万元。家里一个上小学的孩子，一套房贷在还，父母都已满60岁，他是独生子女。</p>
+<p><strong>第一步，算基数。</strong></p>
+<p>先从工资里扣掉基本减除费用，每年6万元，也就是每月5000元。</p>
+<p>再扣专项附加扣除。子女教育每孩每月2000元，全年24000元。住房贷款利息每月1000元，全年12000元。赡养老人，独生子女每月3000元，全年36000元。三项合计72000元。</p>
+<p>应纳税所得额（算税用的那块基数，不是你到手的钱）：</p>
+<p>280000 - 60000 - 40000 - 72000 = 108000元。</p>
+<p><strong>第二步，分段算税。</strong></p>
+<p>先填满第一档：不超过36000元的部分，税率3%。</p>
+<p>36000 × 3% = 1080元。</p>
+<p>剩下多少？108000 - 36000 = 72000元。这部分落第二档，36000元到144000元，税率10%。</p>
+<p>72000 × 10% = 7200元。</p>
+<p>全年个税：1080 + 7200 = 8280元。</p>
+<p>用速算扣除数（分段累计算的快捷修正数）核对：108000 × 10% - 2520 = 8280元。对上了。</p>
+<p><strong>第三步，把个人养老金存进去。</strong></p>
+<p>12月31日前，往个人养老金账户存入12000元，这是制度规定的每年上限。这12000元从计税基数里减掉。</p>
+<p>108000 - 12000 = 96000元。</p>
+<p>重算：36000 × 3% = 1080元；剩下的60000 × 10% = 6000元。合计7080元。</p>
+<p>当年少缴：8280 - 7080 = 1200元。</p>
+<p><strong>第四步，领钱那天再算。</strong></p>
+<p>退休后领取，这12000元按3%单独计税：12000 × 3% = 360元。</p>
+<p>净节税：1200 - 360 = 840元。</p>
+<p>账户里赚到的投资收益，在账户里不缴税，领取时一起按3%算。投资年数越长、收益越多，递延的那笔税就越值钱。</p>
+<p>账户里的钱可以买储蓄存款、理财产品、商业养老保险、公募基金。2024年底还纳入了国债和指数基金。买什么，按前面讲的你的风险承受能力来定。</p>
+<p><strong>第五步，换个人看答案。</strong></p>
+<p>假设某人的应纳税所得额只有30000元，落在3%这一档。</p>
+<p>不存养老金：30000 × 3% = 900元。</p>
+<p>存12000元后：基数变成18000元，18000 × 3% = 540元。</p>
+<p>当年少缴：900 - 540 = 360元。</p>
+<p>领取时再缴：12000 × 3% = 360元。</p>
+<p>净节税：360 - 360 = 0。</p>
+<p>3%这一档的人，节税效果正好抵消。他还得接受账户资金一般要到法定领取基本养老金的年龄才能取，急用拿不出来。对这类人，个人养老金更像强制储蓄，不是省税工具。</p>
+<p>10%这一档，净省840元。20%这一档，12000 × 20% = 2400元，减去360元，净省2040元。45%这一档，12000 × 45% = 5400元，减去360元，净省5040元。</p>
+<p><strong>第六步，汇算怎么退钱。</strong></p>
+<p>张先生单位在按月预扣时，忘了给他申报子女教育扣除。全年少扣了24000元基数，按10%这一档，多扣税24000 × 10% = 2400元。</p>
+<p>第二年3月到6月办理汇算，他在App里补上信息，退回2400元。</p>
+<p>反过来，少报了一笔收入，基数变高，汇算就要补税。规则是多退少补，两个字：对账。</p>
+<h3>真实世界的历史例子：美国401(k)与中国第一次年度汇算</h3>
+<p><strong>美国401(k)的递延逻辑。</strong></p>
+<p>1978年，美国国会在《国内税收法》里写入第401(k)条款，1981年相关细则落地后第一批计划铺开。雇员把工资的一部分存进退休账户，这笔钱当年不计入应税收入，投资收益也不当年缴税，退休取出时再按当时适用的税率缴。</p>
+<p>2026年，美国雇员往401(k)的缴费上限是24500美元，50岁以上还能追加8000美元。据美国投资公司协会统计，401(k)资产规模在2020年代中期已接近9万亿美元。</p>
+<p>它靠的是递延：工作那些年收入高、税率高，存进去不缴；退休后收入低、税率低，取出来再缴。两头一减，税率差就是省下的钱。中国个人养老金的“缴费扣除、领取按3%”是同一套思路。</p>
+<p><strong>中国第一次综合所得年度汇算。</strong></p>
+<p>2018年8月31日，全国人大常委会通过个人所得税法修改，2019年1月1日全面实施。工资、劳务报酬、稿酬、特许权使用费合并成综合所得，按年计税。基本减除费用从每月3500元提到5000元。专项附加扣除第一次出现。</p>
+<p>2019年3月到6月，中国第一次办理综合所得年度汇算，个税App上线。有人的退税几百元，也有人要补税。财政部数据显示，2019年个人所得税收入10388亿元，同比下降25.1%。</p>
+<p>2023年8月，国务院提高三项专项附加扣除标准：3岁以下婴幼儿照护和子女教育从每孩每月1000元提到2000元，赡养老人从每月2000元提到3000元，从2023年1月1日起算。一个独生子女赡养老人的扣除，一年从24000元变36000元，多扣12000元。按10%一档，少缴1200元。这笔钱，和存一万二进个人养老金的节税额一样大。</p>
+<h3>常见误解</h3>
+<ul>
+<li><strong>误解一：“专项附加扣除填了1000元，就能少缴1000元税。”</strong></li>
+</ul>
+<p>它减的是计税基数。省税 = 扣除额 × 你收入所在那一档的税率。房贷利息每月1000元，全年扣12000元：10%这一档省1200元，3%这一档只省360元。填扣除的时候，先看清自己在哪一档。</p>
+<ul>
+<li><strong>误解二：“个人养老金谁缴都划算，能少缴税就该开。”</strong></li>
+</ul>
+<p>看档位。3%这一档，缴费时省360元，领取时缴360元，净节税为零，钱还被锁到退休。10%这一档净省840元，20%这一档净省2040元，45%这一档净省5040元。还有一条：账户里的钱不到规定条件一般取不出，大额急用之前要留足应急备用金。</p>
+<ul>
+<li><strong>误解三：“年度汇算是国家发福利，退的钱是白给的。”</strong></li>
+</ul>
+<p>退税退的是平时单位多预扣的钱。国家没有额外多发一分。你少报了收入，汇算就要补。逾期补税按天加收滞纳金（晚缴税按天加的罚款利息）。虚报专项附加扣除，税务部门会核验，查实后追缴税款、加收滞纳金，并纳入信用记录。</p>
+<h3>模块三新词卡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>词</th><th>一句话大白话</th></tr></thead><tbody>
+<tr><td>综合所得年度汇算</td><td>把全年工资、讲课费等合并，按年重算一次税，次年3月到6月办理，多退少补。</td></tr>
+<tr><td>专项附加扣除</td><td>算税前先减掉养孩子、房贷利息、房租、赡养老人等开支，减的是计税基数。</td></tr>
+<tr><td>超额累进税率</td><td>收入分档，每档只对超出部分用更高税率，从3%到45%共七档。</td></tr>
+<tr><td>递延纳税</td><td>缴费时不缴、投资时不缴、领取时按3%缴；税没消失，只是推到将来。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-4">今日市场动态导读（2026 年 12 月 21 日 · 用学过的词看新闻）</h2>
+<h3>一、全球央行“加息迭起”：利率往上走，你的存款和债券先动</h3>
+<p>据新华网 12 月 17 日报道，欧洲央行上调三大关键利率 25 个基点。21 财经 12 月 18 日报道，日本央行利率创 30 多年新高。东方财富当天把这一周称为“超级央行周”，并概括为“同向不同源”。</p>
+<p>“同向”指多国一起加息。“不同源”指各家压的是不同的火：中国经济网 12 月 15 日提到，欧洲通胀分化加剧，各家央行的政策在互相博弈。</p>
+<p>加息（央行把基准利率往上调）会怎样传到普通人身上？</p>
+<p>第一条路是存款。利率上行，银行给的利息通常会跟着抬，定期存款的到期收益变多；但你若嫌它低而换去别处，风险也跟着换。</p>
+<p>第二条路是债券。财联社 12 月 18 日报道，债市收盘全线调整，30 年国债收益率上行超 2BP（基点，万分之一）。这里要记住：债券价格和收益率反向走。收益率往上，手里已经买的债市价就往下，这就是利率风险。久期（债券对利率变化的敏感程度）越长的券，跌得越多。所以那天跌得最难受的，正是最长的 30 年国债。</p>
+<p>第三条路是房贷和企业借钱。LPR（贷款市场报价利率）是银行给优质客户的报价，个人房贷多是“LPR + 加点”。利率抬起来，融资成本上升，企业的投资意愿、居民的月供压力都会跟着变。</p>
+<p>还有一件与国内有关的事：北京市政府门户网站 12 月 17 日报道，北京累计更新住宅老旧电梯 1.7 万余台，惠及 70 余万户居民，资金中有国债支持。国债（中央政府向公众借钱打的欠条）借来的钱，就这样变成了楼里那台新电梯，这是财政政策直接落地到小区的一例。</p>
+<h3>二、年末流动性吃紧：美联储“购债”与财政部做市，是一件事的两面</h3>
+<p>央广财经 12 月 14 日报道，年末流动性吃紧，美联储当日起重启“购债”。中国日报网 12 月 15 日报道，财政部开展国债做市支持操作，增加国债供给。</p>
+<p>两件事都指向同一个东西：流动性，也就是市场上能不能痛快地借到钱、卖出货。年末企业结账、机构报表，钱突然变得紧张，这是每年的固定动作。</p>
+<p>美联储买债，等于往市场里放钱；中国财政部给国债做市、增加供给，是为了让国债更好卖、买卖更顺畅。方向不同，目的都是让这个市场别卡住。</p>
+<p>同一周还有一条：财新 12 月 14 日报道，美联储加息落地，高利率开始向实体经济传导；财联社 12 月 20 日报道，特朗普再次施压，称美联储应降息，对沃什（白宫提名的美联储主席人选）感到失望。公开报道显示，海外这边加息、降息的政治拉扯还会继续。</p>
+<p>对普通人来说，盯住一件事就够了：年末货币基金（把钱借给银行和机构的基金）的七日年化收益率、万份收益会短期走高，这是钱紧给的溢价，节后多半回落。这不是白捡的便宜，别把短期高收益当成长期业绩。</p>
+<h3>三、A 股分化：指数涨跌不一，是估值跷跷板在动</h3>
+<p>国际金融报 12 月 15 日报道，A 股超 3200 只个股飘绿（收盘价低于前一日收盘），沪指收跌，深指、创业板指收涨；半导体上涨，保险、餐饮旅游、软件下跌。</p>
+<p>看懂这种“指数各走各”的局面，用得上估值跷跷板：钱在一定范围内是定量的，资金从一类资产挤到另一类，这头下去，那头就上来。半导体是成长风格，看的是未来的盈利增速；保险、餐饮旅游偏向价值风格，看的是当下的现金流和股息率。风格轮动时，两边就像跷跷板的两头。</p>
+<p>市值（股价乘总股本）大的沪市权重股跌，创业板（上交所主板的对应板块，注册制、看重成长企业）相对强的成长股涨，指数自然拉开。</p>
+<p>提醒一句：光看指数涨跌，容易被幸存者偏差（只看到活下来的样本，误判全貌）误导——同一周超 3200 只票下跌，说明指数没跌那么多，不等于多数人没亏。你的风险承受能力决定该拿多少仓位，而不是你盯着哪根指数。</p>
+<p>三件事连起来看：海外利率往上走，国内年末钱紧，A 股风格在轮。这三条线都会落到你的存款利息、债券仓位和股票账户里。</p>
+<hr>
+<h2 id="sec-5">今天动手 10 分钟 &amp; 每日复习与预告</h2>
+<h3>今天动手 10 分钟（在你的手机上实操）</h3>
+<p><strong>1. 查你的缴费基数与缴费年限。</strong></p>
+<p>打开&quot;掌上12333&quot;App，或在支付宝、微信里搜&quot;市民中心—社保&quot;。点&quot;个人参保信息&quot;，记下两个数字：养老缴费基数、已累计缴费年限。用缴费基数乘 8%，就是每月能进你个人账户的钱。拿张纸记下来，这行数字会跟你三十年。</p>
+<p><strong>2. 查个税 App 里有没有&quot;个人养老金&quot;这一行。</strong></p>
+<p>打开&quot;个人所得税&quot;App。先点&quot;专项附加扣除填报&quot;，看你填过哪几项。再查上一年度的&quot;年度汇算&quot;，在&quot;其他扣除&quot;里找&quot;个人养老金&quot;那一栏，缴过的会显示当年扣除金额（上限 12000 元）。页面上还会写清领取时按 3% 单独计税。顺便搜一下&quot;个人养老金&quot;开户页面，别点开立，只看它标注的年缴费上限和领取规则。</p>
+<p><strong>3. 算一次你自己的养老金替代率。</strong></p>
+<p>在国家统计局网站或财经 App 里查两个数：城镇非私营单位年平均工资（2023 年约 12 万元）、企业退休人员月人均基本养老金（三千元出头）。再用你上一年月均工资的 40% 粗估退休后每月能领的基本养老金，除以你的月均工资。记下结果。</p>
+<h3>间隔复习题（第 19 天）</h3>
+<p><strong>1.〔1 天前〕</strong> 2022 年美国实际利率（名义利率减去通胀）大幅上行，按常理黄金承压。为什么那年金价没有大跌，全球央行反而买出历史新高？解释央行购金、美元指数、黄金 ETF 三者的关系。</p>
+<p><em>(参考答案：实际利率上升会抬高持有黄金的机会成本，压制金价。但央行购金属于长期储备需求，与ETF、期货的资金流向不同；美元指数走强通常在短期压制金价，央行购金能部分对冲。成交信号是看需求主体变没变；只看利率这一个变量，容易误判。)</em></p>
+<p><strong>2.〔3 天前〕</strong> 一套房总价 300 万，月租 5000 元。年租售比是多少？若房贷利率 3.5%，这套房靠租金能否覆盖月供利息？再问：等额本息与等额本金，谁的总利息更多？</p>
+<p><em>(参考答案：年租金 6 万÷300 万=2%，即50年回本。3.5%大于2%，光靠租金付不起利息，得指望房价涨。等额本息前期还的利息多、月供固定，总利息更多；等额本金前期还本快、月供逐月下降。)</em></p>
+<p><strong>3.〔7 天前〕</strong> 基金 A 近 3 年年化收益 10%，年化波动率 20%，假设你躺着也能拿到的利息是 2%。算出它的夏普比率。再答：为什么不能只凭&quot;累计净值高&quot;就买？</p>
+<p><em>(参考答案：夏普比率=(10%-2%)÷20%=0.4。累计净值高只说明过去涨得多，还要看任职回报、业绩比较基准、前十大重仓股与持仓集中度、股票仓位，以及回撤修复期——回撤后多久能把坑填回来。)</em></p>
+<p><strong>4.〔今日巩固〕</strong> 你月薪 1 万元，退休后基本养老金 4000 元，第二支柱年金再发 800 元。此时替代率是多少？假设你适用 20% 的一档税率（超额累进税率），缴满 12000 元个人养老金，当年省下多少税？退休领取时按 3% 交多少税？净省多少？</p>
+<p><em>(参考答案：基本养老金替代率 40%；加年金共 4800 元，替代率 48%。缴 12000 元，当年省税 2400 元；领取时按 3% 交 360 元，净省 2040 元。若适用 3% 一档税率，省 360、交 360，税优几乎为零——所以递延纳税对高税率档的人实惠更大。)</em></p>
+<h3>明日预告</h3>
+<p>前十九天，我们把零件一个个拆开。第 20 天开始，要把它们装到一台正在运转的机器上。</p>
+<p>同一份基金季报，有人读出&quot;加仓&quot;、有人读出&quot;减仓&quot;，结论相反。利率一动，你手机里的货币理财、债基、黄金、股票通同步变脸。明天用真实数据和真实新闻，现场演示一遍怎么读、怎么对、怎么错。</p>
+</article>
+<nav class="pager">
+  <a href="day_18.html">← 上一课（第 18 天）</a>
+  <a href="day_20.html">下一课（第 20 天） →</a>
+</nav>
+
+</main>
+
+<div id="tocBackdrop" class="toc-backdrop" onclick="toggleToc(false)"></div>
+<aside id="tocDrawer" class="toc-drawer">
+  <div class="toc-header">
+    <span>📑 本课目录（点击直达）</span>
+    <button class="ctrl-btn" onclick="toggleToc(false)">关闭</button>
+  </div>
+  <ul class="toc-list"><li><a href="#sec-1" onclick="toggleToc(false)">模块一｜养老三支柱全景：你的退休收入由谁买单</a></li>
+<li><a href="#sec-2" onclick="toggleToc(false)">模块二｜读懂社保缴费与养老金领取规则</a></li>
+<li><a href="#sec-3" onclick="toggleToc(false)">模块三｜用好税优工具：个人养老金与年度个税汇算</a></li>
+<li><a href="#sec-4" onclick="toggleToc(false)">今日市场动态导读（2026 年 12 月 21 日 · 用学过的词看新闻）</a></li>
+<li><a href="#sec-5" onclick="toggleToc(false)">今天动手 10 分钟 &amp; 每日复习与预告</a></li></ul>
+</aside>
+
+<div class="fab-bar">
+  <button onclick="toggleToc()">☰ 目录</button>
+  <a href="index.html">📚 书架</a>
+  <a href="glossary.html">📖 词典</a>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</div>
+<script>
+(function() {
+  const themes = ['sepia', 'light', 'dark'];
+  const themeLabels = { sepia: '📜 护眼', light: '☀️ 洁白', dark: '🌙 夜间' };
+  const savedTheme = localStorage.getItem('fd_theme') || 'sepia';
+  const savedSize = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('fd_theme', t);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = themeLabels[t] || '📜 护眼';
+  }
+  function applySize(sz) {
+    const clamped = Math.max(14, Math.min(23, sz));
+    document.documentElement.style.setProperty('--font-size', clamped + 'px');
+    localStorage.setItem('fd_fontsize', String(clamped));
+  }
+  applyTheme(savedTheme);
+  applySize(savedSize);
+
+  window.cycleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'sepia';
+    const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+    applyTheme(next);
+  };
+  window.changeFont = function(delta) {
+    const cur = parseInt(localStorage.getItem('fd_fontsize') || '17', 10);
+    applySize(cur + delta);
+  };
+  window.toggleToc = function(forceOpen) {
+    const drawer = document.getElementById('tocDrawer');
+    const bg = document.getElementById('tocBackdrop');
+    if (!drawer || !bg) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    bg.classList.toggle('open', open);
+  };
+
+  // 阅读进度条 + 按页面自动记住滚动位置
+  const pageKey = document.body.getAttribute('data-page-key');
+  const bar = document.getElementById('progressBar');
+  if (pageKey) {
+    const savedY = parseInt(localStorage.getItem('fd_scroll_' + pageKey) || '0', 10);
+    if (savedY > 120 && !window.location.hash) {
+      window.addEventListener('load', () => window.scrollTo(0, savedY));
+    }
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem('fd_scroll_' + pageKey, String(Math.round(window.scrollY)));
+        localStorage.setItem('fd_pct_' + pageKey, String(Math.round(pct)));
+      }, 250);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>
